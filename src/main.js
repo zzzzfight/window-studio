@@ -18,7 +18,7 @@ import {
   applyMaterialToAll,
   DEFAULT_MATERIAL,
 } from './members.js';
-import { rectTubeProfile, platformMembers } from './platform.js';
+import { platformMembers, SPEC } from './platform.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -495,7 +495,7 @@ function addMember(profile, name, opts = {}) {
     offsetIndex: state.members.length,
   });
   // explicit placement overrides (used by duplicate)
-  for (const k of ['px', 'py', 'pz', 'rx', 'ry', 'rz']) {
+  for (const k of ['px', 'py', 'pz', 'rx', 'ry', 'rz', 'cut']) {
     if (opts[k] !== undefined) member[k] = opts[k];
   }
   // per-shape face/section colours (imported assets carry their own)
@@ -1229,29 +1229,30 @@ async function loadSample() {
 /* ------------------------------------------------------------------ */
 
 /**
- * 外层平台（8000 × 6800）+ 中央平台（外包 2400 × 1200 / 净空 2200 × 1000，抬高 702）。
- * 截面只建一份 —— 48 根的断面完全相同，共用同一个 profile 对象；
+ * 外层平台（8000 × 6800）+ 中央平台（外包 2400 × 1200 / 净空 2200 × 1000）。
+ * 两种断面：其余全部 50 × 100 × 2，中央平台 100 × 150 × 2（用户 2026-12-13 口述）；
+ * 斜撑外端伸进外框、在「过外框外角的竖直平分面」上切一刀（cut，只作用在 +Z 端）。
  * 每根的长度 / 位置 / 姿态由 src/platform.js 的 platformMembers() 算出来。
  * 那个模块是纯数据、不碰 three 场景，所以 scripts/test-platform.mjs
- * 能在 node 里把整套几何断言跑绿（48 根、净空、外沿、世界包围盒、欧拉姿态、斜撑立面落差）。
+ * 能在 node 里把整套几何断言跑绿（42 根、净空、外沿、世界包围盒、欧拉姿态、斜撑下落差、切角）。
  */
 function addPlatforms() {
   clearMembers();
-  const profile = rectTubeProfile();                 // 方管 50 × 100 × 2
-  const { members } = platformMembers(profile);
+  const { members } = platformMembers();
   for (const m of members) {
-    addMember(profile, m.name, {
+    addMember(m.profile, m.name, {
       length: m.length,
       px: m.px, py: m.py, pz: m.pz,                    // mm，构件局部 +Z 轴线
       rx: m.rx, ry: m.ry, rz: m.rz,                    // 度，Euler XYZ
+      cut: m.cut ?? null,                              // 斜撑外端的截面切角 {angle, dir}
       material: DEFAULT_MATERIAL,
-      shapeStyles: profile.styles,
+      shapeStyles: m.profile.styles,
     });
   }
   refreshGlobalBounds();
   setView('iso');
   const total = members.reduce((s, m) => s + m.length, 0);
-  toast(`已生成 ${members.length} 根方管（下料合计 ${(total / 1000).toFixed(2)} m）：外层平台 8000 × 6800，中央平台抬高 702`);
+  toast(`已生成 ${members.length} 根方管（下料合计 ${(total / 1000).toFixed(2)} m）：外层平台 8000 × 6800，中央平台方管 100×150、下边沿抬高 ${SPEC.ringBottom}（上下平台底面差 ${SPEC.ringBottom + 100}）`);
 }
 
 $('#platform').addEventListener('click', addPlatforms);

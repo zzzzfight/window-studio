@@ -14,15 +14,13 @@
  */
 import * as THREE from 'three';
 import { syncMemberTransform } from '../src/geometry.js';
-import { rectTubeProfile, platformMembers } from '../src/platform.js';
+import { platformMembers } from '../src/platform.js';
 
-const profile = rectTubeProfile();
-const { spec, members } = platformMembers(profile);
+const { spec, members } = platformMembers();
 
-const hx = (profile.bbox[2] - profile.bbox[0]) / 2;   // 25
-const hy = (profile.bbox[3] - profile.bbox[1]) / 2;   // 50
 const TOL = 0.6;                                     // mm，小于这个的交叠当贴合毛刺
 const WELD = 55;                                     // mm，角块 / 端头顶住的最大交叠
+const BRACE_WELD = 220;                              // mm，斜撑外端按用户要求伸进外框里（设计允许的穿插）
 
 function obbOf(m) {
   const obj = new THREE.Object3D();
@@ -30,10 +28,11 @@ function obbOf(m) {
   obj.updateMatrixWorld(true);
   const m4 = obj.matrixWorld;
   const c = new THREE.Vector3().setFromMatrixPosition(m4).multiplyScalar(1000);   // 场景单位 m → mm
-  const ax = new THREE.Vector3().setFromMatrixColumn(m4, 0).normalize();   // 截面 50 那维
-  const ay = new THREE.Vector3().setFromMatrixColumn(m4, 1).normalize();   // 截面 100 那维
+  const ax = new THREE.Vector3().setFromMatrixColumn(m4, 0).normalize();   // 截面第一维
+  const ay = new THREE.Vector3().setFromMatrixColumn(m4, 1).normalize();   // 截面第二维
   const az = new THREE.Vector3().setFromMatrixColumn(m4, 2).normalize();   // 轴线
-  return { m, c, u: [ax, ay, az], e: [hx, hy, m.length / 2] };
+  const bb = m.profile.bbox;                                              // 每根用自己的断面
+  return { m, c, u: [ax, ay, az], e: [(bb[2] - bb[0]) / 2, (bb[3] - bb[1]) / 2, m.length / 2] };
 }
 
 /** 15 轴 SAT；返回相交深度（沿最小分离轴 <TOL 视为不相交）。 */
@@ -65,11 +64,13 @@ for (let i = 0; i < boxes.length; i++) {
   }
 }
 
-const weld = hits.filter((h) => h.depth <= WELD);
-const crossing = hits.filter((h) => h.depth > WELD);
+const isBracePair = (h) => (h.a.kind === 'brace' && h.b.kind === 'frame') || (h.b.kind === 'brace' && h.a.kind === 'frame');
+const weld = hits.filter((h) => h.depth <= (isBracePair(h) ? BRACE_WELD : WELD));
+const crossing = hits.filter((h) => h.depth > (isBracePair(h) ? BRACE_WELD : WELD));
 
 console.log(`构件 ${members.length} 根，两两 ${boxes.length * (boxes.length - 1) / 2} 对`);
-console.log(`  焊缝贴合（≤${WELD}mm，角块 / 端面顶住）${weld.length} 对`);
+console.log(`  焊缝贴合（≤${WELD}mm，角块 / 端面顶住）${weld.filter((h) => !isBracePair(h)).length} 对`);
+console.log(`  斜撑 × 外框（≤${BRACE_WELD}mm，斜撑按用户要求伸进外框里）${weld.filter(isBracePair).length} 对`);
 
 if (!crossing.length) {
   console.log(`OK 没有中段互插的杆件（${members.length} 根全部是端面顶住 / 分开 / 角块叠焊）`);
