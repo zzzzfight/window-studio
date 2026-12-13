@@ -196,6 +196,19 @@ namespace WindowStudio.Cad
 
         // ------------------------------------------------------------------ WS_ROTATE
 
+        /// <summary>
+        /// 一根待转构件：转轴、轴心、角度。
+        /// 角度单独存（而不是共用一个变量），是因为「点目标点定角度」时每根构件的角不一样，
+        /// 预览和真正转都只能按各自的角来。
+        /// </summary>
+        sealed class RotItem
+        {
+            public BlockReference Br;
+            public Vector3d Axis;
+            public Point3d Pivot;
+            public double Angle;
+        }
+
         [CommandMethod("WS_ROTATE")]
         public void WsRotate()
         {
@@ -204,9 +217,9 @@ namespace WindowStudio.Cad
             Editor ed = doc.Editor;
             Database db = doc.Database;
 
-            ed.WriteMessage("\n========== WS_ROTATE · 绕自身轴 / 任意空间轴旋转 (" + AssetCommands.VersionTag + ") ==========");
-            ed.WriteMessage("\n要绕一条任意直线转（墙边、铰链线、图里画好的线）：选轴时按 A，"
-                          + "点两个点定这条线，轴心就是这条线本身；基准点按 P 还能另点一个任意轴心。");
+            ed.WriteMessage("\n========== WS_ROTATE · 绕自身轴 / 铰边 / 世界轴旋转 (" + AssetCommands.VersionTag + ") ==========");
+            ed.WriteMessage("\n绕一条任意直线转（墙边、铰链线）：选轴时按 A —— 点两下选铰边，再给角度"
+                          + "（或按 P 点一个目标点让程序算），看完红色预览确认了才转。");
 
             try
             {
@@ -216,14 +229,21 @@ namespace WindowStudio.Cad
 
                 int axisKind, pivotKind, worldAxis;
                 double angle;
-                Point3d axisP1, axisP2, pivotPt;
+                bool angleByPoint;
+                Point3d axisP1, axisP2, pivotPt, targetPt;
                 if (!AskRotate(ed, out axisKind, out pivotKind, out angle,
-                               out axisP1, out axisP2, out pivotPt, out worldAxis)) return;
-                if (Math.Abs(angle) < 1e-9) { ed.WriteMessage("\n角度为 0，什么都没改。\n"); return; }
+                               out axisP1, out axisP2, out pivotPt, out worldAxis,
+                               out angleByPoint, out targetPt)) return;
+                if (!angleByPoint && Math.Abs(angle) < 1e-9) { ed.WriteMessage("\n角度为 0，什么都没改。\n"); return; }
 
                 using (Transaction tr = db.TransactionManager.StartTransaction())
                 {
+                    BlockTableRecord space = (BlockTableRecord)tr.GetObject(db.CurrentSpaceId, OpenMode.ForWrite);
                     int ok = 0, fail = 0;
+                    // 先算好「每根怎么转」，再决定是预览后确认（铰边档）还是直接转（自身轴/世界轴）。
+                    // 分成"算"和"动"两步，是因为预览那一步要拿同一批矩阵去画替身；
+                    // 如果边算边转，就没有"还没动"的状态可预览了。
+                    List<RotItem> plan = new List<RotItem>();
                     for (int i = 0; i < ids.Count; i++)
                     {
                         try
@@ -301,19 +321,107 @@ namespace WindowStudio.Cad
                                     origin.Z + axisZ.Z * along);
                             }
 
-                            Matrix3d m = Matrix3d.Rotation(angle * Math.PI / 180.0, axisW, pivot);
-                            br.TransformBy(m);
+                            double useAngle = angle;
+                            if (angleByPoint)
+                            {
+                                // 点目标点这条路线：逐根算「把起点相对轴心的方向，转到目标点方向」的角。
+                                // 为什么逐根算：多选时每根起点位置不同，同一个目标点对它们意味着不同的转角；
+                                // 共用一个角会转成一排散开的构件，看起来像"没绕在一条铰边上"。
+                                Vector3d v = cs.Origin - pivot;
+                                Vector3d t = targetPt - pivot;
+                                v = v - axisW * v.DotProduct(axisW);
+                                t = t - axisW * t.DotProduct(axisW);
+                                if (v.Length < 1e-6 || t.Length < 1e-6)
+                                {
+                                    ed.WriteMessage("\n  [" + (i + 1) + "] 目标点和轴心落在轴线上，角度算不出来，已跳过。");
+                                    fail++;
+                                    continue;
+                                }
+                                useAngle = Math.Atan2(axisW.DotProduct(v.CrossProduct(t)), v.DotProduct(t))
+                                         * 180.0 / Math.PI;
+                            }
+
+                            plan.Add(new RotItem { Br = br, Axis = axisW, Pivot = pivot, Angle = useAngle });
+                        }
+                        catch (System.Exception ex)
+                        {
+                            fail++;
+                            ed.WriteMessage("\n  [" + (i + 1) + "] 旋转失败：" + ex.Message);
+                        }
+                    }
+
+                    // ---- 任意轴（铰边）这档：先拿"替身"画出转过去的样子，二次确认后才动本体 ----
+                    // 为什么只有这一档加确认：绕自身轴转错了一眼就能看出来，Ctrl+Z 一下就好；
+                    // 铰边档是"整个扇摆开"，轴的反了、轴心偏了、角度给错，都要等转完才发现，
+                    // 而门窗上这种错往往还得连累旁边的构件一起重做 —— 预览这一步最值钱。
+                    if (axisKind == 3)
+                    {
+                        while (true)
+                        {
+                            List<BlockReference> ghosts = new List<BlockReference>();
+                            try
+                            {
+                                for (int i = 0; i < plan.Count; i++)
+                                {
+                                    BlockReference g = (BlockReference)plan[i].Br.Clone();
+                                    g.TransformBy(Matrix3d.Rotation(plan[i].Angle * Math.PI / 180.0,
+                                                                    plan[i].Axis, plan[i].Pivot));
+                                    g.ColorIndex = 1;      // 红：转过去的替身，和本体区分开
+                                    space.AppendEntity(g);
+                                    tr.AddNewlyCreatedDBObject(g, true);
+                                    ghosts.Add(g);
+                                }
+                                ed.WriteMessage("\n红色 = 转过去的样子；构件本体还没动。");
+                                PromptKeywordOptions q = new PromptKeywordOptions(
+                                    "\n就这样转吗? [Y=是(按预览转)/N=否(重新给角度或目标点)]");
+                                q.AllowNone = true;
+                                q.Keywords.Add("Y", "Y", "确认，就按预览转过去");
+                                q.Keywords.Add("N", "N", "不转，重新给角度或目标点");
+                                PromptResult rq = ed.GetKeywords(q);
+                                if (rq.Status == PromptStatus.Cancel) return;   // 事务不提交，替身随事务一起消失
+                                string kq = (rq.StringResult ?? "").Trim().ToUpperInvariant();
+                                if (kq == "N")
+                                {
+                                    if (!AskRotateAngle(ed, out angle, out angleByPoint, out targetPt)) return;
+                                    RecomputePlanAngles(plan, angle, angleByPoint, targetPt);
+                                    continue;               // finally 里擦替身，然后重新画一轮
+                                }
+                                break;
+                            }
+                            finally
+                            {
+                                for (int i = 0; i < ghosts.Count; i++)
+                                {
+                                    try { if (!ghosts[i].ObjectId.IsNull) ghosts[i].Erase(); } catch { }
+                                }
+                            }
+                        }
+                    }
+
+                    for (int i = 0; i < plan.Count; i++)
+                    {
+                        try
+                        {
+                            plan[i].Br.TransformBy(Matrix3d.Rotation(plan[i].Angle * Math.PI / 180.0,
+                                                                     plan[i].Axis, plan[i].Pivot));
                             ok++;
 
-                            // 世界轴这一档把实际轴和角度打出来：用户拿它和"我以为我转的是 X"对账，
+                            // 把实际轴和角度打出来：用户拿它和"我以为我转的是这根"对账，
                             // 对不上当场就能看出来，不用回滚去猜。
+                            if (axisKind == 3)
+                            {
+                                ed.WriteMessage("\n  [" + (i + 1) + "] 绕铰边 ("
+                                    + Report.Fmt(axisP1.X, 1) + ", " + Report.Fmt(axisP1.Y, 1) + ", " + Report.Fmt(axisP1.Z, 1)
+                                    + ")→(" + Report.Fmt(axisP2.X, 1) + ", " + Report.Fmt(axisP2.Y, 1) + ", "
+                                    + Report.Fmt(axisP2.Z, 1) + ") 旋转 " + Report.Fmt(plan[i].Angle, 3) + "°");
+                            }
                             if (axisKind == 4)
                             {
                                 string wn = (worldAxis == 0) ? "X" : (worldAxis == 1 ? "Y" : "Z");
                                 ed.WriteMessage("\n  [" + (i + 1) + "] 绕世界 " + wn + " 轴、过"
                                     + (pivotKind == 0 ? "起点" : "点") + " ("
-                                    + Report.Fmt(pivot.X, 1) + ", " + Report.Fmt(pivot.Y, 1) + ", "
-                                    + Report.Fmt(pivot.Z, 1) + ") 旋转 " + Report.Fmt(angle, 3) + "°");
+                                    + Report.Fmt(plan[i].Pivot.X, 1) + ", " + Report.Fmt(plan[i].Pivot.Y, 1) + ", "
+                                    + Report.Fmt(plan[i].Pivot.Z, 1) + ") 旋转 " + Report.Fmt(plan[i].Angle, 3) + "°");
                             }
                         }
                         catch (System.Exception ex)
@@ -661,7 +769,7 @@ namespace WindowStudio.Cad
         /// </summary>
         static bool AskRotate(Editor ed, out int axisKind, out int pivotKind, out double angle,
                               out Point3d axisP1, out Point3d axisP2, out Point3d pivotPt,
-                              out int worldAxis)
+                              out int worldAxis, out bool angleByPoint, out Point3d targetPt)
         {
             axisKind = 2;       // 默认绕料长轴
             pivotKind = 0;      // 默认起点端
@@ -670,6 +778,8 @@ namespace WindowStudio.Cad
             axisP2 = Point3d.Origin;
             pivotPt = Point3d.Origin;
             worldAxis = 0;      // 0/1/2 = 世界 X/Y/Z，只有 W 路线用得上
+            angleByPoint = false;
+            targetPt = Point3d.Origin;
 
             PromptKeywordOptions o = new PromptKeywordOptions(
                 "\n绕哪根轴 [Z=料长/X=剖面U/Y=剖面V/A=两点定轴/W=世界轴]");
@@ -677,7 +787,7 @@ namespace WindowStudio.Cad
             o.Keywords.Add("Z", "Z", "料长轴：像开窗一样把整根料摆开");
             o.Keywords.Add("X", "X", "剖面横向轴：把料翻倒（构件自身 U 轴）");
             o.Keywords.Add("Y", "Y", "剖面纵向轴：把料翻倒（构件自身 V 轴）");
-            o.Keywords.Add("A", "A", "任意轴：点两个世界点定一条直线，绕它转");
+            o.Keywords.Add("A", "A", "铰边/任意轴：点两下选一条铰边，绕它转");
             o.Keywords.Add("W", "W", "世界轴：过构件起点、平行于世界 X/Y/Z 轴");
             PromptResult r = ed.GetKeywords(o);
             if (r.Status != PromptStatus.OK) return false;
@@ -705,7 +815,12 @@ namespace WindowStudio.Cad
 
             if (axisKind == 3)
             {
-                PromptPointOptions pa = new PromptPointOptions("\n轴线的第一点");
+                // 第 2 步：选铰边。
+                // 所谓"选铰边"，就是在这根料（或窗框）的棱线上点两下：
+                // 建议 osnap 端点/最近点，第一下点在铰链一端、第二下点在铰链另一端。
+                // 不用 3DORBIT 之后去猜世界方向 —— 用户手指点的就是那根真实的棱。
+                PromptPointOptions pa = new PromptPointOptions(
+                    "\n铰边的第一点（osnap 到铰链边的端点；这条线就是转轴）");
                 pa.AllowNone = false;
                 PromptPointResult ra = ed.GetPoint(pa);
                 if (ra.Status != PromptStatus.OK) return false;
@@ -715,40 +830,33 @@ namespace WindowStudio.Cad
                 for (int attempt = 0; attempt < 8; attempt++)
                 {
                     // UseBasePoint + BasePoint：第二点会从第一点拉一条橡皮筋线，
-                    // 用户能"看见"自己正在定的那根轴，比盲输坐标可靠得多。
-                    PromptPointOptions pb = new PromptPointOptions("\n轴线的第二点（不能和第一点重合）");
+                    // 用户能"看见"自己正在定的那根铰边，比盲输坐标可靠得多。
+                    PromptPointOptions pb = new PromptPointOptions(
+                        "\n铰边的第二点（沿铰链边点，不能和第一点重合）");
                     pb.UseBasePoint = true;
                     pb.BasePoint = ra.Value;
                     PromptPointResult rb = ed.GetPoint(pb);
                     if (rb.Status != PromptStatus.OK) return false;
                     if ((rb.Value - ra.Value).Length < 1e-6)
                     {
-                        ed.WriteMessage("\n两点重合，轴线方向定不出来，请重选第二点。\n");
+                        ed.WriteMessage("\n两点重合，铰边定不出来，请重选第二点。\n");
                         continue;
                     }
                     axisP2 = rb.Value;
                     gotAxis = true;
                     break;
                 }
-                if (!gotAxis) { ed.WriteMessage("\n轴线一直没定出来，已取消。\n"); return false; }
+                if (!gotAxis) { ed.WriteMessage("\n铰边一直没定出来，已取消。\n"); return false; }
             }
 
             // 轴心。
-            // 任意轴这条线路上不能再问"S/C/E"：那三个都是**料身上的点**，拿它们当轴心会
-            // 得到一根「方向对、位置偏」的平行轴 —— 用户点的是墙面那条线，转出来却不是绕它，
-            // 这是最恶心的一类错（看起来动了，位置慢慢漂）。所以任意轴默认就用这条线本身
-            // （pivotKind = 4，取 axisP1 当线上一点），想要平行轴请显式按 P 另点。
+            // 铰边档不再问 S/C/E/P：铰边这条线本身就是转轴，线上任何一个点当轴心结果完全一样，
+            // 再问一遍只会让"选构件 → 选铰边 → 角度"这个三段式多断一次。
+            // 之前给的「P=另拾取一个轴心」也一并去掉：拿它去转，得到的是一根**平行**于铰边的轴，
+            // 看起来在动、位置却永远对不上那条棱 —— 这正是不该鼓励的操作，要用请走 3DROTATE。
             if (axisKind == 3)
             {
-                PromptKeywordOptions pq = new PromptKeywordOptions(
-                    "\n旋转轴心 [L=就用这条线(默认)/P=另拾取一个轴心点]");
-                pq.AllowNone = true;
-                pq.Keywords.Add("L", "L", "轴心就取这条线本身（推荐）");
-                pq.Keywords.Add("P", "P", "另点一个世界点当轴心（得到平行轴）");
-                PromptResult rq = ed.GetKeywords(pq);
-                if (rq.Status != PromptStatus.OK) return false;
-                string kwq = (rq.StringResult ?? "").Trim().ToUpperInvariant();
-                pivotKind = (kwq == "P") ? 3 : 4;
+                pivotKind = 4;      // 轴心 = 铰边上的 axisP1
             }
             else
             {
@@ -774,15 +882,67 @@ namespace WindowStudio.Cad
                 pivotPt = pr.Value;
             }
 
+            // 第 3 步：角度 —— 直接输度数，或按 P 点一个目标点让程序算。
+            if (!AskRotateAngle(ed, out angle, out angleByPoint, out targetPt)) return false;
+            return true;
+        }
+
+        /// <summary>
+        /// 问旋转角度：输入度数，或按 P 点一个目标点自动算。
+        ///
+        /// 「点目标点」的语义：以铰边为轴，把「构件起点相对轴心的方向」转到目标点方向上。
+        /// 为什么要有它：现场的人手里只有"扇要摆到那个位置"，拿量角器去量反而难；
+        /// 点一下目标位置，角度怎么算交给程序 —— 算错了也是"转过去看得见"，比输错数值好查。
+        /// </summary>
+        static bool AskRotateAngle(Editor ed, out double angle, out bool byPoint, out Point3d target)
+        {
+            angle = 30.0;
+            byPoint = false;
+            target = Point3d.Origin;
+
             PromptDoubleOptions d = new PromptDoubleOptions(
-                "\n旋转角度（度，正值按右手定则/逆时针，可为负）");
+                "\n旋转角度（度，正值逆时针，回车=30）/ 或 P=点一个目标点定角度");
             d.DefaultValue = 30.0;
             d.UseDefaultValue = true;
             d.AllowNone = false;
-            PromptDoubleResult dr = ed.GetDouble(d);
-            if (dr.Status != PromptStatus.OK) return false;
-            angle = dr.Value;
+            d.Keywords.Add("P", "P", "点一个目标点：把构件起点方向转到那个点，角度自动算");
+            PromptDoubleResult r = ed.GetDouble(d);
+            if (r.Status == PromptStatus.Keyword)
+            {
+                PromptPointOptions pp = new PromptPointOptions(
+                    "\n点一个目标点（从铰边看过去，让构件起点方向对着它）");
+                pp.AllowNone = false;
+                PromptPointResult pr = ed.GetPoint(pp);
+                if (pr.Status != PromptStatus.OK) return false;
+                target = pr.Value;
+                byPoint = true;
+                return true;
+            }
+            if (r.Status != PromptStatus.OK) return false;
+            angle = r.Value;
             return true;
+        }
+
+        /// <summary>
+        /// 预览里按了 N（改角度再看）之后，用新角度重算每根构件的转角。
+        /// 只重算角度，轴和轴心不动 —— 用户按 N 想改的是"转多少"，不是"绕哪根转"；
+        /// 真要换铰边，重新跑一次 WS_ROTATE 更清楚。
+        /// </summary>
+        static void RecomputePlanAngles(List<RotItem> plan, double angle, bool byPoint, Point3d target)
+        {
+            for (int i = 0; i < plan.Count; i++)
+            {
+                if (!byPoint) { plan[i].Angle = angle; continue; }
+                Point3d o = plan[i].Br.BlockTransform.CoordinateSystem3d.Origin;
+                Vector3d v = o - plan[i].Pivot;
+                Vector3d t = target - plan[i].Pivot;
+                Vector3d a = plan[i].Axis;
+                v = v - a * v.DotProduct(a);
+                t = t - a * t.DotProduct(a);
+                plan[i].Angle = (v.Length < 1e-6 || t.Length < 1e-6)
+                    ? 0.0
+                    : Math.Atan2(a.DotProduct(v.CrossProduct(t)), v.DotProduct(t)) * 180.0 / Math.PI;
+            }
         }
 
         /// <summary>问料长，同时允许在这一个提示里改锚定端、开关剖面简化。</summary>
