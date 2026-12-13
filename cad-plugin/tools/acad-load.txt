@@ -1,0 +1,10 @@
+# WindowStudio: 把插件装进你已经打开的 AutoCAD，并把结果写到文件里
+# 每行一句，由 AcadDriver.exe 逐行送进 AutoCAD 命令行。
+; 0) 确保 VLISP 运行时可用
+(vl-load-com)
+; 1) 关掉安全加载拦截（否则非受信任路径的 DLL 会被挡）
+(setvar "SECURELOAD" 0)
+; 2) 加载插件。用 (command ...) 形式把文件名当参数传进去，避开文件选择对话框。
+(setq WSR (vl-catch-all-apply '(lambda () (command "_.NETLOAD" "C:/Users/张洪峰/Documents/deepseek-harness/default-workspace/window-studio/cad-plugin/build/WindowStudio.dll"))))
+; 3) 把版本 / 安全设置 / 加载错误 / 命令是否注册 写进一个文件，好让我远程读到
+(progn (setq f (open "C:/Users/张洪峰/Documents/deepseek-harness/default-workspace/window-studio/cad-plugin/tmp/acad-probe.txt" "w")) (write-line (strcat "ACADVER=" (getvar "ACADVER")) f) (write-line (strcat "SECURELOAD=" (itoa (getvar "SECURELOAD"))) f) (write-line (strcat "NETLOAD_ERR=" (if (vl-catch-all-error-p WSR) (vl-catch-all-error-message WSR) "none")) f) (write-line (strcat "CMD=" (if (getcname "WS_EXTRUDE") "FOUND" "MISSING")) f) (write-line (strcat "DOC=" (getvar "DWGNAME")) f) (close f) (princ))

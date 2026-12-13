@@ -1,0 +1,22 @@
+{
+  "name": "profile-extruder",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node server.mjs",
+    "sample": "node scripts/make-sample.mjs",
+    "test": "node scripts/test-members.mjs && node scripts/test-scene.mjs && node scripts/test-gizmo.mjs && node scripts/test-model.mjs && node scripts/test-splines.mjs && node scripts/test-finish.mjs && node scripts/check-dom.mjs"
+  },
+  "dependencies": {
+    "@cadview/dwg": "^0.2.0",
+    "@mlightcad/libredwg-web": "^0.9.10",
+    "dxf-parser": "^1.1.2",
+    "dxf-writer": "^1.18.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

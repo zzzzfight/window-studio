@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Linux / macOS 上的开发用工程。和 build.cmd + csc 那条 Windows 路径**等价**，
+       只是换成 dotnet CLI，这样在 Linux 上不用装 VS、也不用 Mono。
+
+       为什么显式列出 Compile：默认的 glob 只收本目录，收不到 ../.. 的源码；
+       而 src/Core 下所有文件是一个整体（Contour.cs 依赖 Report.Fmt 之类），
+       少 include 一个就 CS0103，所以这里整目录包含。 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- 钉死 7.3：本地 Windows 上是 net48 + csc，用 net8 的新语法会在 AutoCAD 宿主里炸 -->
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>CoreTests</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../src/Core/*.cs" />
+    <Compile Include="../CoreTests.cs" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,29 @@
+# 仓库里现有代码统一是 LF，Windows 上默认 core.autocrlf=true 会在检出时
+# 改成 CRLF，导致整仓库"全部文件都变了"。这里显式钉死，并配合
+# `git config core.autocrlf false` 使用。
+* text=auto eol=lf
+
+# 源码：一律 LF（csc 用 /codepage:65001 读 UTF-8，行尾不影响编译，
+# 但统一 LF 才能让 diff / 代码评审干净）
+*.cs   text eol=lf
+*.js   text eol=lf
+*.mjs  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.sh   text eol=lf
+*.py   text eol=lf
+*.lsp  text eol=lf
+
+# Windows 批处理必须是 CRLF，否则 cmd 解析 goto/label 会出问题
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+
+# 二进制：禁止任何行尾转换和文本 diff
+*.dwg   binary
+*.dxf   binary
+*.wasm  binary
+*.png   binary
+*.jpg   binary
+*.zip   binary

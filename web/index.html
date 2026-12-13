@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>型材 3D 工坊 · Profile Extruder</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="panel">
+      <header class="brand">
+        <div class="mark">P3D</div>
+        <div>
+          <h1>型材 3D 工坊</h1>
+          <p>CAD 剖面 → 拉伸 → 拼装 / 导出</p>
+        </div>
+      </header>
+
+      <section class="drop" id="drop">
+        <input type="file" id="file" accept=".dxf,.dwg,.wsasset.json,application/json" multiple hidden />
+        <div class="drop-inner">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" stroke-linecap="round"/>
+          </svg>
+          <b>拖入 .wsasset.json / DXF / DWG</b>
+          <span>数字资产（CAD 插件导出）优先 · 可多选</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>构件</span>
+          <span class="badge" id="memberCount">0</span>
+        </div>
+        <div class="member-list" id="memberList">
+          <p class="empty">还没有构件，拖入图纸或点下方按钮</p>
+        </div>
+        <div class="btns quick">
+          <button id="dupMember" title="复制选中构件">复制</button>
+          <button id="delMember" class="danger" title="删除选中构件">删除</button>
+          <button id="clearAll" title="清空全部构件">清空</button>
+        </div>
+      </section>
+
+      <section class="card info hidden" id="info">
+        <div class="info-head">
+          <strong id="infoName">—</strong>
+          <span class="badge" id="infoType">DXF</span>
+        </div>
+        <div class="kv"><span>截面尺寸</span><b id="infoSection">—</b></div>
+        <div class="kv"><span>闭合轮廓</span><b id="infoLoops">—</b></div>
+        <div class="kv"><span>空腔</span><b id="infoHoles">—</b></div>
+        <div class="kv"><span>净截面面积</span><b id="infoArea">—</b></div>
+      </section>
+
+      <section class="card" id="editor">
+        <div class="card-title">
+          <span id="editTarget">未选中构件</span>
+        </div>
+
+        <div class="sub">
+          <div class="sub-title"><span>拉伸长度</span><output id="lenOut">—</output></div>
+          <div class="presets" id="presets">
+            <button data-len="600">0.6 m</button>
+            <button data-len="1200">1.2 m</button>
+            <button data-len="1500" class="active">1.5 m</button>
+            <button data-len="3000">3 m</button>
+            <button data-len="6000">6 m</button>
+          </div>
+          <input type="range" id="length" min="300" max="12000" step="50" value="1500" />
+          <div class="row">
+            <div class="field">
+              <label for="lengthNum">长度 (mm)</label>
+              <input id="lengthNum" type="number" min="10" max="60000" step="10" value="1500" />
+            </div>
+            <div class="field">
+              <label for="unit">图纸单位</label>
+              <select id="unit">
+                <option value="0">自动</option>
+                <option value="1">毫米</option>
+                <option value="10">厘米</option>
+                <option value="1000">米</option>
+                <option value="25.4">英寸</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <div class="sub-title">
+            <span>型材变换</span>
+            <button id="resetTransform" class="mini">复位</button>
+          </div>
+          <div class="axis-row">
+            <span class="axis-label">位置</span>
+            <input id="posX" data-tkey="px" type="number" value="0" step="10" title="X 位移 (mm)" />
+            <input id="posY" data-tkey="py" type="number" value="0" step="10" title="Y 位移 (mm)" />
+            <input id="posZ" data-tkey="pz" type="number" value="0" step="10" title="Z 位移 (mm)" />
+          </div>
+          <div class="axis-row">
+            <span class="axis-label">旋转</span>
+            <input id="rotX" data-tkey="rx" type="number" value="0" step="15" title="绕 X 旋转 (°)" />
+            <input id="rotY" data-tkey="ry" type="number" value="0" step="15" title="绕 Y 旋转 (°)" />
+            <input id="rotZ" data-tkey="rz" type="number" value="0" step="15" title="绕 Z 旋转 (°)" />
+          </div>
+          <div class="axis-hint"><span>X</span><span>Y</span><span>Z</span></div>
+          <div class="btns quick">
+            <button data-quick="rotZ90">Z +90°</button>
+            <button data-quick="rotX90">X +90°</button>
+            <button data-quick="flip">翻转</button>
+          </div>
+        </div>
+
+        <div class="sub">
+          <div class="sub-title">
+            <span>材质</span>
+            <button id="applyAllMat" class="mini">应用到全部</button>
+          </div>
+          <div class="materials" id="materials"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <label class="switch"><input type="checkbox" id="edges" checked /><span>显示棱线</span></label>
+        <label class="switch"><input type="checkbox" id="grid" checked /><span>显示地面网格</span></label>
+        <label class="switch"><input type="checkbox" id="spin" /><span>自动旋转</span></label>
+      </section>
+
+      <section class="card">
+        <div class="card-title"><span>导出</span></div>
+        <div class="btns">
+          <button id="exportGlb" class="primary">GLB（全部）</button>
+          <button id="exportStl">STL</button>
+          <button id="exportJson" class="ghost">构件 JSON</button>
+        </div>
+      </section>
+
+      <footer class="panel-foot">
+        <button id="sample" class="link">载入示例型材（85 门下槛 DXF）</button>
+        <button id="sampleAsset" class="link">载入数字资产 · 单件（1 实体 + 2 空腔）</button>
+        <button id="sampleAssetFull" class="link">载入数字资产 · 整樘断面（18 环）</button>
+      </footer>
+    </aside>
+
+    <main id="stage">
+      <div id="viewport"></div>
+
+      <div id="hud">
+        <div class="hud-item"><span>构件</span><b id="hudCount">0</b></div>
+        <div class="hud-item"><span>选中截面</span><b id="hudSection">—</b></div>
+        <div class="hud-item"><span>选中长度</span><b id="hudLength">—</b></div>
+        <div class="hud-item"><span>空腔</span><b id="hudCavities">—</b></div>
+      </div>
+
+      <div class="views">
+        <button data-view="iso" class="active">轴测</button>
+        <button data-view="front">端面</button>
+        <button data-view="side">侧面</button>
+        <button data-view="top">顶视</button>
+        <span class="divider"></span>
+        <button id="modeRotate" class="mode active" title="左键拖动旋转视角">旋转</button>
+        <button id="modePan" class="mode" title="左键拖动平移视角">平移</button>
+      </div>
+
+      <div id="hint">左键点选构件 · 拖动旋转视角 · 双击聚焦 · Delete 删除</div>
+
+      <div id="loading" class="hidden">
+        <div class="spinner"></div>
+        <p id="loadingText">正在解析…</p>
+      </div>
+
+      <div id="toast" class="hidden"></div>
+    </main>
+  </div>
+
+  <script type="module" src="./bundle.js"></script>
+</body>
+</html>

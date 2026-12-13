@@ -1,0 +1,72 @@
+name: core-ci
+
+# 只跑"不引用 AutoCAD"的内核层：
+#   src\Core\*.cs  +  tests\{CoreTests,ContourTests,MemberTests,ProfileSimplifyTests}.cs
+# src\Cad\*.cs 依赖 acmgd.dll / acdbmgd.dll / accoremgd.dll（AutoCAD 安装目录里，不能分发），
+# 所以 CI 里不编 CAD 适配层；那部分靠本地 build.cmd 和 AutoCAD 端冒烟验证。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  core:
+    name: 内核层编译 + 四个离线测试套件
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 定位 VS2022 自带的 csc.exe
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          if (-not (Test-Path $vswhere)) { throw "找不到 vswhere.exe，runner 镜像可能变了" }
+          $csc = & $vswhere -latest -products * -find "**\Roslyn\csc.exe" | Select-Object -First 1
+          if (-not $csc) { throw "找不到 Roslyn csc.exe" }
+          Write-Host "csc: $csc"
+          "CSC=$csc" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: 编译内核 dll（/langversion:7.3，拦住 net8-only 语法）
+        working-directory: cad-plugin
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build | Out-Null
+          & $env:CSC /nologo /target:library /langversion:7.3 /codepage:65001 /preferreduilang:en-US `
+            /out:build\_corecheck.dll src\Core\*.cs
+          if ($LASTEXITCODE -ne 0) { throw "内核 dll 编译失败" }
+
+      - name: 跑四个离线测试套件
+        working-directory: cad-plugin
+        shell: pwsh
+        run: |
+          $tmp = Join-Path $env:RUNNER_TEMP "ws-tests"
+          New-Item -ItemType Directory -Force $tmp | Out-Null
+          $failed = @()
+          foreach ($t in 'CoreTests','ContourTests','MemberTests','ProfileSimplifyTests') {
+            Write-Host "::group::$t"
+            & $env:CSC /nologo /target:exe /langversion:7.3 /codepage:65001 /preferreduilang:en-US `
+              /out:"$tmp\$t.exe" "tests\$t.cs" "src\Core\*.cs"
+            if ($LASTEXITCODE -ne 0) {
+              Write-Host "::endgroup::"
+              $failed += "$t(编译)"
+              continue
+            }
+            Push-Location $tmp
+            & "$tmp\$t.exe"
+            $rc = $LASTEXITCODE
+            Pop-Location
+            Write-Host "::endgroup::"
+            if ($rc -ne 0) { $failed += "$t(运行)" }
+          }
+          if ($failed.Count -gt 0) { throw ("测试失败: " + ($failed -join '、')) }
+          Write-Host "四个套件全部通过"
+
+      - name: 收集测试报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: ${{ runner.temp }}/ws-tests/*.txt
+          if-no-files-found: ignore

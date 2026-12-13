@@ -1,0 +1,64 @@
+name: Bug 报告
+description: 编译失败、图形不对、插件报错
+labels: [bug]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: 出问题的部分
+      options:
+        - CAD 插件（内核层 Core）
+        - CAD 插件（AutoCAD 适配层 Cad）
+        - Web 端预览 / 导出
+        - 构建 / 打包
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 提交
+      description: 插件版本号（如 0.7.8）或 commit hash
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象
+      description: 你看到的 vs 你期望的；有报错就把完整文本贴上来（含中文提示）
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 xxx.dwg
+        2. 输入 WS_PROFILE ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境
+      placeholder: |
+        AutoCAD 版本（如 2024 简体中文）：
+        Windows 版本：
+        是否装了 .NET Framework 4.8：
+        Node / pnpm 版本（Web 端问题）：
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 图纸 / 截图
+      description: 能复现的最小 DWG/DXF 最好；脱敏后再传
+      render: text
+    validations:
+      required: false

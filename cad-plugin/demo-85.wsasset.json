@@ -1,0 +1,167 @@
+{
+  "schema": "ws.asset/1",
+  "code": "85-MEN-XIAKAN",
+  "series": "领航 85",
+  "name": "85门下槛",
+  "defaultLength": 1500,
+  "spanU": 85,
+  "spanV": 22,
+  "originU": 0,
+  "originV": 0,
+  "cutAxis": 1,
+  "normalX": 0,
+  "normalY": 0,
+  "normalZ": 1,
+  "projectedSegments": 12,
+  "projectedArea": 768,
+  "contourArea": 0,
+  "classes": [
+    {
+      "code": "M-ALU",
+      "name": "铝 · 框/扇/梃",
+      "material": "铝",
+      "faceColor": "#75757F",
+      "sectionColor": "#E9ECEF",
+      "participatesCut": true,
+      "generatesSolid": true,
+      "pricePerKg": 22
+    },
+    {
+      "code": "M-PA",
+      "name": "尼龙隔热条",
+      "material": "尼龙",
+      "faceColor": "#E9E4D8",
+      "sectionColor": "#D8D2C4",
+      "participatesCut": true,
+      "generatesSolid": true,
+      "pricePerKg": 32
+    },
+    {
+      "code": "M-GASKET",
+      "name": "EPDM 胶条",
+      "material": "EPDM",
+      "faceColor": "#2C2C30",
+      "sectionColor": "#2C2C30",
+      "participatesCut": false,
+      "generatesSolid": true,
+      "pricePerKg": 18
+    },
+    {
+      "code": "M-BRUSH",
+      "name": "毛条",
+      "material": "EPDM",
+      "faceColor": "#2C2C30",
+      "sectionColor": "#2C2C30",
+      "participatesCut": false,
+      "generatesSolid": true,
+      "pricePerKg": 18
+    },
+    {
+      "code": "M-WOOL",
+      "name": "隔音/保温棉（仅记录）",
+      "material": "玻璃棉",
+      "faceColor": "#E5D79B",
+      "sectionColor": "#E5D79B",
+      "participatesCut": false,
+      "generatesSolid": false,
+      "pricePerKg": 12
+    },
+    {
+      "code": "M-BEAD",
+      "name": "压线/扣盖",
+      "material": "铝",
+      "faceColor": "#75757F",
+      "sectionColor": "#E9ECEF",
+      "participatesCut": true,
+      "generatesSolid": true,
+      "pricePerKg": 22
+    },
+    {
+      "code": "M-HW",
+      "name": "五金",
+      "material": "不锈钢",
+      "faceColor": "#C6CBD1",
+      "sectionColor": "#A9AFB6",
+      "participatesCut": true,
+      "generatesSolid": true,
+      "pricePerKg": 28
+    },
+    {
+      "code": "M-GLASS",
+      "name": "玻璃",
+      "material": "玻璃",
+      "faceColor": "#CFE0E6",
+      "sectionColor": "#CFE0E6",
+      "participatesCut": false,
+      "generatesSolid": true,
+      "pricePerKg": 30
+    },
+    {
+      "code": "M-STEEL",
+      "name": "钢件",
+      "material": "钢",
+      "faceColor": "#6E7379",
+      "sectionColor": "#5A5F66",
+      "participatesCut": true,
+      "generatesSolid": true,
+      "pricePerKg": 6
+    },
+    {
+      "code": "M-UNKNOWN",
+      "name": "未分类",
+      "material": "其他",
+      "faceColor": "#A0A0A0",
+      "sectionColor": "#808080",
+      "participatesCut": true,
+      "generatesSolid": true,
+      "pricePerKg": 0
+    }
+  ],
+  "parts": [
+    {
+      "classCode": "M-ALU",
+      "layer": "铝型材-框",
+      "handle": "AA01",
+      "area": 620,
+      "perimeter": 210.5,
+      "contour": {
+        "segmentCount": 0,
+        "outerArea": 0,
+        "holeArea": 0,
+        "netArea": 0,
+        "isValid": false,
+        "loops": []
+      }
+    },
+    {
+      "classCode": "M-GASKET",
+      "layer": "胶条-EPDM",
+      "handle": "AA02",
+      "area": 58,
+      "perimeter": 96.2,
+      "contour": {
+        "segmentCount": 0,
+        "outerArea": 0,
+        "holeArea": 0,
+        "netArea": 0,
+        "isValid": false,
+        "loops": []
+      }
+    },
+    {
+      "classCode": "M-WOOL",
+      "layer": "隔音棉",
+      "handle": "AA03",
+      "area": 90,
+      "perimeter": 130,
+      "contour": {
+        "segmentCount": 0,
+        "outerArea": 0,
+        "holeArea": 0,
+        "netArea": 0,
+        "isValid": false,
+        "loops": []
+      }
+    }
+  ]
+}

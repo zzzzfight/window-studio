@@ -1,0 +1,22 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# C# 源码：项目约定是 UTF-8 **带 BOM**（老版本 csc 和部分编辑器靠 BOM 认编码），
+# 缩进 4 空格，其余同全局。
+[*.cs]
+charset = utf-8-bom
+indent_size = 4
+trim_trailing_whitespace = false
+
+[*.{cmd,bat,ps1}]
+end_of_line = crlf
+
+[*.md]
+trim_trailing_whitespace = false

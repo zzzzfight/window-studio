@@ -1,0 +1,58 @@
+# ---- 依赖与包管理器 ----
+node_modules/
+.pnpm-store/
+pnpm-debug.log*
+
+# ---- Web 端构建产物（由 build.mjs 生成，不要提交）----
+web/bundle.js
+web/bundle.js.map
+web/libredwg-web/
+web/samples/
+
+# ---- 调试产物 ----
+# 重点：debug/ 下是真实的 Edge / Chrome 用户配置目录，
+# 里面有 Cookies、Login Data、History、Web Data —— 一旦提交就是凭据泄露，
+# 所以整个目录永久排除，宁可误伤也不放行。
+debug/
+*.log
+
+# ---- C# 编译产物 ----
+bin/
+obj/
+.vs/
+*.dll
+*.exe
+*.pdb
+*.user
+*.suo
+cad-plugin/build/
+# 发布包不进仓库：用 GitHub Releases 挂 zip
+cad-plugin/deploy-*/
+cad-plugin/WindowStudio.bundle/
+cad-plugin/tests/out/
+cad-plugin/tmp/
+# 测试脚本会把 *-report.txt 写到当前目录，属于可再生成的证据
+**/*-report.txt
+
+# 探索性探针 / 一次性试验：记录的是"当时怎么试的"，不是构建输入。
+# 文件仍留在本地；确实想公开某个探针时 git add -f 单独加。
+cad-plugin/tests/*Probe*.cs
+cad-plugin/tests/Hello.cs
+cad-plugin/tests/GeometrySmoke.cs
+scripts/_*.py
+
+# ---- Blender / Python 渲染产物 ----
+blender/pipeline-out/
+blender/probe-out/
+blender/tmp/
+__pycache__/
+*.pyc
+
+# ---- 临时文件 ----
+*.tmp
+*.bak
+*~
+
+# 注意：samples/ 下的 .wsasset.json 虽然文件名带 tmp，但是 Web 端
+# src/main.js 里两个示例按钮直接按文件名 fetch 的（85___TMP / 85门下槛tmp），
+# 少一个克隆下来演示就少一个按钮，所以它们是**要提交的数据**，别按名字过滤。

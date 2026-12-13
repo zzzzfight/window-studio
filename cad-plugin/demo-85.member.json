@@ -1,0 +1,24 @@
+{
+  "assetCode": "85-MEN-XIAKAN",
+  "length": 1500,
+  "left": {
+    "mode": "none",
+    "angleDeg": 0,
+    "depth": 0,
+    "refEdge": "",
+    "aluOnly": true
+  },
+  "right": {
+    "mode": "angle",
+    "angleDeg": 45,
+    "depth": 0,
+    "refEdge": "外侧面",
+    "aluOnly": true
+  },
+  "pos": [
+    0,
+    0,
+    0
+  ],
+  "rotZDeg": 0
+}
