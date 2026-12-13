@@ -214,11 +214,11 @@ namespace WindowStudio.Cad
                 if (ids == null) return;
                 if (ids.Count == 0) { ed.WriteMessage("\n没选中任何构件。\n"); return; }
 
-                int axisKind, pivotKind;
+                int axisKind, pivotKind, worldAxis;
                 double angle;
                 Point3d axisP1, axisP2, pivotPt;
                 if (!AskRotate(ed, out axisKind, out pivotKind, out angle,
-                               out axisP1, out axisP2, out pivotPt)) return;
+                               out axisP1, out axisP2, out pivotPt, out worldAxis)) return;
                 if (Math.Abs(angle) < 1e-9) { ed.WriteMessage("\n角度为 0，什么都没改。\n"); return; }
 
                 using (Transaction tr = db.TransactionManager.StartTransaction())
@@ -242,6 +242,7 @@ namespace WindowStudio.Cad
                             //     这是「任意旋转」真正缺的那一档：只给自身三轴时，绕墙边、绕铰链线、
                             //     绕图里画好的任意一条线转全都做不了。Matrix3d.Rotation 本来就吃
                             //     「单位向量 + 线上一点」，所以缺的只是把这根线问出来。
+                            // 4 = 世界轴：过基点（默认起点端）、平行于世界 X/Y/Z 的直线，方向不随构件转。
                             CoordinateSystem3d cs = br.BlockTransform.CoordinateSystem3d;
                             Vector3d axisW;
                             if (axisKind == 3)
@@ -256,6 +257,13 @@ namespace WindowStudio.Cad
                                     continue;
                                 }
                                 axisW = dir.GetNormal();
+                            }
+                            else if (axisKind == 4)
+                            {
+                                // 世界轴：Vector3d.XAxis/YAxis/ZAxis 就是世界坐标，不受 UCS 影响。
+                                // 别改成 br.BlockTransform 里的轴 —— 那又回到构件自身轴了。
+                                axisW = (worldAxis == 0) ? Vector3d.XAxis
+                                      : (worldAxis == 1 ? Vector3d.YAxis : Vector3d.ZAxis);
                             }
                             else
                             {
@@ -296,6 +304,17 @@ namespace WindowStudio.Cad
                             Matrix3d m = Matrix3d.Rotation(angle * Math.PI / 180.0, axisW, pivot);
                             br.TransformBy(m);
                             ok++;
+
+                            // 世界轴这一档把实际轴和角度打出来：用户拿它和"我以为我转的是 X"对账，
+                            // 对不上当场就能看出来，不用回滚去猜。
+                            if (axisKind == 4)
+                            {
+                                string wn = (worldAxis == 0) ? "X" : (worldAxis == 1 ? "Y" : "Z");
+                                ed.WriteMessage("\n  [" + (i + 1) + "] 绕世界 " + wn + " 轴、过"
+                                    + (pivotKind == 0 ? "起点" : "点") + " ("
+                                    + Report.Fmt(pivot.X, 1) + ", " + Report.Fmt(pivot.Y, 1) + ", "
+                                    + Report.Fmt(pivot.Z, 1) + ") 旋转 " + Report.Fmt(angle, 3) + "°");
+                            }
                         }
                         catch (System.Exception ex)
                         {
@@ -641,7 +660,8 @@ namespace WindowStudio.Cad
         /// 是「轴没定出来」还是「转了但看起来没动」，所以让他直接重选第二点，最多 8 次。
         /// </summary>
         static bool AskRotate(Editor ed, out int axisKind, out int pivotKind, out double angle,
-                              out Point3d axisP1, out Point3d axisP2, out Point3d pivotPt)
+                              out Point3d axisP1, out Point3d axisP2, out Point3d pivotPt,
+                              out int worldAxis)
         {
             axisKind = 2;       // 默认绕料长轴
             pivotKind = 0;      // 默认起点端
@@ -649,18 +669,39 @@ namespace WindowStudio.Cad
             axisP1 = Point3d.Origin;
             axisP2 = Point3d.Origin;
             pivotPt = Point3d.Origin;
+            worldAxis = 0;      // 0/1/2 = 世界 X/Y/Z，只有 W 路线用得上
 
             PromptKeywordOptions o = new PromptKeywordOptions(
-                "\n绕构件的哪根轴转 [Z=料长轴(摆扇)/X=剖面U轴/Y=剖面V轴/A=两点定任意轴]");
+                "\n绕哪根轴 [Z=料长/X=剖面U/Y=剖面V/A=两点定轴/W=世界轴]");
             o.AllowNone = true;
             o.Keywords.Add("Z", "Z", "料长轴：像开窗一样把整根料摆开");
-            o.Keywords.Add("X", "X", "剖面横向轴：把料翻倒");
-            o.Keywords.Add("Y", "Y", "剖面纵向轴：把料翻倒");
+            o.Keywords.Add("X", "X", "剖面横向轴：把料翻倒（构件自身 U 轴）");
+            o.Keywords.Add("Y", "Y", "剖面纵向轴：把料翻倒（构件自身 V 轴）");
             o.Keywords.Add("A", "A", "任意轴：点两个世界点定一条直线，绕它转");
+            o.Keywords.Add("W", "W", "世界轴：过构件起点、平行于世界 X/Y/Z 轴");
             PromptResult r = ed.GetKeywords(o);
             if (r.Status != PromptStatus.OK) return false;
             string kw = (r.StringResult ?? "").Trim().ToUpperInvariant();
-            axisKind = (kw == "X") ? 0 : (kw == "Y" ? 1 : (kw == "A" ? 3 : 2));
+            axisKind = (kw == "X") ? 0 : (kw == "Y") ? 1 : (kw == "A") ? 3 : (kw == "W") ? 4 : 2;
+
+            // W 路线再追问一次方向。
+            // 为什么要单列这一档：X/Y/Z 是**构件自己的**三根轴，构件转过了它们也跟着转；
+            // 用户嘴上说的"绕 X 轴"绝大多数指世界 X（或当前 UCS 的 X，这里一律用世界）
+            // —— 一根已经躺倒的横料想立起来，用自身轴永远对不上。之前只能拿 A 点两点
+            // 去凑，能凑出来但每次都要输坐标，太绕。
+            if (axisKind == 4)
+            {
+                PromptKeywordOptions pw = new PromptKeywordOptions(
+                    "\n世界轴方向 [X=世界X(绕横轴翻倒)/Y=世界Y/Z=世界Z(俯视平面内转)]");
+                pw.AllowNone = true;
+                pw.Keywords.Add("X", "X", "世界 X 轴");
+                pw.Keywords.Add("Y", "Y", "世界 Y 轴");
+                pw.Keywords.Add("Z", "Z", "世界 Z 轴");
+                PromptResult rw = ed.GetKeywords(pw);
+                if (rw.Status == PromptStatus.Cancel) return false;
+                string kwW = (rw.Status == PromptStatus.OK) ? (rw.StringResult ?? "").Trim().ToUpperInvariant() : "";
+                worldAxis = (kwW == "Y") ? 1 : (kwW == "Z" ? 2 : 0);
+            }
 
             if (axisKind == 3)
             {
