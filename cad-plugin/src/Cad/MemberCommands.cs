@@ -319,6 +319,153 @@ namespace WindowStudio.Cad
             ed.WriteMessage("\n");
         }
 
+        // ------------------------------------------------------------------ WS_COPY
+
+        /// <summary>
+        /// 整体复制构件：选构件 → 点基点（默认点选，建议拿角点）→ 点目标点，可连续点，回车结束。
+        ///
+        /// 原生 COPY 其实也能复制块参照，但它对「构件」不做任何校验：复制出来的是不是构件、
+        /// 参数跟没跟过去，用户只能事后再敲 WS_INFO 才看得出来。这里把两件事补齐：
+        ///   ① 复制完当场说清楚复制了几处、几个；一次都没复制就回车必须明说，不能静默退出。
+        ///   ② 参数（XData）显式跟着走 —— 复制品不能 WS_LENGTH / WS_CUT 的话，
+        ///      等于复制了一堆"看着像构件的死块"，比复制不出来更坑。
+        /// </summary>
+        [CommandMethod("WS_COPY")]
+        public void WsCopy()
+        {
+            Document doc = Application.DocumentManager.MdiActiveDocument;
+            if (doc == null) return;
+            Editor ed = doc.Editor;
+            Database db = doc.Database;
+
+            ed.WriteMessage("\n========== WS_COPY · 整体复制构件 (" + AssetCommands.VersionTag + ") ==========");
+            ed.WriteMessage("\n跟 COPY 一样：选构件 → 点基点 → 点目标点。基点默认点选（建议拿构件上的角点）；"
+                          + "也可以按 S/C/E 用构件自己的起点/中点/末端整根平移。");
+            ed.WriteMessage("\n复制出来的构件参数、剖面、刀口都跟着走，改其中一个不影响另一个。");
+
+            try
+            {
+                List<ObjectId> ids = SelectMembers(ed, "选择要复制的构件（块参照）");
+                if (ids == null) return;
+                if (ids.Count == 0) { ed.WriteMessage("\n没选中任何构件。\n"); return; }
+
+                // ---- 基点 ----
+                // 0/1/2 沿料轴取（每根构件各自算）；3 = 用户点选的那个世界点。
+                // 默认（直接点图）就是 3：复制过去通常拿构件上的一个角点当基准，
+                // 先让用户点准它，比先猜"起点在哪"直观。
+                int baseKind;
+                Point3d basePick = Point3d.Origin;
+                PromptPointOptions pbo = new PromptPointOptions(
+                    "\n复制基点 [S=起点端/C=中点/E=末端]（直接在图上点一点 = 拿那个点当基点）");
+                pbo.Keywords.Add("S", "S", "起点端");
+                pbo.Keywords.Add("C", "C", "中点");
+                pbo.Keywords.Add("E", "E", "末端");
+                PromptPointResult rp = ed.GetPoint(pbo);
+                if (rp.Status != PromptStatus.OK) { ed.WriteMessage("\n已取消。\n"); return; }
+                string kw = (rp.StringResult ?? "").Trim().ToUpperInvariant();
+                if (kw == "S") baseKind = 0;
+                else if (kw == "C") baseKind = 1;
+                else if (kw == "E") baseKind = 2;
+                else { baseKind = 3; basePick = rp.Value; }
+
+                int placements = 0, made = 0, fail = 0;
+                using (Transaction tr = db.TransactionManager.StartTransaction())
+                {
+                    // 连续复制：同一个基点，点一次生成一处，回车结束。
+                    while (true)
+                    {
+                        PromptPointResult rd = ed.GetPoint("\n复制到（回车结束）: ");
+                        if (rd.Status != PromptStatus.OK) break;
+                        Point3d dest = rd.Value;
+                        placements++;
+
+                        for (int i = 0; i < ids.Count; i++)
+                        {
+                            BlockReference copy = null;
+                            try
+                            {
+                                BlockReference br = tr.GetObject(ids[i], OpenMode.ForRead) as BlockReference;
+                                if (br == null) { fail++; continue; }
+
+                                // 不是构件就别复制 —— 复制一个普通块出去，用户会以为自己复制的是构件。
+                                MemberParams p = MemberStore.Read(br);
+                                if (p == null) { fail++; continue; }
+
+                                // 基点：S/C/E 用这根构件自己的料轴位置，所以多选时是
+                                // 「每根各自把那个点放到目标点」，也就是整根平移复制。
+                                Point3d bp;
+                                if (baseKind == 3)
+                                {
+                                    bp = basePick;
+                                }
+                                else
+                                {
+                                    CoordinateSystem3d cs = br.BlockTransform.CoordinateSystem3d;
+                                    double along = (baseKind == 1) ? p.Length * 0.5 : (baseKind == 2 ? p.Length : 0.0);
+                                    Vector3d az = cs.Zaxis;
+                                    try { az = az.GetNormal(); } catch { az = Vector3d.ZAxis; }
+                                    bp = new Point3d(cs.Origin.X + az.X * along,
+                                                     cs.Origin.Y + az.Y * along,
+                                                     cs.Origin.Z + az.Z * along);
+                                }
+
+                                // 克隆块参照：块定义是共用的（几何不复制一份，省图纸体积），
+                                // XData 通常也会跟着克隆。但这里不赌 —— 见下面的显式 Write。
+                                copy = br.Clone() as BlockReference;
+                                if (copy == null) { fail++; continue; }
+
+                                copy.TransformBy(Matrix3d.Displacement(dest - bp));
+
+                                BlockTableRecord space = tr.GetObject(br.OwnerId, OpenMode.ForWrite) as BlockTableRecord;
+                                if (space == null) { copy.Dispose(); copy = null; fail++; continue; }
+                                space.AppendEntity(copy);
+                                tr.AddNewlyCreatedDBObject(copy, true);
+
+                                // 显式再写一遍参数：WS_INFO / WS_LENGTH / WS_CUT 全靠这份 XData
+                                // 认构件。万一哪天克隆的语义变了（换 DeepClone、或有人改了 Read），
+                                // 复制品至少还是构件，不会退化成"看着像的普通块"。
+                                MemberStore.Write(copy, p, db, tr);
+                                made++;
+                            }
+                            catch (System.Exception ex)
+                            {
+                                fail++;
+                                // 写参数失败时把半成品删掉：留在图上就是一个不能用的块，比没有更糟。
+                                if (copy != null)
+                                {
+                                    try { copy.Erase(); } catch { }
+                                    try { copy.Dispose(); } catch { }
+                                }
+                                ed.WriteMessage("\n  [" + (i + 1) + "] 复制失败：" + ex.Message);
+                            }
+                        }
+                    }
+
+                    // 一次都没复制就回车：必须明说。静默退出会让人以为复制成功了，
+                    // 而且图纸上确实什么都没多出来，回头很难查是不是命令没生效。
+                    if (made == 0)
+                    {
+                        tr.Commit();
+                        ed.WriteMessage("\n没有复制任何构件（" + (placements > 0 ? "选中的对象里有不是构件的" : "没给复制点") + "）。\n");
+                        return;
+                    }
+
+                    tr.Commit();
+                    Regen(doc);
+
+                    ed.WriteMessage("\n复制：" + placements + " 处 × " + ids.Count + " 根 = " + made + " 个构件"
+                                  + (fail > 0 ? ("，" + fail + " 个跳过/失败") : "") + "。");
+                    ed.WriteMessage("\n（复制品带着参数走：选中它敲 WS_INFO / WS_LENGTH / WS_CUT 都认，"
+                                  + "改一个不影响另一个。）");
+                    ed.WriteMessage("\n");
+                }
+            }
+            catch (System.Exception ex)
+            {
+                ed.WriteMessage("\nWS_COPY 出错：" + ex.Message + "\n");
+            }
+        }
+
         // ------------------------------------------------------------------ 内部
 
         internal sealed class MemberJob

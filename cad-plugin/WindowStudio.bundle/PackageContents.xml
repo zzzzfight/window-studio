@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AutoCAD Autoloader 清单。
+  结构照抄本机已经装成功的 AutomesherLT.bundle（%APPDATA%\Autodesk\ApplicationPlugins\），
+  以确保 AutoCAD 2020 的 Autoloader 能认这个包。
+
+  用法：把整个 WindowStudio.bundle 文件夹放到
+      %APPDATA%\Autodesk\ApplicationPlugins\      （当前用户，无需管理员）
+      C:\ProgramData\Autodesk\ApplicationPlugins\  （全机器，需要管理员）
+  然后重启 AutoCAD，命令行直接敲 WS_EXTRUDE（首次调用时自动加载）。
+  调试时也可用 NETLOAD 手动加载 Contents\Windows\WindowStudio.dll。
+
+  注意：不要把本 bundle 放在 DSH 工作区里让 AutoCAD 直接 NETLOAD —— .NET Framework
+  会把该工作区判定为「网络位置」，触发 loadFromRemoteSources 拦截而拒绝加载。
+-->
+<ApplicationPackage
+    SchemaVersion="1.0"
+    AutodeskProduct="AutoCAD"
+    Name="WindowStudio"
+    Description="型材 3D 工坊 - 剖面拉伸"
+    AppVersion="0.7.8"
+    FriendlyVersion="0.7.8"
+    ProductType="Application"
+    ProductCode="{8F2A1C40-4B7E-4D19-9C33-6A1E5B0D7F21}"
+    AppNameSpace="windowstudio.local"
+    Author="WindowStudio"
+    HelpFile="./Contents/Help/readme.htm">
+
+  <CompanyDetails
+      Name="WindowStudio"
+      Url="http://localhost:8765"
+      Email="support@example.com" />
+
+  <!-- AutoCAD 2020 = R23.1；R24.3 = 2024。
+
+       ⚠ 每加一个 [CommandMethod("X")]，必须在本文件的 <Commands> 段里同步加一条
+       对应的 Command Local="X" 声明。否则 AutoCAD 不会为这个命令加载本 DLL，
+       敲它只会得到「未知命令 WS_X」。build.cmd 里有自动校验（ManifestCheck）挡这个坑。
+
+       LoadOnAutoCADStartup 已开：启动即载入，之后所有 [CommandMethod] 都可用，
+       即使漏写 <Commands> 也不会再出现「未知命令」。 -->
+  <Components Description="AutoCAD 2020-2024">
+    <RuntimeRequirements
+        OS="Win64"
+        Platform="AutoCAD*"
+        SeriesMin="R23.1"
+        SeriesMax="R24.3" />
+
+    <ComponentEntry
+        AppName="WindowStudio"
+        Version="0.7.8"
+        ModuleName="./Contents/Windows/WindowStudio.dll"
+        AppDescription="型材 3D 工坊：剖面 Region 纵向拉伸成 3D 型材，并导出数字资产"
+        PerDocument="False"
+        LoadOnAppearance="True"
+        LoadOnAutoCADStartup="True"
+        LoadOnCommandInvocation="True">
+      <Commands>
+        <Command Local="WS_EXTRUDE" Global="WS_EXTRUDE" />
+        <Command Local="WS_ASSET" Global="WS_ASSET" />
+        <Command Local="WS_VOID" Global="WS_VOID" />
+        <Command Local="WS_SOLID" Global="WS_SOLID" />
+        <Command Local="WS_LENGTH" Global="WS_LENGTH" />
+        <Command Local="WS_CUT" Global="WS_CUT" />
+        <Command Local="WS_INFO" Global="WS_INFO" />
+        <Command Local="WS_VIEW" Global="WS_VIEW" />
+        <Command Local="WS_ROTATE" Global="WS_ROTATE" />
+        <Command Local="WS_VER" Global="WS_VER" />
+        <Command Local="WS_COPY" Global="WS_COPY" />
+      </Commands>
+    </ComponentEntry>
+  </Components>
+
+</ApplicationPackage>

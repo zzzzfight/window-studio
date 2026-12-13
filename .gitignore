@@ -28,7 +28,9 @@ obj/
 cad-plugin/build/
 # 发布包不进仓库：用 GitHub Releases 挂 zip
 cad-plugin/deploy-*/
-cad-plugin/WindowStudio.bundle/
+cad-plugin/WindowStudio.bundle/Contents/Windows/
+!cad-plugin/WindowStudio.bundle/PackageContents.xml
+!cad-plugin/WindowStudio.bundle/Contents/Help/readme.htm
 cad-plugin/tests/out/
 cad-plugin/tmp/
 # 测试脚本会把 *-report.txt 写到当前目录，属于可再生成的证据

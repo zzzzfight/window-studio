@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>WindowStudio 型材 3D 工坊</title></head>
+<body>
+<h1>WindowStudio —— AutoCAD 插件</h1>
+
+<p>与 Web 端 <a href="http://localhost:8765">型材 3D 工坊</a> 共享同一套构件数据约定：
+截面居中于原点、沿拉伸轴双向各半、尺寸单位毫米、姿态用 XYZ 欧拉角（度）。</p>
+
+<h2>命令</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><th>命令</th><th>作用</th></tr>
+<tr><td><code>WS_EXTRUDE</code></td><td>选择剖面 <b>Region</b>，输入长度，直接生成居中的 3D 型材实体（Solid3d）。</td></tr>
+<tr><td><code>WS_MOVE_AXIS</code></td><td>选择实体，选 X/Y/Z 轴，输入距离 —— 只沿一根轴平移，绝不分量到别的轴。</td></tr>
+<tr><td><code>WS_ROTATE_END</code></td><td>选择实体，捕捉拾取<b>端点</b>作为轴心，选 X/Y/Z 轴，输入角度 —— 绕该端点旋转，端点自身不动。</td></tr>
+<tr><td><code>WS_LIST</code></td><td>汇总选中构件的截面尺寸、长度与体积。</td></tr>
+</table>
+
+<h2>安装</h2>
+<ol>
+<li>把 <code>WindowStudio.bundle</code> 整个文件夹复制到
+    <code>%APPDATA%\Autodesk\ApplicationPlugins\</code>（无需管理员）。</li>
+<li>重启 AutoCAD。命令行输入 <code>WS_EXTRUDE</code> 验证。</li>
+</ol>
+
+<h2>为什么这里不需要 DWG 转换</h2>
+<p>Web 端必须把 DWG 转成 DXF 才能读，而剖面的主体往往是 ACIS <code>REGION</code>，
+DXF 里只剩一个引用。在 AutoCAD 内部，<code>Region</code> 是可直接访问的实体，
+<code>Solid3d.CreateExtrudedSolid()</code> 一步就能拉伸 —— 这正是插件相对 Web 端的最大优势。</p>
+</body>
+</html>
