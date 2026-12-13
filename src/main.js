@@ -18,6 +18,7 @@ import {
   applyMaterialToAll,
   DEFAULT_MATERIAL,
 } from './members.js';
+import { rectTubeProfile, platformMembers } from './platform.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -201,7 +202,7 @@ function buildMemberGroup(member) {
 
   for (let si = 0; si < shapeCount; si++) {
     const s = p.shapes[si];
-    const geo = extrudeShape(s, p, L);
+    const geo = extrudeShape(s, p, L, member.cut ?? null);
     // Which colour each surface gets: the finish preset owns the aluminium
     // profiles and paints their elevation face + bare-alloy cross-section;
     // every other part class keeps the colours the CAD side gave it. See
@@ -1222,6 +1223,38 @@ async function loadSample() {
     hideLoading();
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* 两层平台：图1/图2 的实测尺寸，48 根 50×100×2 方管                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * 外层平台（8000 × 6800）+ 中央平台（外包 2400 × 1200 / 净空 2200 × 1000，抬高 702）。
+ * 截面只建一份 —— 48 根的断面完全相同，共用同一个 profile 对象；
+ * 每根的长度 / 位置 / 姿态由 src/platform.js 的 platformMembers() 算出来。
+ * 那个模块是纯数据、不碰 three 场景，所以 scripts/test-platform.mjs
+ * 能在 node 里把整套几何断言跑绿（48 根、净空、外沿、世界包围盒、欧拉姿态、斜撑立面落差）。
+ */
+function addPlatforms() {
+  clearMembers();
+  const profile = rectTubeProfile();                 // 方管 50 × 100 × 2
+  const { members } = platformMembers(profile);
+  for (const m of members) {
+    addMember(profile, m.name, {
+      length: m.length,
+      px: m.px, py: m.py, pz: m.pz,                    // mm，构件局部 +Z 轴线
+      rx: m.rx, ry: m.ry, rz: m.rz,                    // 度，Euler XYZ
+      material: DEFAULT_MATERIAL,
+      shapeStyles: profile.styles,
+    });
+  }
+  refreshGlobalBounds();
+  setView('iso');
+  const total = members.reduce((s, m) => s + m.length, 0);
+  toast(`已生成 ${members.length} 根方管（下料合计 ${(total / 1000).toFixed(2)} m）：外层平台 8000 × 6800，中央平台抬高 702`);
+}
+
+$('#platform').addEventListener('click', addPlatforms);
 
 $('#sample').addEventListener('click', loadSample);
 

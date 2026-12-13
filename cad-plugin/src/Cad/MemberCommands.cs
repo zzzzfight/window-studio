@@ -204,7 +204,9 @@ namespace WindowStudio.Cad
             Editor ed = doc.Editor;
             Database db = doc.Database;
 
-            ed.WriteMessage("\n========== WS_ROTATE · 绕构件自身轴旋转 (" + AssetCommands.VersionTag + ") ==========");
+            ed.WriteMessage("\n========== WS_ROTATE · 绕自身轴 / 任意空间轴旋转 (" + AssetCommands.VersionTag + ") ==========");
+            ed.WriteMessage("\n要绕一条任意直线转（墙边、铰链线、图里画好的线）：选轴时按 A，"
+                          + "点两个点定这条线，轴心就是这条线本身；基准点按 P 还能另点一个任意轴心。");
 
             try
             {
@@ -214,7 +216,9 @@ namespace WindowStudio.Cad
 
                 int axisKind, pivotKind;
                 double angle;
-                if (!AskRotate(ed, out axisKind, out pivotKind, out angle)) return;
+                Point3d axisP1, axisP2, pivotPt;
+                if (!AskRotate(ed, out axisKind, out pivotKind, out angle,
+                               out axisP1, out axisP2, out pivotPt)) return;
                 if (Math.Abs(angle) < 1e-9) { ed.WriteMessage("\n角度为 0，什么都没改。\n"); return; }
 
                 using (Transaction tr = db.TransactionManager.StartTransaction())
@@ -230,23 +234,64 @@ namespace WindowStudio.Cad
                             MemberParams p = MemberStore.Read(br);
                             if (p == null) { ed.WriteMessage("\n  [" + (i + 1) + "] 不是构件（没有参数），已跳过。"); fail++; continue; }
 
-                            // 构件的三根自身轴：X/Y 是剖面的 u/v，Z 是料长方向。
+                            // ---- 转轴 ----
+                            // 0/1/2 = 构件自身的 X/Y/Z 三根轴：X/Y 是剖面的 u/v，Z 是料长方向。
                             // 用 BlockTransform 而不是 Normal：Normal 只给出「块平面法向」，
                             // 滚转角会让它与真实料长方向差一个角度。
+                            // 3 = 用户点的两个世界点定的一条空间直线，方向 P1→P2、轴心就是这条线。
+                            //     这是「任意旋转」真正缺的那一档：只给自身三轴时，绕墙边、绕铰链线、
+                            //     绕图里画好的任意一条线转全都做不了。Matrix3d.Rotation 本来就吃
+                            //     「单位向量 + 线上一点」，所以缺的只是把这根线问出来。
                             CoordinateSystem3d cs = br.BlockTransform.CoordinateSystem3d;
-                            Vector3d axisW = (axisKind == 0) ? cs.Xaxis : (axisKind == 1 ? cs.Yaxis : cs.Zaxis);
-                            try { axisW = axisW.GetNormal(); } catch { axisW = Vector3d.ZAxis; }
+                            Vector3d axisW;
+                            if (axisKind == 3)
+                            {
+                                // AskRotate 已经挡住了重合点，这里再兜一次：退化轴宁可不转这一根，
+                                // 也不能让 GetNormal() 抛出去，把整批构件的循环断在中间。
+                                Vector3d dir = axisP2 - axisP1;
+                                if (dir.Length < 1e-6)
+                                {
+                                    ed.WriteMessage("\n  [" + (i + 1) + "] 轴线两点重合，已跳过。");
+                                    fail++;
+                                    continue;
+                                }
+                                axisW = dir.GetNormal();
+                            }
+                            else
+                            {
+                                axisW = (axisKind == 0) ? cs.Xaxis : (axisKind == 1 ? cs.Yaxis : cs.Zaxis);
+                                try { axisW = axisW.GetNormal(); } catch { axisW = Vector3d.ZAxis; }
+                            }
 
-                            // 基准点沿**料长方向**取：起点端 / 中点 / 末端。
+                            // ---- 轴心 ----
+                            // 0/1/2 = 沿**料长方向**取：起点端 / 中点 / 末端。
                             // 摆门窗扇时基准点就是铰链所在的角，所以这个选择比角度本身还重要。
-                            double along = (pivotKind == 1) ? p.Length * 0.5 : (pivotKind == 2 ? p.Length : 0.0);
-                            Point3d origin = cs.Origin;
-                            Vector3d axisZ = cs.Zaxis;
-                            try { axisZ = axisZ.GetNormal(); } catch { axisZ = Vector3d.ZAxis; }
-                            Point3d pivot = new Point3d(
-                                origin.X + axisZ.X * along,
-                                origin.Y + axisZ.Y * along,
-                                origin.Z + axisZ.Z * along);
+                            // 3 = 用户拾取的那一个世界点；多选时所有构件共用它（要各转各的角，
+                            //     就分几次选）。原来只能选三个"料上的点"，绕窗框角点转根本做不到。
+                            // 4 = 任意轴专用：轴心就是用户点出来的那条线（取 axisP1 当线上一点）。
+                            Point3d pivot;
+                            if (pivotKind == 3)
+                            {
+                                pivot = pivotPt;
+                            }
+                            else if (pivotKind == 4)
+                            {
+                                // 少这一支的话，方向对了、位置却偏：构件会绕一根**平行**于
+                                // 用户点的墙边、但过自己起点的轴转 —— 看起来在动，却永远对不上
+                                // 那条线，而且越转越远。这是"看起来能用"的错里最难查的一种。
+                                pivot = axisP1;
+                            }
+                            else
+                            {
+                                double along = (pivotKind == 1) ? p.Length * 0.5 : (pivotKind == 2 ? p.Length : 0.0);
+                                Point3d origin = cs.Origin;
+                                Vector3d axisZ = cs.Zaxis;
+                                try { axisZ = axisZ.GetNormal(); } catch { axisZ = Vector3d.ZAxis; }
+                                pivot = new Point3d(
+                                    origin.X + axisZ.X * along,
+                                    origin.Y + axisZ.Y * along,
+                                    origin.Z + axisZ.Z * along);
+                            }
 
                             Matrix3d m = Matrix3d.Rotation(angle * Math.PI / 180.0, axisW, pivot);
                             br.TransformBy(m);
@@ -263,7 +308,8 @@ namespace WindowStudio.Cad
                     Regen(doc);
 
                     ed.WriteMessage("\n旋转：" + ok + " 根成功" + (fail > 0 ? ("，" + fail + " 根跳过/失败") : "") + "。");
-                    ed.WriteMessage("\n（只改了朝向，参数和剖面都没动 —— WS_LENGTH / WS_CUT 照常可用。）");
+                    ed.WriteMessage("\n（只改了朝向，参数和剖面都没动 —— WS_LENGTH / WS_CUT 照常可用；"
+                                  + "绕任意轴转出去也一样，几何是按块定义局部坐标重算的。）");
                 }
             }
             catch (System.Exception ex)
@@ -431,39 +477,114 @@ namespace WindowStudio.Cad
         }
 
         /// <summary>
-        /// 问「绕哪根自身轴 / 基准点 / 角度」。
+        /// 问「绕哪根轴 / 基准点 / 角度」。
         ///
         /// 三个提示都用 AllowNone：回车 = 接受默认，熟练用户就是「回车、回车、30、回车」。
         /// 但**不设** Keywords.Default —— 那个 setter 会立刻去集合里按名字查，
         /// 查不到就抛 ArgumentNullException（WS_VIEW 正是这么崩过一次的）。
+        ///
+        /// 0.12.0 补了两档，补的就是用户说的「只能绕 Z 摆扇，没法任意转」：
+        ///   · 轴   A = 两点定任意空间轴（原来只有构件自身 X/Y/Z）
+        ///   · 轴心 P = 拾取任意世界点（原来只能选起点端/中点/末端）
+        /// 之所以用「两点定直线」而不是欧拉角：门窗现场的人指着一根墙边/一根铰链线说
+        /// 「绕这条转」是最直接的说法，两点是他唯一能准确表达这根线的方式；
+        /// 欧拉角还得先想清楚先后顺序，反而更容易转错。
+        ///
+        /// 两点重合必须当场拦下：方向 P1→P2 退化时 GetNormal() 会抛异常，而且用户分不清
+        /// 是「轴没定出来」还是「转了但看起来没动」，所以让他直接重选第二点，最多 8 次。
         /// </summary>
-        static bool AskRotate(Editor ed, out int axisKind, out int pivotKind, out double angle)
+        static bool AskRotate(Editor ed, out int axisKind, out int pivotKind, out double angle,
+                              out Point3d axisP1, out Point3d axisP2, out Point3d pivotPt)
         {
             axisKind = 2;       // 默认绕料长轴
             pivotKind = 0;      // 默认起点端
             angle = 30.0;
+            axisP1 = Point3d.Origin;
+            axisP2 = Point3d.Origin;
+            pivotPt = Point3d.Origin;
 
             PromptKeywordOptions o = new PromptKeywordOptions(
-                "\n绕构件的哪根轴转 [Z=料长轴(摆扇)/X=剖面U轴/Y=剖面V轴]");
+                "\n绕构件的哪根轴转 [Z=料长轴(摆扇)/X=剖面U轴/Y=剖面V轴/A=两点定任意轴]");
             o.AllowNone = true;
             o.Keywords.Add("Z", "Z", "料长轴：像开窗一样把整根料摆开");
             o.Keywords.Add("X", "X", "剖面横向轴：把料翻倒");
             o.Keywords.Add("Y", "Y", "剖面纵向轴：把料翻倒");
+            o.Keywords.Add("A", "A", "任意轴：点两个世界点定一条直线，绕它转");
             PromptResult r = ed.GetKeywords(o);
             if (r.Status != PromptStatus.OK) return false;
             string kw = (r.StringResult ?? "").Trim().ToUpperInvariant();
-            axisKind = (kw == "X") ? 0 : (kw == "Y" ? 1 : 2);
+            axisKind = (kw == "X") ? 0 : (kw == "Y" ? 1 : (kw == "A" ? 3 : 2));
 
-            PromptKeywordOptions p = new PromptKeywordOptions(
-                "\n旋转基准点 [S=起点端(默认)/C=料轴中点/E=末端]");
-            p.AllowNone = true;
-            p.Keywords.Add("S", "S", "起点端不动（铰链在起点时选这个）");
-            p.Keywords.Add("C", "C", "料轴中点不动");
-            p.Keywords.Add("E", "E", "末端不动");
-            PromptResult r2 = ed.GetKeywords(p);
-            if (r2.Status != PromptStatus.OK) return false;
-            string kw2 = (r2.StringResult ?? "").Trim().ToUpperInvariant();
-            pivotKind = (kw2 == "C") ? 1 : (kw2 == "E" ? 2 : 0);
+            if (axisKind == 3)
+            {
+                PromptPointOptions pa = new PromptPointOptions("\n轴线的第一点");
+                pa.AllowNone = false;
+                PromptPointResult ra = ed.GetPoint(pa);
+                if (ra.Status != PromptStatus.OK) return false;
+                axisP1 = ra.Value;
+
+                bool gotAxis = false;
+                for (int attempt = 0; attempt < 8; attempt++)
+                {
+                    // UseBasePoint + BasePoint：第二点会从第一点拉一条橡皮筋线，
+                    // 用户能"看见"自己正在定的那根轴，比盲输坐标可靠得多。
+                    PromptPointOptions pb = new PromptPointOptions("\n轴线的第二点（不能和第一点重合）");
+                    pb.UseBasePoint = true;
+                    pb.BasePoint = ra.Value;
+                    PromptPointResult rb = ed.GetPoint(pb);
+                    if (rb.Status != PromptStatus.OK) return false;
+                    if ((rb.Value - ra.Value).Length < 1e-6)
+                    {
+                        ed.WriteMessage("\n两点重合，轴线方向定不出来，请重选第二点。\n");
+                        continue;
+                    }
+                    axisP2 = rb.Value;
+                    gotAxis = true;
+                    break;
+                }
+                if (!gotAxis) { ed.WriteMessage("\n轴线一直没定出来，已取消。\n"); return false; }
+            }
+
+            // 轴心。
+            // 任意轴这条线路上不能再问"S/C/E"：那三个都是**料身上的点**，拿它们当轴心会
+            // 得到一根「方向对、位置偏」的平行轴 —— 用户点的是墙面那条线，转出来却不是绕它，
+            // 这是最恶心的一类错（看起来动了，位置慢慢漂）。所以任意轴默认就用这条线本身
+            // （pivotKind = 4，取 axisP1 当线上一点），想要平行轴请显式按 P 另点。
+            if (axisKind == 3)
+            {
+                PromptKeywordOptions pq = new PromptKeywordOptions(
+                    "\n旋转轴心 [L=就用这条线(默认)/P=另拾取一个轴心点]");
+                pq.AllowNone = true;
+                pq.Keywords.Add("L", "L", "轴心就取这条线本身（推荐）");
+                pq.Keywords.Add("P", "P", "另点一个世界点当轴心（得到平行轴）");
+                PromptResult rq = ed.GetKeywords(pq);
+                if (rq.Status != PromptStatus.OK) return false;
+                string kwq = (rq.StringResult ?? "").Trim().ToUpperInvariant();
+                pivotKind = (kwq == "P") ? 3 : 4;
+            }
+            else
+            {
+                PromptKeywordOptions p = new PromptKeywordOptions(
+                    "\n旋转基准点 [S=起点端(默认)/C=料轴中点/E=末端/P=拾取任意点]");
+                p.AllowNone = true;
+                p.Keywords.Add("S", "S", "起点端不动（铰链在起点时选这个）");
+                p.Keywords.Add("C", "C", "料轴中点不动");
+                p.Keywords.Add("E", "E", "末端不动");
+                p.Keywords.Add("P", "P", "拾取任意点当轴心（世界坐标）");
+                PromptResult r2 = ed.GetKeywords(p);
+                if (r2.Status != PromptStatus.OK) return false;
+                string kw2 = (r2.StringResult ?? "").Trim().ToUpperInvariant();
+                pivotKind = (kw2 == "C") ? 1 : (kw2 == "E" ? 2 : (kw2 == "P" ? 3 : 0));
+            }
+
+            if (pivotKind == 3)
+            {
+                PromptPointOptions pp = new PromptPointOptions("\n点一下轴心（任意位置，世界坐标）");
+                pp.AllowNone = false;
+                PromptPointResult pr = ed.GetPoint(pp);
+                if (pr.Status != PromptStatus.OK) return false;
+                pivotPt = pr.Value;
+            }
 
             PromptDoubleOptions d = new PromptDoubleOptions(
                 "\n旋转角度（度，正值按右手定则/逆时针，可为负）");

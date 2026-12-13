@@ -7,7 +7,7 @@
     "build": "node build.mjs",
     "dev": "node server.mjs",
     "sample": "node scripts/make-sample.mjs",
-    "test": "node scripts/test-members.mjs && node scripts/test-scene.mjs && node scripts/test-gizmo.mjs && node scripts/test-model.mjs && node scripts/test-splines.mjs && node scripts/test-finish.mjs && node scripts/check-dom.mjs"
+    "test": "node scripts/test-members.mjs && node scripts/test-scene.mjs && node scripts/test-gizmo.mjs && node scripts/test-model.mjs && node scripts/test-splines.mjs && node scripts/test-finish.mjs && node scripts/test-platform.mjs && node scripts/test-platform-joints.mjs && node scripts/check-dom.mjs"
   },
   "dependencies": {
     "@cadview/dwg": "^0.2.0",
