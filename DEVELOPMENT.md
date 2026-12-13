@@ -65,6 +65,32 @@ build.cmd deploy     :: 再装进 %APPDATA%\Autodesk\ApplicationPlugins\WindowSt
 
 `build.cmd` 故意只用 ASCII：cmd.exe 按 OEM 代码页（GBK）读批处理，UTF-8 中文会把脚本读坏。中文文档都在 markdown 里。
 
+### 4.1 仓库放 WSL、编译留在 Windows（可选）
+
+代码主库可以放在 WSL 里（编辑和 `git` 都在 Linux 侧，快、权限正常），编译仍回 Windows 跑——
+`csc.exe` 和插件硬依赖的 4 个 AutoCAD DLL（`acmgd` / `acdbmgd` / `accoremgd` / `acdbmgdbrep`）只在
+Windows 上有。Windows 能直接读写 WSL 的文件系统，所以中间不需要 rsync，更不用双份仓库。
+
+**一次性**（Windows 侧；发行版名以 `wsl -l -v` 为准，如 `Ubuntu-22.04`）：
+
+```bat
+net use W: \\wsl.localhost\Ubuntu-22.04\home\ubuntu2204 /persistent:yes
+```
+
+之后就在网络盘上编：
+
+```bat
+cd /d W:\myworkspace\window-studio\cad-plugin
+build.cmd deploy
+```
+
+注意三点：
+
+- **只在一侧 `git`**（推荐 WSL 侧）。两边同时 commit / 切分支，9p 的文件锁和索引缓存会打架。
+- 先在 WSL 里 `git config core.filemode false`。drvfs 上所有文件都像 777，不关掉这一项 git 会把整棵树误报成改动。
+- 网络盘上 `csc` 比本地慢不少；嫌慢就换回「仓库放 NTFS，WSL 用 `/mnt/c/...` 访问」——编译最快，代价是 `/mnt/c` 上的 `git` 慢且要一直关着 `core.filemode`。
+- WSL 里 `git push` 需要 SSH key：`cp -r /mnt/c/Users/<你>/.ssh ~/.ssh && chmod 600 ~/.ssh/id_*`。
+
 ## 5. 测试（离线，不需要 AutoCAD）
 
 每个套件都是 `/target:exe` 的独立程序，退出码 0 = 全过。以 `CoreTests` 为例：
