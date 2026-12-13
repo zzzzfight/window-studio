@@ -782,16 +782,21 @@ namespace WindowStudio.Cad
             targetPt = Point3d.Origin;
 
             PromptKeywordOptions o = new PromptKeywordOptions(
-                "\n绕哪根轴 [Z=料长/X=剖面U/Y=剖面V/A=两点定轴/W=世界轴]");
+                "\n绕哪根轴 [Z=料长(摆扇) / X=剖面横 / Y=剖面纵 / A=铰边 / W=世界轴]  直接回车=Z");
             o.AllowNone = true;
-            o.Keywords.Add("Z", "Z", "料长轴：像开窗一样把整根料摆开");
+            o.Keywords.Add("Z", "Z", "料长轴：像开窗一样把整根料摆开（回车默认）");
+            o.Keywords.Add("L", "L", "同 Z：料长轴（记不住 Z 就按 L）");
             o.Keywords.Add("X", "X", "剖面横向轴：把料翻倒（构件自身 U 轴）");
             o.Keywords.Add("Y", "Y", "剖面纵向轴：把料翻倒（构件自身 V 轴）");
             o.Keywords.Add("A", "A", "铰边/任意轴：点两下选一条铰边，绕它转");
             o.Keywords.Add("W", "W", "世界轴：过构件起点、平行于世界 X/Y/Z 轴");
+            // 回车的处理：AllowNone=true 时按回车返回的是 Status.None（不是 OK）。
+            // 早先写成「Status != OK 就 return」，结果用户按回车整个命令直接消失，
+            // 而提示里又写着「回车=料长轴」—— 自相矛盾。现在只有 Esc 才退出，
+            // 回车/空输入一律落到默认的 Z；这正是用户"摆扇"那一下想表达的意思。
             PromptResult r = ed.GetKeywords(o);
-            if (r.Status != PromptStatus.OK) return false;
-            string kw = (r.StringResult ?? "").Trim().ToUpperInvariant();
+            if (r.Status == PromptStatus.Cancel) return false;
+            string kw = (r.Status == PromptStatus.OK) ? (r.StringResult ?? "").Trim().ToUpperInvariant() : "";
             axisKind = (kw == "X") ? 0 : (kw == "Y") ? 1 : (kw == "A") ? 3 : (kw == "W") ? 4 : 2;
 
             // W 路线再追问一次方向。
@@ -861,15 +866,15 @@ namespace WindowStudio.Cad
             else
             {
                 PromptKeywordOptions p = new PromptKeywordOptions(
-                    "\n旋转基准点 [S=起点端(默认)/C=料轴中点/E=末端/P=拾取任意点]");
+                    "\n旋转基准点 [S=起点端(默认)/C=料轴中点/E=末端/P=拾取任意点]  回车=S");
                 p.AllowNone = true;
                 p.Keywords.Add("S", "S", "起点端不动（铰链在起点时选这个）");
                 p.Keywords.Add("C", "C", "料轴中点不动");
                 p.Keywords.Add("E", "E", "末端不动");
                 p.Keywords.Add("P", "P", "拾取任意点当轴心（世界坐标）");
                 PromptResult r2 = ed.GetKeywords(p);
-                if (r2.Status != PromptStatus.OK) return false;
-                string kw2 = (r2.StringResult ?? "").Trim().ToUpperInvariant();
+                if (r2.Status == PromptStatus.Cancel) return false;
+                string kw2 = (r2.Status == PromptStatus.OK) ? (r2.StringResult ?? "").Trim().ToUpperInvariant() : "";
                 pivotKind = (kw2 == "C") ? 1 : (kw2 == "E" ? 2 : (kw2 == "P" ? 3 : 0));
             }
 
