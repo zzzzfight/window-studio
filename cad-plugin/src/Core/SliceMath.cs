@@ -191,6 +191,22 @@ namespace WindowStudio.Core
             return Scale(d, 1.0 / len);
         }
 
+        /// <summary>
+        /// 第三种切法（用户 2026-12-13）：铰边 + 另一个点 → 切面法向。
+        /// 切面必须含着铰边，所以法向就取「点到铰边这条线的垂直分量」；
+        /// 点正好落在铰边上时垂足为 0，定不出平面，返回 null。
+        /// </summary>
+        public static double[] PlaneNormalFromLine(double[] p, double[] u, double[] q)
+        {
+            double[] a = Normalize(u);
+            double[] v = new double[] { q[0] - p[0], q[1] - p[1], q[2] - p[2] };
+            double t = Dot(v, a);
+            // 点到铰边的垂直分量：它躺在切面里，是「切面内垂直于铰边」的方向 b。
+            double[] b = new double[] { v[0] - a[0] * t, v[1] - a[1] * t, v[2] - a[2] * t };
+            if (Len(b) < 1e-6) return null;          // 点压在铰边上
+            return Normalize(Cross(a, b));           // 切面法向 = 铰边 × b
+        }
+
         public static double Dot(double[] a, double[] b)
         {
             return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];

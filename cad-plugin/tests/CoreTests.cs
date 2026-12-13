@@ -1074,6 +1074,64 @@ public static class CoreTests
                   diff < 1e-12, "normal mismatch " + diff.ToString("0.#######"));
         }
 
+        {
+            Log.AppendLine();
+            Log.AppendLine("=== [21] 点定平面：铰边 + 一个点 → 切面 ===");
+
+            double[] pivot = new double[] { 40, -25, 310 };
+            double[][] hinges = new double[][] {
+                new double[] { 1, 0, 0 },
+                SliceMath.Normalize(new double[] { 1, 1, 0 }),
+                SliceMath.Normalize(new double[] { 0, 1, 1 }) };
+            Random rnd = new Random(20261214);
+            double worstD = 0, worstPar = 0, worstPerp = 0, worstUnit = 0;
+
+            foreach (double[] h in hinges)
+            {
+                for (int i = 0; i < 9; i++)
+                {
+                    double deg = -80.0 + 20.0 * i;
+                    double[] n = SliceMath.CutNormalFromHinge(h, deg);
+                    double[] b = SliceMath.Normalize(SliceMath.Cross(h, n));   // 切面内、垂于铰边的方向
+                    double r = 40.0 + rnd.NextDouble() * 460.0;
+                    double[] q = new double[] {
+                        pivot[0] + b[0] * r, pivot[1] + b[1] * r, pivot[2] + b[2] * r };
+                    double[] got = SliceMath.PlaneNormalFromLine(pivot, h, q);
+                    if (got == null) { worstD = 1e9; continue; }
+
+                    worstD = Math.Max(worstD, Math.Abs(SliceMath.PlaneDistance(pivot, got, q)));
+                    worstPar = Math.Max(worstPar, Math.Abs(Math.Abs(SliceMath.Dot(got, n)) - 1.0));
+                    worstPerp = Math.Max(worstPerp, Math.Abs(SliceMath.Dot(got, SliceMath.Normalize(h))));
+                    worstUnit = Math.Max(worstUnit, Math.Abs(SliceMath.Len(got) - 1.0));
+                }
+            }
+            Check("21a 点落在切面上、法向与「铰边+角度」那张面平行、⊥ 铰边、单位长度（三组铰边 × 九个角度）",
+                  worstD < 1e-9 && worstPar < 1e-12 && worstPerp < 1e-12 && worstUnit < 1e-12,
+                  "d=" + worstD.ToString("0.######") + " par=" + worstPar.ToString("0.########")
+                  + " perp=" + worstPerp.ToString("0.########") + " unit=" + worstUnit.ToString("0.########"));
+
+            double[] hz = SliceMath.Normalize(new double[] { 1, 1, 0 });
+            double[] onHinge = new double[] {
+                pivot[0] + hz[0] * 211.0, pivot[1] + hz[1] * 211.0, pivot[2] };
+            Check("21b 点落在铰边（含延长线）上 → 返回 null（命令提示「往料里再点一点」）",
+                  SliceMath.PlaneNormalFromLine(pivot, hz, onHinge) == null, "expected null on hinge");
+
+            double[] h2 = SliceMath.Normalize(new double[] { 0, 1, 1 });
+            double[] want = SliceMath.CutNormalFromHinge(h2, 27.5);
+            double[] inPlane = SliceMath.Normalize(SliceMath.Cross(h2, want));   // 切面内、垂于铰边
+            double[] qq = new double[] {
+                pivot[0] + inPlane[0] * 120, pivot[1] + inPlane[1] * 120, pivot[2] + inPlane[2] * 120 };
+            double[] got2 = SliceMath.PlaneNormalFromLine(pivot, h2, qq);
+            double dotErr = Math.Abs(Math.Abs(SliceMath.Dot(got2, want)) - 1.0);
+            Check("21c 由点反推的法向与「铰边+27.5°」共线（正负号无所谓，切面是同一张）",
+                  dotErr < 1e-12, "mismatch " + dotErr.ToString("0.########"));
+
+            double lo, hi;
+            bool cross = SliceMath.CrossesMaterial(
+                pivot, SliceMath.CutNormalFromHinge(h2, 0.0), 60, 80, 600, out lo, out hi);
+            Check("21d 点定出来的切面穿过料（两侧都有料，才不会只留一段）", cross, "does not cross material");
+        }
+
         // ---------------------------------------------------------- 写产物
         string assetPath = Path.Combine(outDir, "demo-85.wsasset.json");
         string memberPath = Path.Combine(outDir, "demo-85.member.json");

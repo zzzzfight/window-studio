@@ -54,7 +54,7 @@ namespace WindowStudio.Cad
         /// 这是唯一能确定「AutoCAD 内存里跑的是哪一份 DLL」的办法
         /// （bundle 目录名、清单版本号都只是磁盘上的事实，说明不了已载入的那一个）。
         /// </summary>
-        public const string VersionTag = "0.11.0";
+        public const string VersionTag = "0.12.0";
 
         [CommandMethod("WS_ASSET")]
         public void WsAsset()
@@ -1314,7 +1314,7 @@ namespace WindowStudio.Cad
             ed.WriteMessage("\n  程序集  ：" + path);
             ed.WriteMessage("\n  文件大小：" + size);
             ed.WriteMessage("\n  写入时间：" + time);
-            ed.WriteMessage("\n  提    示：0.11.0 起 WS_CUT 是「中部剖切」，两种切法（都先选构件、自动翻到透视图）： S（默认）= 点两个点定铰边 → 青色玻璃切片自动摆在视角正中（之后只能滚轮缩放、Esc）→ 输角度预览 → 确认后从中间断开、两段都留； P = 平面切法，视线锁到铰边上（铰边塌成一个点），从那个点拖一条线拖出角度、点一下即切。切面银、侧壁和空腔仍按图层线段的颜色，视图要是「真实/着色」才看得见。"
+            ed.WriteMessage("\n  提    示：0.12.0 起 WS_CUT 是「中部剖切」，三种切法（都先选构件、自动翻到透视图）： S（默认）= 点两个点定铰边 → 青色玻璃切片自动摆在视角正中（之后只能滚轮缩放、Esc）→ 输角度预览 → 确认后从中间断开、两段都留； P = 平面切法，视线锁到铰边上（铰边塌成一个点），从那个点拖一条线拖出角度、点一下即切。T = 点定平面，同样先锁到铰边上，然后在料里点一点，这一点和铰边把切面定死，拖动时切片跟着走、点一下即切。切面银、侧壁和空腔仍按图层线段的颜色，视图要是「真实/着色」才看得见。"
                           + "第一个提示应该是「选择要剖开的构件」；若还是「切法 [A/P/Q]」，内存里是旧 DLL，需完全退出 AutoCAD 再开。\n");
         }
 

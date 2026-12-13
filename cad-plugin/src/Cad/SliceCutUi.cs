@@ -42,11 +42,14 @@ namespace WindowStudio.Cad
             List<MemberCommands.MemberJob> jobs = MemberCommands.Collect(tr, ids, ed);
             if (jobs.Count == 0) { ed.WriteMessage("\n选中的对象里没有构件。"); return false; }
 
-            // ---- 1b. 切法（用户 2026-12-13 加的第二种：平面切法） ----
-            bool planeMode = AskCutMode(ed);
-            if (planeMode)
+            // ---- 1b. 切法（2026-12-13：第 2 种平面切法、第 3 种点定平面） ----
+            int mode = AskCutMode(ed);
+            if (mode == 1)
                 ed.WriteMessage("\n平面切法：铰边定好后，视线会锁到「沿着铰边看」的方向，"
                               + "铰边变成屏幕上一个点，一条线从它那里摆出来，拖着转、点一下就是那一刀。");
+            else if (mode == 2)
+                ed.WriteMessage("\n点定平面：铰边定好后，视线同样锁到「沿着铰边看」的方向，"
+                              + "然后在料里点一点，这一点和铰边就把切片平面定死了，点一下就是那一刀。");
 
             // ---- 2. 透视图 ----
             ViewState vs = ViewState.Capture(ed);
@@ -64,7 +67,7 @@ namespace WindowStudio.Cad
                 {
                     if (jobs.Count > 1) ed.WriteMessage("\n[" + (i + 1) + "/" + jobs.Count + "]");
                     string err;
-                    if (!CutOne(doc, db, ed, tr, jobs[i], planeMode, out err))
+                    if (!CutOne(doc, db, ed, tr, jobs[i], mode, out err))
                     {
                         if (string.IsNullOrEmpty(err)) { aborted = true; break; }     // Esc = 整条命令取消
                         ed.WriteMessage("\n  · 这根跳过：" + err);
@@ -97,26 +100,33 @@ namespace WindowStudio.Cad
             }
         }
 
-        /// <summary>问切法。返回 true = 平面切法（视线锁铰边、拖线定角）。</summary>
-        static bool AskCutMode(Editor ed)
+        /// <summary>
+        /// 问切法。0 = 两点定铰边 + 输角度；1 = 平面切法（视线锁铰边、拖线定角）；
+        /// 2 = 点定平面（视线锁铰边、点一点定面，用户 2026-12-13 说的"最简单那种"）。
+        /// </summary>
+        static int AskCutMode(Editor ed)
         {
             try
             {
                 PromptKeywordOptions o = new PromptKeywordOptions(
-                    "\n切法 [两点定铰边+输角度(S) / 平面切法：视线锁到铰边上、拖线定角(P)]");
+                    "\n切法 [两点定铰边+输角度(S) / 平面切法：拖线定角(P) / 点定平面：点一点定面(T)]");
                 o.AllowNone = true;
                 o.Keywords.Add("S", "S", "输入角度（切片绕着铰边转）");
                 o.Keywords.Add("P", "P", "平面切法（沿铰边看，拖线定角）");
+                o.Keywords.Add("T", "T", "点定平面（沿铰边看，点一点定面）");
                 PromptResult r = ed.GetKeywords(o);
-                if (r.Status != PromptStatus.OK) return false;
-                return (r.StringResult ?? "").Trim().ToUpperInvariant() == "P";
+                if (r.Status != PromptStatus.OK) return 0;
+                string k = (r.StringResult ?? "").Trim().ToUpperInvariant();
+                if (k == "P") return 1;
+                if (k == "T") return 2;
+                return 0;
             }
-            catch (Exception) { return false; }
+            catch (Exception) { return 0; }
         }
 
         /// <summary>切一根。返回 false 时：err 为空 = 用户 Esc（取消整条命令）；有字 = 这根切不了。</summary>
         static bool CutOne(Document doc, Database db, Editor ed, Transaction tr,
-                           MemberCommands.MemberJob j, bool planeMode, out string err)
+                           MemberCommands.MemberJob j, int mode, out string err)
         {
             err = "";
             MemberParams p = j.Params;
@@ -198,7 +208,52 @@ namespace WindowStudio.Cad
             double[] nL = SliceMath.CutNormalFromHinge(dL, angle);
             bool confirmed = false;
 
-            if (planeMode)
+            if (mode == 2)
+            {
+                // ---- 5T. 点定平面：视线锁到铰边上，在料里点一点，这一点和铰边定死切片 ----
+                MemberCommands.SafeRegen(ed);
+                if (!LockViewToHinge(ed, trx, pL, dL, a, L)) { err = ""; return false; }
+
+                for (int turn = 0; turn < 8; turn++)
+                {
+                    Point3d qW;
+                    if (!PickPlanePoint(ed, trx, pL, dL, a, L, out qW, out err)) return false;
+
+                    Point3d qL = inv * qW;
+                    double[] nT = SliceMath.PlaneNormalFromLine(
+                        new double[] { pL.X, pL.Y, pL.Z }, dL,
+                        new double[] { qL.X, qL.Y, qL.Z });
+                    if (nT == null)
+                    {
+                        ed.WriteMessage("\n  · 这一点落在铰边上了，定不出平面，往料里再点一点。");
+                        continue;
+                    }
+                    nL = nT;
+
+                    MemberCommands.SafeRegen(ed);
+                    DrawPane(ed, trx, pL, dL, nL, a, L);
+
+                    double lo, hi;
+                    if (!SliceMath.CrossesMaterial(
+                            new double[] { pL.X, pL.Y, pL.Z }, nL, a.SpanU, a.SpanV, L, out lo, out hi))
+                    {
+                        ed.WriteMessage("\n  · 这一点定出来的切片整个落在料的外侧，切不到料，重新点。");
+                        continue;
+                    }
+
+                    PromptKeywordOptions c = new PromptKeywordOptions(
+                        "\n按这个切片把料从中切断（两段都保留）？[确认(C)/重新点(N)]");
+                    c.AllowNone = true;
+                    c.Keywords.Add("C", "C", "就这样切");
+                    c.Keywords.Add("N", "N", "回去重新点");
+                    PromptResult cr = ed.GetKeywords(c);
+                    if (cr.Status != PromptStatus.OK) { err = ""; return false; }
+                    if ((cr.StringResult ?? "").Trim().ToUpperInvariant() == "N") continue;
+                    confirmed = true;
+                    break;
+                }
+            }
+            else if (mode == 1)
             {
                 // ---- 5P. 平面切法：视线锁到铰边上，从铰点摆一条线拖角度 ----
                 MemberCommands.SafeRegen(ed);
@@ -309,7 +364,9 @@ namespace WindowStudio.Cad
             string note;
             MemberStore.TryEraseIfUnused(db, tr, oldDefName, out note);
 
-            ed.WriteMessage("\n  ✔ 已切成两段：" + angle.ToString("0.##") + "°，铰边在料长 z="
+            ed.WriteMessage("\n  ✔ 已切成两段："
+                          + (mode == 2 ? "切片由铰边 + 那个点确定" : angle.ToString("0.##") + "°")
+                          + "，铰边在料长 z="
                           + pL.Z.ToString("0.#") + " mm（中点 " + (L * 0.5).ToString("0.#") + "）");
             for (int i = 0; i < warns.Count; i++)
                 if (!string.IsNullOrEmpty(warns[i])) ed.WriteMessage("\n  · " + warns[i]);
@@ -518,6 +575,182 @@ namespace WindowStudio.Cad
                 DrawList(wd, _pane, PaneColor);
                 DrawList(wd, _sil, 8);
                 DrawList(wd, _hinge, HingeColor);
+                return true;
+            }
+
+            static void DrawList(WorldDraw wd, List<Point3d[]> lines, int color)
+            {
+                wd.SubEntityTraits.Color = (short)color;
+                for (int i = 0; i < lines.Count; i++) wd.Geometry.WorldLine(lines[i][0], lines[i][1]);
+            }
+        }
+
+        /// <summary>
+        /// 点定平面：在锁定的视角里点一点，这一点和铰边把切片定死。
+        /// 拖动的时候切片跟着走（预览就是那一刀），单击落定。
+        /// </summary>
+        static bool PickPlanePoint(Editor ed, Matrix3d trx, Point3d pL, double[] dL, AssetDef a, double L,
+                                   out Point3d world, out string err)
+        {
+            world = Point3d.Origin;
+            err = "";
+            double[] n0 = SliceMath.CutNormalFromHinge(dL, 0.0);
+            PlanePointJig jig = new PlanePointJig(trx, pL, new Vector3d(dL[0], dL[1], dL[2]),
+                                                  new Vector3d(n0[0], n0[1], n0[2]), a, L);
+            PromptResult pr = ed.Drag(jig);
+            if (pr.Status != PromptStatus.OK || !jig.HasPoint) return false;
+            world = jig.Point;
+            return true;
+        }
+
+        /// <summary>点定平面的拖拽：铰边 + 料轮廓照旧，光标一动切片就跟着摆。</summary>
+        sealed class PlanePointJig : DrawJig
+        {
+            readonly Matrix3d _trx, _inv;
+            readonly Point3d _pL;
+            readonly Vector3d _dL, _n0;
+            readonly double _spanU, _spanV, _L;
+            readonly List<Point3d[]> _pane = new List<Point3d[]>();
+            readonly List<Point3d[]> _sil = new List<Point3d[]>();
+            readonly List<Point3d[]> _hinge = new List<Point3d[]>();
+            readonly List<Point3d[]> _rub = new List<Point3d[]>();
+            Point3d _q;
+            bool _has;
+
+            public bool HasPoint { get { return _has; } }
+            public Point3d Point { get { return _q; } }
+
+            public PlanePointJig(Matrix3d trx, Point3d pL, Vector3d dL, Vector3d n0,
+                                 AssetDef a, double L)
+            {
+                _trx = trx;
+                _inv = trx.Inverse();
+                _pL = pL;
+                _dL = dL;
+                _n0 = n0;
+                _spanU = a.SpanU;
+                _spanV = a.SpanV;
+                _L = L;
+                Build();
+            }
+
+            static double[] P(Point3d p)
+            {
+                return new double[] { p.X, p.Y, p.Z };
+            }
+
+            static double[] V(Vector3d v)
+            {
+                return new double[] { v.X, v.Y, v.Z };
+            }
+
+            Point3d W(double[] p)
+            {
+                return _trx * new Point3d(p[0], p[1], p[2]);
+            }
+
+            void Build()
+            {
+                _pane.Clear(); _sil.Clear(); _hinge.Clear(); _rub.Clear();
+
+                double[] p = P(_pL);
+                double[] dl = SliceMath.Normalize(V(_dL));
+                double[] n0 = SliceMath.Normalize(V(_n0));
+
+                // 铰边
+                double diag = Math.Sqrt(_spanU * _spanU + _spanV * _spanV + _L * _L);
+                double hl = diag * 0.75;
+                _hinge.Add(new Point3d[] {
+                    W(new double[] { p[0] - dl[0] * hl, p[1] - dl[1] * hl, p[2] - dl[2] * hl }),
+                    W(new double[] { p[0] + dl[0] * hl, p[1] + dl[1] * hl, p[2] + dl[2] * hl }) });
+
+                // 料在这个视角下的轮廓（同平面切法：外包盒 8 角投到 (n0, m) 平面取矩形）
+                double[] m = SliceMath.Normalize(SliceMath.Cross(dl, n0));
+                double minX = double.MaxValue, maxX = double.MinValue;
+                double minY = double.MaxValue, maxY = double.MinValue;
+                for (int i = 0; i < 8; i++)
+                {
+                    double[] w = new double[] {
+                        ((i & 1) == 0) ? 0 : _spanU,
+                        ((i & 2) == 0) ? 0 : _spanV,
+                        ((i & 4) == 0) ? 0 : _L };
+                    double w0 = w[0] - p[0], w1 = w[1] - p[1], w2 = w[2] - p[2];
+                    double x = w0 * n0[0] + w1 * n0[1] + w2 * n0[2];
+                    double y = w0 * m[0] + w1 * m[1] + w2 * m[2];
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                }
+                double pad = Math.Max((maxX - minX + maxY - minY) * 0.04, 6.0);
+                minX -= pad; maxX += pad; minY -= pad; maxY += pad;
+                double[][] rc = new double[4][];
+                rc[0] = new double[] { minX, minY };
+                rc[1] = new double[] { maxX, minY };
+                rc[2] = new double[] { maxX, maxY };
+                rc[3] = new double[] { minX, maxY };
+                for (int i = 0; i < 4; i++)
+                {
+                    double[] a0 = rc[i];
+                    double[] a1 = rc[(i + 1) % 4];
+                    _sil.Add(new Point3d[] {
+                        W(new double[] { p[0] + n0[0] * a0[0] + m[0] * a0[1],
+                                         p[1] + n0[1] * a0[0] + m[1] * a0[1],
+                                         p[2] + n0[2] * a0[0] + m[2] * a0[1] }),
+                        W(new double[] { p[0] + n0[0] * a1[0] + m[0] * a1[1],
+                                         p[1] + n0[1] * a1[0] + m[1] * a1[1],
+                                         p[2] + n0[2] * a1[0] + m[2] * a1[1] }) });
+                }
+
+                if (!_has) return;
+
+                double[] n = SliceMath.PlaneNormalFromLine(p, dl, P(_q));
+                if (n == null) return;                      // 光标正压在铰边上，先不画
+
+                // 切片（玻璃填充风格）
+                double[] ctr = new double[] { _spanU * 0.5, _spanV * 0.5, _L * 0.5 };
+                double[] c = SliceMath.ClosestOnLine(p, dl, ctr);
+                double half = Math.Max(SliceMath.PaneHalfFor(p, dl, n, _spanU, _spanV, _L, 30), 160.0);
+                double[][] q = SliceMath.PaneQuad(c, dl, n, half);
+                for (int i = 0; i < 4; i++) _pane.Add(new Point3d[] { W(q[i]), W(q[(i + 1) % 4]) });
+
+                double[] b = SliceMath.Normalize(SliceMath.Cross(n, dl));
+                for (int i = 1; i < 6; i++)
+                {
+                    double t = -half + 2.0 * half * i / 6.0;
+                    double[] s0 = new double[] { c[0] - dl[0] * half + b[0] * t,
+                                                 c[1] - dl[1] * half + b[1] * t,
+                                                 c[2] - dl[2] * half + b[2] * t };
+                    double[] s1 = new double[] { c[0] + dl[0] * half + b[0] * t,
+                                                 c[1] + dl[1] * half + b[1] * t,
+                                                 c[2] + dl[2] * half + b[2] * t };
+                    _pane.Add(new Point3d[] { W(s0), W(s1) });
+                }
+
+                // 从铰点拉到光标的引导线
+                _rub.Add(new Point3d[] { W(p), _q });
+            }
+
+            protected override SamplerStatus Sampler(JigPrompts prompts)
+            {
+                JigPromptPointOptions o = new JigPromptPointOptions(
+                    "\n点一点定切片（这一点和铰边定死切面；单击落定，Esc 取消）");
+                o.UserInputControls = UserInputControls.Accept3dCoordinates | UserInputControls.NullResponseAccepted;
+                PromptPointResult r = prompts.AcquirePoint(o);
+                if (r.Status != PromptStatus.OK) return SamplerStatus.Cancel;
+                if (_has && r.Value.DistanceTo(_q) < 0.01) return SamplerStatus.NoChange;
+                _q = r.Value;
+                _has = true;
+                Build();
+                return SamplerStatus.OK;
+            }
+
+            protected override bool WorldDraw(WorldDraw wd)
+            {
+                DrawList(wd, _pane, PaneColor);
+                DrawList(wd, _sil, 8);
+                DrawList(wd, _hinge, HingeColor);
+                DrawList(wd, _rub, 2);
                 return true;
             }
 
