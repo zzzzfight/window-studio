@@ -149,10 +149,10 @@ export function platformMembers(spec = SPEC) {
   const A = braceH / 2;                            // 50     斜撑截面半高（斜立面内）
 
   const list = [];
-  const push = (profile, name, kind, ax, az, bx, bz, length, py, upWorld, cut = null) => {
+  const push = (profile, name, kind, ax, az, bx, bz, length, py, upWorld, cut = null, cutBot = null) => {
     const u = [(bx - ax) / length, 0, (bz - az) / length];
     const [rx, ry, rz] = eulerFromBasis(u, upWorld);
-    list.push({ profile, name, kind, length, px: (ax + bx) / 2, py, pz: (az + bz) / 2, rx, ry, rz, cut });
+    list.push({ profile, name, kind, length, px: (ax + bx) / 2, py, pz: (az + bz) / 2, rx, ry, rz, cut, cutBot });
   };
 
   /** 平放（100 在平面内、50 在高度方向）：轴线水平 */
@@ -168,10 +168,26 @@ export function platformMembers(spec = SPEC) {
     push(profiles.base, name, kind, ax, az, bx, bz, len, topY - perH / 2, [0, 1, 0]);
   };
 
-  /** 中央平台：立放 100 × 150，下边沿落在 ringBottom */
-  const ring = (name, ax, az, bx, bz) => {
-    const len = Math.hypot(bx - ax, bz - az);
-    push(profiles.ring, name, 'ring', ax, az, bx, bz, len, ringBottom + ringSecH / 2, [0, 1, 0]);
+  /**
+   * 中央平台：立放 100 × 150，**两端 45° 拼角（组角）焊接**，下边沿落在 ringBottom。
+   *   下料长 = **外包那一维的尺寸**（2400 / 1200），不是轴线长（2300 / 1100）：
+   *   45° 拼角的两根，端面拼缝是同一条对角线（外角 → 内角），
+   *   所以毛料两端都必须留到外沿 ⇒ 下料长 = 轴线长 + 截面宽（= 外包尺寸）。
+   *   拼角切法：端面整面倾斜 45°，从「外沿那条棱」起坡，到「内沿」正好让出 100 = 截面宽；
+   *   这样两根的对角线重合，四个角严丝合缝（轴线长做法会缺掉 50×50 的外角）。
+   *   ox/oz 是本构件「由里向外」的方向 ⇒ 决定斜面往哪边倒。
+   *   cut 的 {dir, pivot}：u_s（斜度加深方向）从外沿指向内沿 ⇒
+   *   dir = 0（外沿在局部 X 负侧）/ 180（正侧）；pivot = −ringSecW/2（u_s 坐标上「外沿棱」的位置）。
+   */
+  const ring = (name, ax, az, bx, bz, ox, oz) => {
+    const axis = Math.hypot(bx - ax, bz - az);
+    const len = axis + ringSecW;                       // 外包尺寸（两端各多半个截面宽）
+    const ux = (bx - ax) / axis, uz = (bz - az) / axis;
+    const xA = [uz, 0, -ux];                     // 局部 X 的世界方向（up=[0,1,0] ⇒ xA = up × axis）
+    const outward = (ox * xA[0] + oz * xA[2]) < 0 ? -1 : 1;
+    const mitre = { angle: 45, dir: outward < 0 ? 0 : 180, pivot: -ringSecW / 2 };
+    push(profiles.ring, name, 'ring', ax, az, bx, bz, len, ringBottom + ringSecH / 2, [0, 1, 0],
+      mitre, { ...mitre });
   };
 
   /** 竖直短支撑（截面落在平面上的 50 × 100 杆） */
@@ -290,10 +306,10 @@ export function platformMembers(spec = SPEC) {
   /* 中央平台 4 根：外包 2400 × 1200、净空 2200 × 1000，下边沿 = ringBottom */
   const RL = RX0 + ringSecW / 2, RR = RX1 - ringSecW / 2;   // 2850 / 5150
   const RT = RY0 + ringSecW / 2, RB = RY1 - ringSecW / 2;   // 2850 / 3950
-  ring('中央平台·上沿', RL, RT, RR, RT);
-  ring('中央平台·下沿', RL, RB, RR, RB);
-  ring('中央平台·左沿', RL, RT, RL, RB);
-  ring('中央平台·右沿', RR, RT, RR, RB);
+  ring('中央平台·上沿', RL, RT, RR, RT, 0, -1);    // 外沿朝 −z
+  ring('中央平台·下沿', RL, RB, RR, RB, 0, 1);     // 外沿朝 +z
+  ring('中央平台·左沿', RL, RT, RL, RB, -1, 0);    // 外沿朝 −x
+  ring('中央平台·右沿', RR, RT, RR, RB, 1, 0);     // 外沿朝 +x
 
   /* 平台一圈短支撑：凡是格栅端头顶到平台外沿的地方，都补一根竖管
      （y 从格栅底面 −50 顶到平台下边沿），把平台焊在外层网架上。 */

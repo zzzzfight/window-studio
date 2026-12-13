@@ -202,7 +202,7 @@ function buildMemberGroup(member) {
 
   for (let si = 0; si < shapeCount; si++) {
     const s = p.shapes[si];
-    const geo = extrudeShape(s, p, L, member.cut ?? null);
+    const geo = extrudeShape(s, p, L, member.cut ?? null, member.cutBot ?? null);
     // Which colour each surface gets: the finish preset owns the aluminium
     // profiles and paints their elevation face + bare-alloy cross-section;
     // every other part class keeps the colours the CAD side gave it. See
@@ -495,7 +495,7 @@ function addMember(profile, name, opts = {}) {
     offsetIndex: state.members.length,
   });
   // explicit placement overrides (used by duplicate)
-  for (const k of ['px', 'py', 'pz', 'rx', 'ry', 'rz', 'cut']) {
+  for (const k of ['px', 'py', 'pz', 'rx', 'ry', 'rz', 'cut', 'cutBot']) {
     if (opts[k] !== undefined) member[k] = opts[k];
   }
   // per-shape face/section colours (imported assets carry their own)

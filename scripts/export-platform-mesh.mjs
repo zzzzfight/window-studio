@@ -41,7 +41,7 @@ const parts = members.map((m) => {
   obj.updateMatrixWorld(true);
   const triStart = tris.length;
   for (const shape of m.profile.shapes) {
-    const geo = extrudeShape(shape, m.profile, m.length, m.cut ?? null);
+    const geo = extrudeShape(shape, m.profile, m.length, m.cut ?? null, m.cutBot ?? null);
     const pos = geo.attributes.position;
     const idx = geo.index;
     const count = idx ? idx.count : pos.count;

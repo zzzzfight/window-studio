@@ -8,17 +8,18 @@
  *   · geometry.js#memberWorldBox() → 真的把截面拉伸成网格再算世界 AABB
  * 所以这里过了，页面里看到的也一定是这个样子。
  *
- * 本轮（2026-12-13 用户口述 + 节点大样）改动的三条规则都在这里钉死：
- *   1. 中央平台 100 × 150，下边沿 = ringBottom（默认 702）
- *   2. 斜撑下边沿：外框内角 (50,50,0) → 中央平台外角 (2800,2800,702)，两下边沿对齐
+ * 本轮（2026-12-13 用户口述 + 节点大样）改动的四条规则都在这里钉死：
+ *   1. 中央平台 100 × 150，下边沿 = ringBottom（SPEC 里为 500 = 下层底面 −100 + 底面差 600）
+ *   2. 斜撑下边沿：外框内角 (50,50,0) → 中央平台外角，两下边沿对齐
  *   3. 斜撑外端伸进外框、在「过外框外角的竖直平分面」上切一刀（cut）
-
+ *   4. 中央平台四角 45° 拼角（组角焊接）：两端各一整面斜切，斜面沿对角线从外沿倒向内沿
+ *
  * 下面用的解析值全部由 SPEC 独立推出，不是抄 platform.js 的中间量。
  */
 
 import * as THREE from 'three';
 import { writeFileSync } from 'node:fs';
-import { syncMemberTransform, memberWorldBox } from '../src/geometry.js';
+import { syncMemberTransform, memberWorldBox, extrudeShape } from '../src/geometry.js';
 import { SPEC, rectTubeProfile, platformMembers, eulerFromBasis, describePlatforms } from '../src/platform.js';
 
 let failed = 0;
@@ -106,12 +107,89 @@ for (const m of withPosts.members) {
 ok(near(minY * 1000, -100, 1e-6), '最低点 −100mm（外周立管底，顶面与外层平面齐平）', `${(minY * 1000).toFixed(3)}`);
 ok(near(maxY * 1000, SPEC.ringBottom + SPEC.ringSecH, 1e-6), '最高点 = ringBottom + 断面 150', `${(maxY * 1000).toFixed(3)}`);
 ok(near(maxY * 1000 - minY * 1000, SPEC.ringBottom + SPEC.ringSecH + 100, 1e-6), '总高 = 平台顶 + 100（下层底面 −100）');
-// 中央平台：下边沿 702 / 上边沿 852，外包 2400 × 1200
+// 中央平台：下边沿 ringBottom / 上边沿 ringBottom + 150，外包 2400 × 1200
 const ringBox = new THREE.Box3();
 for (const b of boxes.filter((x) => x.kind === 'ring')) ringBox.union(new THREE.Box3(new THREE.Vector3(...b.box.slice(0, 3)).multiplyScalar(0.001), new THREE.Vector3(...b.box.slice(3, 6)).multiplyScalar(0.001)));
 const rs = ringBox.getSize(new THREE.Vector3());
-ok(near(ringBox.min.y * 1000, SPEC.ringBottom, 1e-6) && near(ringBox.max.y * 1000, SPEC.ringBottom + SPEC.ringSecH, 1e-6), `中央平台断面 y ∈ [, ]`);
+ok(near(ringBox.min.y * 1000, SPEC.ringBottom, 1e-6) && near(ringBox.max.y * 1000, SPEC.ringBottom + SPEC.ringSecH, 1e-6), '中央平台断面 y ∈ [下边沿, 上边沿]', `[${(ringBox.min.y * 1000).toFixed(1)}, ${(ringBox.max.y * 1000).toFixed(1)}]`);
 ok(near(rs.x * 1000, 2400, 1e-6) && near(rs.z * 1000, 1200, 1e-6), '中央平台外包 2400 × 1200', `${(rs.x * 1000).toFixed(1)} × ${(rs.z * 1000).toFixed(1)}`);
+
+/* ---- 中央平台 45° 拼角：整面斜切，料不得越过对角线 ---------------------- */
+console.log('\n中央平台 45° 拼角（真网格顶点）');
+const worldVerts = (m) => {
+  const shape = m.profile.shapes[0];
+  const geo = extrudeShape(shape, m.profile, m.length, m.cut ?? null, m.cutBot ?? null);
+  const pos = geo.attributes.position;
+  const o = new THREE.Object3D();
+  syncMemberTransform(o, m);
+  o.updateMatrix();
+  const out = [];
+  for (let i = 0; i < pos.count; i++) {
+    const v = new THREE.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(o.matrix);
+    out.push([v.x * 1000, v.y * 1000, v.z * 1000]);          // mm
+  }
+  return out;
+};
+const ringCentre = [(d.RX0 + d.RX1) / 2, (d.RY0 + d.RY1) / 2];
+for (const m of std.members.filter((x) => x.kind === 'ring')) {
+  const vs = worldVerts(m);
+  const xs = vs.map((v) => v[0]), zs = vs.map((v) => v[2]);
+  const spanX = Math.max(...xs) - Math.min(...xs), spanZ = Math.max(...zs) - Math.min(...zs);
+  const horiz = spanX > spanZ;                               // 横杆：轴线沿 X，平面内宽度在 z 一侧
+  const along = horiz ? xs : zs;
+  const perp = horiz ? zs : xs;
+  const endLo = Math.min(...along), endHi = Math.max(...along);
+  const pLo = Math.min(...perp), pHi = Math.max(...perp);
+  const cIdx = horiz ? 1 : 0;                                // 平台中心在 perp 方向上的坐标
+  const perpOut = (Math.abs(pHi - ringCentre[cIdx]) > Math.abs(pLo - ringCentre[cIdx])) ? pHi : pLo;
+  const distToEnds = (a) => Math.min(Math.abs(a - endLo), Math.abs(a - endHi));
+  let worst = -Infinity, worstAt = null;
+  for (const v of vs) {
+    const dd = Math.abs((horiz ? v[2] : v[0]) - perpOut);           // 到外沿的距离
+    const aa = distToEnds(horiz ? v[0] : v[2]);                      // 到本构件端头轴线的距离
+    if (dd - aa > worst) { worst = dd - aa; worstAt = v; }
+  }
+  ok(worst <= 0.05, `${m.name} 45° 拼角：料不越对角线（d ≤ a）`, `max(d−a)=${worst.toFixed(3)}mm`);
+  ok(worst >= -0.05, `${m.name} 拼角斜面真的切到了内沿（边界被取到）`, `max(d−a)=${worst.toFixed(3)}mm`);
+}
+// 拼角必须两端都切：抽下沿那根，检查两端都有 45° 斜面
+{
+  const m = std.members.find((x) => x.name === '中央平台·下沿');
+  const vs = worldVerts(m);
+  const zs = vs.map((v) => v[2]);
+  const perpOut = Math.max(...zs);
+  for (const [tag, end] of [['左端', Math.min(...vs.map((v) => v[0]))], ['右端', Math.max(...vs.map((v) => v[0]))]]) {
+    const inner = vs.filter((v) => Math.abs(v[2] - (perpOut - 100)) < 0.05 && Math.abs(v[0] - end) < 100.05);
+    ok(inner.length > 0, `中央平台·下沿 ${tag}：内沿已经缩进 100（45° 让料）`, `内沿最靠端头 ${Math.min(...inner.map((v) => Math.abs(v[0] - end))).toFixed(2)}mm`);
+  }
+}
+// 拼角要严丝合缝：下料长按「外包尺寸」取（= 轴线长 + 截面宽），四角两条对角线端点必须重合
+{
+  const RW = SPEC.ringSecW;
+  const corners = [
+    { o: [d.RX0, d.RY0], i: [d.RX0 + RW, d.RY0 + RW] },
+    { o: [d.RX1, d.RY0], i: [d.RX1 - RW, d.RY0 + RW] },
+    { o: [d.RX1, d.RY1], i: [d.RX1 - RW, d.RY1 - RW] },
+    { o: [d.RX0, d.RY1], i: [d.RX0 + RW, d.RY1 - RW] },
+  ];
+  const ringMembers = std.members.filter((x) => x.kind === 'ring');
+  const hasPt = (m, p, tol = 0.05) => worldVerts(m).some((v) => Math.abs(v[0] - p[0]) < tol && Math.abs(v[2] - p[1]) < tol);
+  for (const c of corners) {
+    const a = ringMembers.filter((m) => hasPt(m, c.o));
+    const b = ringMembers.filter((m) => hasPt(m, c.i));
+    ok(a.length === 2 && b.length === 2, `角 (${c.o})→(${c.i})：两根都取到对角线两端（没有 50×50 缺角）`,
+      `外角 ${a.map((m) => m.name.replace('中央平台·', '')).join('+') || '无'} / 内角 ${b.map((m) => m.name.replace('中央平台·', '')).join('+') || '无'}`);
+    ok(a.map((m) => m.name).sort().join() === b.map((m) => m.name).sort().join(), `角 (${c.o})：外角与内角是同一对构件（对角线重合）`);
+  }
+  for (const m of ringMembers) {
+    const vs = worldVerts(m);
+    const xs = vs.map((v) => v[0]), zs = vs.map((v) => v[2]);
+    const horiz = (Math.max(...xs) - Math.min(...xs)) > (Math.max(...zs) - Math.min(...zs));
+    const lo = horiz ? Math.min(...xs) : Math.min(...zs), hi = horiz ? Math.max(...xs) : Math.max(...zs);
+    const wLo = horiz ? d.RX0 : d.RY0, wHi = horiz ? d.RX1 : d.RY1;
+    ok(near(lo, wLo, 0.05) && near(hi, wHi, 0.05), `${m.name} 下料长 = 外包那一维（${wLo}→${wHi}），实测 ${lo.toFixed(1)}→${hi.toFixed(1)}`);
+  }
+}
 // 格栅端头收在斜撑平面投影边线上：纵格栅 1·上段 = 1000 − DH − 50
 const g1 = withPosts.members.find((m) => m.name === '纵格栅 1·上段');
 ok(near(g1.length, 1000 - d.DH - 50, 1e-6), `纵格栅 1·上段长度 = 1000 − DH − 50 = ${(1000 - d.DH - 50).toFixed(3)}`, `${g1.length.toFixed(3)}`);
@@ -160,6 +238,30 @@ probe2.rotation.set(THREE.MathUtils.degToRad(ex), THREE.MathUtils.degToRad(ey), 
 probe2.updateMatrix();
 const ly = new THREE.Vector3(0, 1, 0).applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(probe2.rotation));
 ok(near(ly.x, 1, 1e-9), 'eulerFromBasis 立杆：局部 Y → 世界 +X', fmt(ly));
+
+/* ---- 无切角构件：走的还是改动前那条 ExtrudeGeometry 分支 ------------- */
+console.log('\n无切角构件（cut / cutBot 都为 null）回归');
+const plain = withPosts.members.find((m) => !m.cut && !m.cutBot && m.kind === 'frame');
+ok(!!plain, '找得到一根无切角构件', plain ? plain.name : '—');
+if (plain) {
+  const shape = plain.profile.shapes[0];
+  const [b0, b1, b2, b3] = plain.profile.bbox;
+  const cx = (b0 + b2) / 2, cy = (b1 + b3) / 2;
+  const rs = new THREE.Shape(shape.outer.map(([x, y]) => new THREE.Vector2(x - cx, y - cy)));
+  for (const h of shape.holes ?? []) {
+    rs.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x - cx, y - cy))));
+  }
+  const ref = new THREE.ExtrudeGeometry(rs, { depth: plain.length, bevelEnabled: false, steps: 1, curveSegments: 1 });
+  ref.translate(0, 0, -plain.length / 2);
+  const app = extrudeShape(shape, plain.profile, plain.length, null, null);
+  const tri = (g) => (g.index ? g.index.count : g.attributes.position.count) / 3;
+  ok(tri(app) === tri(ref), `${plain.name} 无切角：三角形数与裸 ExtrudeGeometry 相同`, `app ${tri(app)} / ref ${tri(ref)}`);
+  app.computeBoundingBox(); ref.computeBoundingBox();
+  const da = app.boundingBox.getSize(new THREE.Vector3()), dr = ref.boundingBox.getSize(new THREE.Vector3());
+  ok(near(da.x, dr.x, 1e-9) && near(da.y, dr.y, 1e-9) && near(da.z, dr.z, 1e-9),
+    `${plain.name} 无切角：包围盒与裸 ExtrudeGeometry 相同`, `${fmt(da)} vs ${fmt(dr)}`);
+  ok(near(da.z, plain.length, 1e-9), `${plain.name} 无切角：长度没被改`, `${da.z.toFixed(3)}`);
+}
 
 /* ---- 摘要 + 导出给光栅化用 ----------------------------------------- */
 const sum = describePlatforms(SPEC);
