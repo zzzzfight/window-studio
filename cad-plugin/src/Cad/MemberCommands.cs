@@ -371,6 +371,13 @@ namespace WindowStudio.Cad
                                     tr.AddNewlyCreatedDBObject(g, true);
                                     ghosts.Add(g);
                                 }
+                                // 关键一行：让 CAD 立刻把"还没提交的替身"画出来。
+                                // 替身是在这个事务里 AppendEntity 的，而事务提交前图形系统默认不刷新 ——
+                                // 不主动 QueueForGraphicsFlush，用户看到的永远是"没有预览"：等 GetKeywords
+                                // 拿完答复、走到 finally 把替身擦掉，事务再提交，红色替身一次都没上过屏。
+                                // 这正是"命令行流程对、就是看不见东西"的根因。
+                                try { db.TransactionManager.QueueForGraphicsFlush(); } catch { }
+                                try { ed.UpdateScreen(); } catch { }
                                 ed.WriteMessage("\n红色 = 转过去的样子；构件本体还没动（回车 = 确认）。");
                                 PromptKeywordOptions q = new PromptKeywordOptions(
                                     "\n就这样转吗? [Y=是(默认,回车即转)/N=否(重新给角度或目标点)]");
@@ -394,6 +401,9 @@ namespace WindowStudio.Cad
                                 {
                                     try { if (!ghosts[i].ObjectId.IsNull) ghosts[i].Erase(); } catch { }
                                 }
+                                // 擦掉后也要刷一次，否则按 N 重来时会看到上一轮的红色残留
+                                try { db.TransactionManager.QueueForGraphicsFlush(); } catch { }
+                                try { ed.UpdateScreen(); } catch { }
                             }
                         }
                     }
