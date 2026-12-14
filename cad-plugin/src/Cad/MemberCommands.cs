@@ -350,11 +350,11 @@ namespace WindowStudio.Cad
                         }
                     }
 
-                    // ---- 任意轴（铰边）这档：先拿"替身"画出转过去的样子，二次确认后才动本体 ----
-                    // 为什么只有这一档加确认：绕自身轴转错了一眼就能看出来，Ctrl+Z 一下就好；
-                    // 铰边档是"整个扇摆开"，轴的反了、轴心偏了、角度给错，都要等转完才发现，
-                    // 而门窗上这种错往往还得连累旁边的构件一起重做 —— 预览这一步最值钱。
-                    if (axisKind == 3)
+                    // ---- 预览 + 二次确认（所有档都走）----
+                    // 早先只给铰边档加预览，理由是"自身轴转错一眼可见"。实测下来这个理由不成立：
+                    // 用户真正要确认的是"转过去之后停在哪"，不管绕哪根轴，看一眼红色替身都比
+                    // 事后 Ctrl+Z 省事；统一成一条流程，提示也一致，不会再有"这档怎么没预览"的疑问。
+                    if (plan.Count > 0)
                     {
                         while (true)
                         {
@@ -371,9 +371,9 @@ namespace WindowStudio.Cad
                                     tr.AddNewlyCreatedDBObject(g, true);
                                     ghosts.Add(g);
                                 }
-                                ed.WriteMessage("\n红色 = 转过去的样子；构件本体还没动。");
+                                ed.WriteMessage("\n红色 = 转过去的样子；构件本体还没动（回车 = 确认）。");
                                 PromptKeywordOptions q = new PromptKeywordOptions(
-                                    "\n就这样转吗? [Y=是(按预览转)/N=否(重新给角度或目标点)]");
+                                    "\n就这样转吗? [Y=是(默认,回车即转)/N=否(重新给角度或目标点)]");
                                 q.AllowNone = true;
                                 q.Keywords.Add("Y", "Y", "确认，就按预览转过去");
                                 q.Keywords.Add("N", "N", "不转，重新给角度或目标点");
@@ -781,15 +781,18 @@ namespace WindowStudio.Cad
             angleByPoint = false;
             targetPt = Point3d.Origin;
 
+            // 提示里 A 排在最前：这行是用户唯一能发现"铰边模式"的地方。之前 A 排在
+            // Z/X/Y 后面、默认又是回车=Z，第一次用的人根本没看见 A，一个回车就走了
+            // 以前那三个轴，然后反馈"没有选铰边这一步、也没有预览"。
             PromptKeywordOptions o = new PromptKeywordOptions(
-                "\n绕哪根轴 [Z=料长(摆扇) / X=剖面横 / Y=剖面纵 / A=铰边 / W=世界轴]  直接回车=Z");
+                "\n绕哪根轴  [A=铰边(点两下选棱线) / Z=料长摆扇 / X=剖面横 / Y=剖面纵 / W=世界轴]  回车=Z");
             o.AllowNone = true;
-            o.Keywords.Add("Z", "Z", "料长轴：像开窗一样把整根料摆开（回车默认）");
-            o.Keywords.Add("L", "L", "同 Z：料长轴（记不住 Z 就按 L）");
-            o.Keywords.Add("X", "X", "剖面横向轴：把料翻倒（构件自身 U 轴）");
-            o.Keywords.Add("Y", "Y", "剖面纵向轴：把料翻倒（构件自身 V 轴）");
-            o.Keywords.Add("A", "A", "铰边/任意轴：点两下选一条铰边，绕它转");
-            o.Keywords.Add("W", "W", "世界轴：过构件起点、平行于世界 X/Y/Z 轴");
+            o.Keywords.Add("A", "A", "铰边：点两下选棱线，绕它转（带预览）");
+            o.Keywords.Add("Z", "Z", "料长摆扇（回车默认）");
+            o.Keywords.Add("L", "L", "同 Z");
+            o.Keywords.Add("X", "X", "剖面横（构件自身 U 轴）");
+            o.Keywords.Add("Y", "Y", "剖面纵（构件自身 V 轴）");
+            o.Keywords.Add("W", "W", "世界轴（过起点，平行世界 X/Y/Z）");
             // 回车的处理：AllowNone=true 时按回车返回的是 Status.None（不是 OK）。
             // 早先写成「Status != OK 就 return」，结果用户按回车整个命令直接消失，
             // 而提示里又写着「回车=料长轴」—— 自相矛盾。现在只有 Esc 才退出，
@@ -824,6 +827,7 @@ namespace WindowStudio.Cad
                 // 所谓"选铰边"，就是在这根料（或窗框）的棱线上点两下：
                 // 建议 osnap 端点/最近点，第一下点在铰链一端、第二下点在铰链另一端。
                 // 不用 3DORBIT 之后去猜世界方向 —— 用户手指点的就是那根真实的棱。
+                ed.WriteMessage("\n—— 铰边模式：点两下选一根棱线，这条线就是转轴 ——");
                 PromptPointOptions pa = new PromptPointOptions(
                     "\n铰边的第一点（osnap 到铰链边的端点；这条线就是转轴）");
                 pa.AllowNone = false;
