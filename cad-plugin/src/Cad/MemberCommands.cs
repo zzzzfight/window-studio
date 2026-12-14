@@ -837,9 +837,12 @@ namespace WindowStudio.Cad
                 // 所谓"选铰边"，就是在这根料（或窗框）的棱线上点两下：
                 // 建议 osnap 端点/最近点，第一下点在铰链一端、第二下点在铰链另一端。
                 // 不用 3DORBIT 之后去猜世界方向 —— 用户手指点的就是那根真实的棱。
+                // 为什么不自动吸附到"最近的棱线端点"：45° 拼角的构件，包围盒角点会落在
+                // 棱线外头的假点上，吸附比不吸附还错；等用户明确要再谈。
                 ed.WriteMessage("\n—— 铰边模式：点两下选一根棱线，这条线就是转轴 ——");
+                ed.WriteMessage("\n   （看不到棱线全貌时，先 -WS_VIEW 切轴测再点；或直接键盘输坐标）");
                 PromptPointOptions pa = new PromptPointOptions(
-                    "\n铰边的第一点（osnap 到铰链边的端点；这条线就是转轴）");
+                    "\n铰边的第一点（osnap 端点/中点；也可直接键盘输坐标，如 0,0,0）");
                 pa.AllowNone = false;
                 PromptPointResult ra = ed.GetPoint(pa);
                 if (ra.Status != PromptStatus.OK) return false;
@@ -851,7 +854,7 @@ namespace WindowStudio.Cad
                     // UseBasePoint + BasePoint：第二点会从第一点拉一条橡皮筋线，
                     // 用户能"看见"自己正在定的那根铰边，比盲输坐标可靠得多。
                     PromptPointOptions pb = new PromptPointOptions(
-                        "\n铰边的第二点（沿铰链边点，不能和第一点重合）");
+                        "\n铰边的第二点（沿铰链边点，也可直接输坐标，如 0,0,1500；不能和第一点重合）");
                     pb.UseBasePoint = true;
                     pb.BasePoint = ra.Value;
                     PromptPointResult rb = ed.GetPoint(pb);
