@@ -98,6 +98,15 @@ namespace WindowStudio.Cad
             ViewKind kind;
             if (!AskViewKind(ed, out kind)) { ed.WriteMessage("\n已取消。\n"); return; }
 
+            // 世界坐标的四个正立面走另一条路：交给 AutoCAD 的命名视图（-VIEW），
+            // 不套构件自己的框架 —— 立面图的意义就是"轴是世界的 X/Y/Z 轴"，
+            // 构件转过多少角度都不该影响立面朝向（转过 45° 的扇，立面里也是斜的）。
+            if (IsWorldElevation(kind))
+            {
+                ApplyWorldElevation(doc, kind);
+                return;
+            }
+
             // ---------------------------------------------------------- 3. 算朝向与范围
             Vector3d ux = Vector3d.XAxis;
             Vector3d uy = Vector3d.YAxis;
@@ -189,7 +198,9 @@ namespace WindowStudio.Cad
 
         // ------------------------------------------------------------------ 内部
 
-        enum ViewKind { Iso, End, Top, Side }
+        // End   = 正对构件截面（跟着构件自己的框架转，和 2D 剖面对比用）
+        // Front/Left/Right/Top = 世界坐标的四个正立面（立面图、出图、FLATSHOT 用）
+        enum ViewKind { Iso, End, Front, Left, Right, Top }
 
         static bool InModelSpace()
         {
@@ -284,13 +295,8 @@ namespace WindowStudio.Cad
                     // （u 向右、v 向上），所以可以直接和原图对着比。
                     dir = n; up = uy;
                     break;
-                case ViewKind.Top:
-                    // 从 +v 方向看下来：看的是料的「长边立面」，斜切角在这个视角最清楚。
-                    dir = uy; up = n;
-                    break;
-                case ViewKind.Side:
-                    dir = ux; up = n;
-                    break;
+                // Front/Left/Right/Top 是世界的四个立面，在 WsViewCore 里就提前 return 了，
+                // 根本走不到这里；留它们进 switch 只会让人误以为"立面是跟着构件转的"。
                 default:
                     // 东南轴测：三个轴都不垂直屏幕，长度、截面、切角能同时看出来。
                     TryNormal(new Vector3d(ux.X - uy.X + n.X, ux.Y - uy.Y + n.Y, ux.Z - uy.Z + n.Z), out dir);
@@ -311,12 +317,14 @@ namespace WindowStudio.Cad
             try
             {
                 PromptKeywordOptions o = new PromptKeywordOptions(
-                    "\n视角 [轴测(I)/端面看截面(E)/顶视(T)/侧视(R)]");
+                    "\n视角 [I=轴测(默认,回车即轴测) / F=前视 / L=左视 / R=右视 / T=顶视 / E=端面看截面]  回车=I");
                 o.AllowNone = true;         // 直接回车 = 轴测（下面按 StringResult 为空处理）
-                o.Keywords.Add("I", "I", "轴测（默认）");
-                o.Keywords.Add("E", "E", "端面：正对截面，和 2D 剖面对比用");
-                o.Keywords.Add("T", "T", "顶视：看长边立面，斜切角最清楚");
-                o.Keywords.Add("R", "R", "侧视：看另一侧长边");
+                o.Keywords.Add("I", "I", "轴测（默认，回车即此档）");
+                o.Keywords.Add("F", "F", "前视：世界坐标正立面（看 XZ 面）");
+                o.Keywords.Add("L", "L", "左视：世界坐标正立面（看 YZ 面）");
+                o.Keywords.Add("R", "R", "右视：世界坐标正立面（看 YZ 面另一侧）");
+                o.Keywords.Add("T", "T", "顶视：世界坐标俯视（看 XY 面）");
+                o.Keywords.Add("E", "E", "端面：跟着构件自己的框架，和 2D 剖面对比用");
 
                 // 注意：不要给 Keywords.Default 赋值。它的 setter 会去集合里按名字找，
                 // 在关键字还没 Add 进去时赋值可能抛 ArgumentNullException（0.7.1 真机踩到过）。
@@ -328,8 +336,10 @@ namespace WindowStudio.Cad
 
                 string kw = (r.StringResult ?? "I").Trim().ToUpperInvariant();
                 if (kw == "E") kind = ViewKind.End;
+                else if (kw == "F") kind = ViewKind.Front;
+                else if (kw == "L") kind = ViewKind.Left;
+                else if (kw == "R") kind = ViewKind.Right;
                 else if (kw == "T") kind = ViewKind.Top;
-                else if (kw == "R") kind = ViewKind.Side;
                 else kind = ViewKind.Iso;
                 return true;
             }
@@ -342,8 +352,65 @@ namespace WindowStudio.Cad
             }
         }
 
+        /// <summary>四个世界正立面（前/左/右/顶）走 -VIEW 那条路，其余走构件框架取景。</summary>
+        static bool IsWorldElevation(ViewKind kind)
+        {
+            return kind == ViewKind.Front || kind == ViewKind.Left
+                || kind == ViewKind.Right || kind == ViewKind.Top;
+        }
+
         /// <summary>
-        /// 切到真实着色。
+        /// 切成世界坐标的正立面，并顺手把「立面图」该有的状态配好。
+        ///
+        /// 为什么走 _. -VIEW 而不是自己拼 ViewDirection：
+        ///   ① 命名视图（_FRONT/_LEFT/...）在 AutoCAD 里就是"世界坐标的立面"，
+        ///      和 ViewCube 的「前/左/右/上」完全一致，用户一看就懂；
+        ///   ② 自己拼方向还得同时处理「上方向」和滚转，稍不留神立面就是歪的，
+        ///      而 -VIEW 没有这个问题；
+        ///   ③ 命令加下划线前缀后选项恒用英文，中文版 / 英文版都能用。
+        /// 每一步都单独 try/catch：切视图成功、透视没关上，也绝不能把整条命令弄成失败 ——
+        /// 用户要的是"看到立面"，关不掉透视顶多是斜一点，不该比"什么都看不到"更糟。
+        /// </summary>
+        static void ApplyWorldElevation(Document doc, ViewKind kind)
+        {
+            Editor ed = doc.Editor;
+
+            string viewName;
+            switch (kind)
+            {
+                case ViewKind.Front: viewName = "_FRONT"; break;
+                case ViewKind.Left: viewName = "_LEFT"; break;
+                case ViewKind.Right: viewName = "_RIGHT"; break;
+                default: viewName = "_TOP"; break;
+            }
+
+            bool okView = false;
+            try { ed.Command("_.-VIEW", viewName); okView = true; }
+            catch (System.Exception ex)
+            {
+                ed.WriteMessage("\n（切视图没成功：" + ex.Message + "，可手动输 -VIEW 选 " + viewName + "）");
+            }
+
+            // 透视必须关：透视下立面的平行线会收敛，看着就不是立面了，更不能照着它量。
+            try { ed.Command("_.PERSPECTIVE", "0"); }
+            catch { ed.WriteMessage("\n视图已切，但透视没关掉，可手动输 PERSPECTIVE 0"); }
+
+            // 线框：立面图要的是看清轮廓，不是一块平涂的色块。
+            // 先走命令（下划线选项语言无关），不行再退回系统变量。
+            bool wire = false;
+            try { ed.Command("_.VSCURRENT", "_2Dwireframe"); wire = true; } catch { }
+            if (!wire) { try { Application.SetSystemVariable("VSCURRENT", "2dwireframe"); wire = true; } catch { } }
+            if (!wire) { ed.WriteMessage("\n视图已切，但线框样式没设上，可手动输 VSCURRENT 选「二维线框」"); }
+
+            // 换了视角，原来的视口范围常把图形挤出屏幕，顺手缩放到全图。
+            try { ed.Command("_.ZOOM", "_E"); } catch { }
+            try { ed.UpdateScreen(); } catch { }
+
+            ed.WriteMessage("\n已切到" + ViewName(kind) + "：正交、二维线框" + (okView ? "" : "（视图切换未确认）"));
+            ed.WriteMessage("\n  · 要能标注、能打印的立面图：接着输 FLATSHOT，把当前视图拍成 2D 块");
+        }
+
+        /// <summary>切到真实着色。
         ///
         /// 走 _.VSCURRENT 命令而不是 SetSystemVariable：VSCURRENT 的值是**本地化的**
         /// 视觉样式名（中文版是「真实」），而命令加下划线前缀后选项恒用英文，
@@ -386,8 +453,10 @@ namespace WindowStudio.Cad
             switch (kind)
             {
                 case ViewKind.End: return "端面（正对截面）";
-                case ViewKind.Top: return "顶视（看长边立面）";
-                case ViewKind.Side: return "侧视";
+                case ViewKind.Front: return "前视立面（世界 XZ）";
+                case ViewKind.Left: return "左视立面（世界 YZ）";
+                case ViewKind.Right: return "右视立面（世界 YZ）";
+                case ViewKind.Top: return "顶视（世界 XY）";
                 default: return "东南轴测";
             }
         }
