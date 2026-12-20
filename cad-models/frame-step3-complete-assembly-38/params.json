@@ -1,0 +1,25 @@
+{
+  "name": "第三步 · 完整总装 38 件：框架1 + 框架2 + 四主斜撑 v3 + 次斜撑 A16 + B10",
+  "document_name": "FrameAssembly38",
+  "output_stem": "完整总装_38件_框架1_框架2_四主斜撑_16A_10B",
+  "units": "mm",
+  "date": "2026-12-20",
+  "density_kg_m3": 7850,
+  "sources": {
+    "frames_12_v3_fcstd": "F:/cad-plugin/frame-step3-complete-assembly-v3/完整总装_v3_内V口贯穿上表面.FCStd",
+    "secondary_26_fcstd": "F:/cad-plugin/frame-step3-secondary/次斜撑_16A_10B_100x150x2.FCStd"
+  },
+  "groups": [
+    {"name": "Frame1_4", "label": "框架1（4 根 · RHS 50×150×2）", "count": 4, "volume_mm3": 23049600.0, "mass_kg": 180.9394},
+    {"name": "Frame2_4", "label": "框架2（4 根 · RHS 100×150×2）", "count": 4, "volume_mm3": 6691200.0, "mass_kg": 52.5259},
+    {"name": "MainBraces_4", "label": "主斜撑 v3（4 根 · RHS 100×150×2）", "count": 4, "volume_mm3": 15488547.5936, "mass_kg": 121.5851},
+    {"name": "Secondary_A_16", "label": "次斜撑 A 类（16 根 · RHS 100×150×2）", "count": 16, "volume_mm3": 21419839.9381, "mass_kg": 168.1457},
+    {"name": "Secondary_B_10", "label": "次斜撑 B 类（10 根 · RHS 100×150×2）", "count": 10, "volume_mm3": 27672878.9493, "mass_kg": 217.2321}
+  ],
+  "total": {"count": 38, "volume_mm3": 94322066.481, "mass_kg": 740.4282, "bbox_mm": [0.0, 0.0, 0.0, 8000.0, 6800.0, 759.4885]},
+  "notes": [
+    "38 件均为独立有效闭合实体，分 5 组；两两无重叠，两两 bbox 相交 84 对均经布尔核对。",
+    "整体 Z 上界 759.4885 来自 v3 主斜撑上端翼尖；其余件最高 750。",
+    "次斜撑 A/B 为 v1 概念几何（见 frame-step3-secondary/报告.md 第 6 节假设）；接触不等于焊接，未建焊缝/坡口/连接板。"
+  ]
+}

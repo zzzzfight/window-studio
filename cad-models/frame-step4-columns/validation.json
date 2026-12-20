@@ -1,0 +1,354 @@
+{
+ "ok": true,
+ "checks_total": 43,
+ "checks_failed": [],
+ "design": {
+  "profile_mm": [
+   200.0,
+   200.0
+  ],
+  "solid": true,
+  "count": 4,
+  "top_z_mm": 0.0,
+  "depth_down_mm": 150.0,
+  "bottom_z_mm": -150.0,
+  "layout_rect_mm": {
+   "x_min": 800.0,
+   "y_min": 800.0,
+   "x_max": 7200.0,
+   "y_max": 6000.0,
+   "width": 6400.0,
+   "height": 5200.0,
+   "inset_from_frame1_outer_mm": 800.0
+  },
+  "inset_from_frame1_outer_mm": 800.0,
+  "frame1_center_xy_mm": [
+   4000.0,
+   3400.0
+  ]
+ },
+ "columns": [
+  {
+   "key": "SW",
+   "name": "西南柱",
+   "center_xy_mm": [
+    900.0,
+    900.0
+   ],
+   "bbox_mm": [
+    800.0,
+    800.0,
+    -150.0,
+    1000.0,
+    1000.0,
+    0.0
+   ],
+   "volume_mm3": 6000000.0,
+   "mass_kg": 47.1,
+   "faces": 6,
+   "edges": 12
+  },
+  {
+   "key": "SE",
+   "name": "东南柱",
+   "center_xy_mm": [
+    7100.0,
+    900.0
+   ],
+   "bbox_mm": [
+    7000.0,
+    800.0,
+    -150.0,
+    7200.0,
+    1000.0,
+    0.0
+   ],
+   "volume_mm3": 6000000.0,
+   "mass_kg": 47.1,
+   "faces": 6,
+   "edges": 12
+  },
+  {
+   "key": "NW",
+   "name": "西北柱",
+   "center_xy_mm": [
+    900.0,
+    5900.0
+   ],
+   "bbox_mm": [
+    800.0,
+    5800.0,
+    -150.0,
+    1000.0,
+    6000.0,
+    0.0
+   ],
+   "volume_mm3": 6000000.0,
+   "mass_kg": 47.1,
+   "faces": 6,
+   "edges": 12
+  },
+  {
+   "key": "NE",
+   "name": "东北柱",
+   "center_xy_mm": [
+    7100.0,
+    5900.0
+   ],
+   "bbox_mm": [
+    7000.0,
+    5800.0,
+    -150.0,
+    7200.0,
+    6000.0,
+    0.0
+   ],
+   "volume_mm3": 6000000.0,
+   "mass_kg": 47.1,
+   "faces": 6,
+   "edges": 12
+  }
+ ],
+ "distances": {
+  "to_frame1_mm": 750.0,
+  "to_assembly_min_mm": 161.7230438511964,
+  "note": "柱全部在 Z<=0；与框架1 共面不相接（平面净距 750）；与上方主斜撑下端最近"
+ },
+ "totals": {
+  "volume_mm3": 24000000.0,
+  "mass_kg": 188.4,
+  "overall_bbox_mm": [
+   800.0,
+   800.0,
+   -150.0,
+   7200.0,
+   6000.0,
+   0.0
+  ],
+  "pairwise_max_overlap_mm3": 0.0
+ },
+ "checks": [
+  {
+   "label": "定位矩形宽 6400",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "label": "定位矩形高 5200",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "label": "四周内缩 800",
+   "pass": true,
+   "detail": "8000-6400=1600, 6800-5200=1600"
+  },
+  {
+   "label": "内缩量与框架1 宽度自洽",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "label": "内缩量与框架1 高度自洽",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "label": "SW 有效形状",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "label": "SW 闭合",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "label": "SW 单实体",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "label": "SW 体积 = 200×200×150",
+   "pass": true,
+   "detail": "V=6000000.000000 (期望 6000000.000000)"
+  },
+  {
+   "label": "SW 包围盒",
+   "pass": true,
+   "detail": "bbox=(800.0, 800.0, -150.0, 1000.0, 1000.0, 0.0)"
+  },
+  {
+   "label": "SW 面/棱数",
+   "pass": true,
+   "detail": "faces=6 edges=12"
+  },
+  {
+   "label": "SE 有效形状",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "label": "SE 闭合",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "label": "SE 单实体",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "label": "SE 体积 = 200×200×150",
+   "pass": true,
+   "detail": "V=6000000.000000 (期望 6000000.000000)"
+  },
+  {
+   "label": "SE 包围盒",
+   "pass": true,
+   "detail": "bbox=(7000.0, 800.0, -150.0, 7200.0, 1000.0, 0.0)"
+  },
+  {
+   "label": "SE 面/棱数",
+   "pass": true,
+   "detail": "faces=6 edges=12"
+  },
+  {
+   "label": "NW 有效形状",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "label": "NW 闭合",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "label": "NW 单实体",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "label": "NW 体积 = 200×200×150",
+   "pass": true,
+   "detail": "V=6000000.000000 (期望 6000000.000000)"
+  },
+  {
+   "label": "NW 包围盒",
+   "pass": true,
+   "detail": "bbox=(800.0, 5800.0, -150.0, 1000.0, 6000.0, 0.0)"
+  },
+  {
+   "label": "NW 面/棱数",
+   "pass": true,
+   "detail": "faces=6 edges=12"
+  },
+  {
+   "label": "NE 有效形状",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "label": "NE 闭合",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "label": "NE 单实体",
+   "pass": true,
+   "detail": "solids=1"
+  },
+  {
+   "label": "NE 体积 = 200×200×150",
+   "pass": true,
+   "detail": "V=6000000.000000 (期望 6000000.000000)"
+  },
+  {
+   "label": "NE 包围盒",
+   "pass": true,
+   "detail": "bbox=(7000.0, 5800.0, -150.0, 7200.0, 6000.0, 0.0)"
+  },
+  {
+   "label": "NE 面/棱数",
+   "pass": true,
+   "detail": "faces=6 edges=12"
+  },
+  {
+   "label": "四根总体积",
+   "pass": true,
+   "detail": "V=24000000.000000"
+  },
+  {
+   "label": "四根两两无重叠",
+   "pass": true,
+   "detail": "max=0.000000000 mm3"
+  },
+  {
+   "label": "整体包围盒",
+   "pass": true,
+   "detail": "bbox=(800.0, 800.0, -150.0, 7200.0, 6000.0, 0.0)"
+  },
+  {
+   "label": "四柱中心对称",
+   "pass": true,
+   "detail": "x=[900.0, 900.0, 7100.0, 7100.0] y=[900.0, 900.0, 5900.0, 5900.0]"
+  },
+  {
+   "label": "定位矩形与框架1 同心",
+   "pass": true,
+   "detail": "center=(4000,3400)"
+  },
+  {
+   "label": "读到之前总装 38 件",
+   "pass": true,
+   "detail": "count=38"
+  },
+  {
+   "label": "四柱与之前 38 件无穿透",
+   "pass": true,
+   "detail": "max common=0.000000000 mm3"
+  },
+  {
+   "label": "四柱与之前 38 件至少留净距",
+   "pass": true,
+   "detail": "min=161.723 mm（最近为上方主斜撑下端，柱整体在 Z<=0）"
+  },
+  {
+   "label": "四柱与框架1 无穿透",
+   "pass": true,
+   "detail": "common=0.000000000"
+  },
+  {
+   "label": "四柱到框架1 平面净距 = 750",
+   "pass": true,
+   "detail": "min=750.000000 mm（柱边 800 - 框架1 内壁 50）"
+  },
+  {
+   "label": "保存 FCStd",
+   "pass": true,
+   "detail": "5782 B"
+  },
+  {
+   "label": "导出 STEP",
+   "pass": true,
+   "detail": "23830 B"
+  },
+  {
+   "label": "导出 STL",
+   "pass": true,
+   "detail": "2484 B"
+  },
+  {
+   "label": "写 立柱清单.csv",
+   "pass": true,
+   "detail": "1123 B"
+  }
+ ],
+ "files": {
+  "fcstd": "四根实心立柱_200x200.FCStd",
+  "step": "四根实心立柱_200x200.step",
+  "stl": "四根实心立柱_200x200.stl",
+  "csv": "立柱清单.csv"
+ },
+ "elapsed_s": 1.5
+}

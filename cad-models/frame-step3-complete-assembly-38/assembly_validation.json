@@ -1,0 +1,718 @@
+{
+ "ok": true,
+ "checks_total": 50,
+ "checks_failed": 0,
+ "failed_checks": [],
+ "checks": [
+  {
+   "label": "源文档件数：v3 12 件 + 次斜撑 26 件",
+   "pass": true,
+   "detail": "v3=12 sec=26"
+  },
+  {
+   "label": "F1_X_South · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=10"
+  },
+  {
+   "label": "F1_X_North · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=10"
+  },
+  {
+   "label": "F1_Y_West · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=10"
+  },
+  {
+   "label": "F1_Y_East · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=10"
+  },
+  {
+   "label": "F2_X_South · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=10"
+  },
+  {
+   "label": "F2_X_North · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=10"
+  },
+  {
+   "label": "F2_Y_West · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=10"
+  },
+  {
+   "label": "F2_Y_East · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=10"
+  },
+  {
+   "label": "Brace_Main_SW · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=12"
+  },
+  {
+   "label": "Brace_Main_SE · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=12"
+  },
+  {
+   "label": "Brace_Main_NW · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=12"
+  },
+  {
+   "label": "Brace_Main_NE · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=12"
+  },
+  {
+   "label": "A_SW_V1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_SW_H1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_SW_V2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_SW_H2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_SE_V1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_SE_H1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_SE_V2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_SE_H2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_NW_V1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_NW_H1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_NW_V2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_NW_H2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_NE_V1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_NE_H1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_NE_V2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "A_NE_H2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "B_N_3000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "B_N_4000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "B_N_5000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "B_S_3000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "B_S_4000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "B_S_5000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "B_W_3000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "B_W_3800 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "B_E_3000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "B_E_3800 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11"
+  },
+  {
+   "label": "框架1 体积 23,049,600 mm³",
+   "pass": true,
+   "detail": "23049600.0000"
+  },
+  {
+   "label": "框架2 体积 6,691,200 mm³",
+   "pass": true,
+   "detail": "6691200.0000"
+  },
+  {
+   "label": "四根主斜撑（v3）体积 15,488,547.5936 mm³",
+   "pass": true,
+   "detail": "15488547.5936"
+  },
+  {
+   "label": "A 类 16 根体积 21,419,839.9376 mm³",
+   "pass": true,
+   "detail": "21419839.9381"
+  },
+  {
+   "label": "B 类 10 根体积 27,672,878.9490 mm³",
+   "pass": true,
+   "detail": "27672878.9493"
+  },
+  {
+   "label": "38 件总体积 94,322,066.481 mm³",
+   "pass": true,
+   "detail": "94322066.4810"
+  },
+  {
+   "label": "38 件两两无体积重叠（bbox 相交的 84 对逐一布尔验证，最大 0 mm³）",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "label": "整体包围盒 (0,0,0)–(8000,6800,759.4885) mm",
+   "pass": true,
+   "detail": "[-0.0, -0.0, -0.0, 8000.0, 6800.0, 759.4885]"
+  },
+  {
+   "label": "STEP 回读：38 个实体、总体积一致",
+   "pass": true,
+   "detail": "solids=38 vol=94322066.4805 diff=-0.0006"
+  },
+  {
+   "label": "FCStd 重开：38 个 Part::Feature、体积一致",
+   "pass": true,
+   "detail": "n=38 vol=94322066.4810"
+  },
+  {
+   "label": "FCStd 分组 4/4/4/16/10 保留",
+   "pass": true,
+   "detail": "{'Frame1_4': 4, 'Frame2_4': 4, 'MainBraces_4': 4, 'Secondary_A_16': 16, 'Secondary_B_10': 10}"
+  }
+ ],
+ "objects": 38,
+ "object_counts": {
+  "F1": 4,
+  "F2": 4,
+  "main_braces": 4,
+  "A": 16,
+  "B": 10
+ },
+ "volumes_mm3": {
+  "F1": 23049600.0,
+  "F2": 6691200.0,
+  "main_braces": 15488547.5936,
+  "A": 21419839.9381,
+  "B": 27672878.9493,
+  "total": 94322066.481
+ },
+ "masses_kg": {
+  "F1": 180.9394,
+  "F2": 52.5259,
+  "main_braces": 121.5851,
+  "A": 168.1457,
+  "B": 217.2321,
+  "total": 740.4282
+ },
+ "overall_bbox_mm": [
+  -0.0,
+  -0.0,
+  -0.0,
+  8000.0,
+  6800.0,
+  759.4885
+ ],
+ "pairwise_bbox_overlap_tested": 84,
+ "pairwise_max_overlap_mm3": 0.0,
+ "pairwise_overlaps": [
+  [
+   "F1_X_South",
+   "F1_Y_West",
+   0.0
+  ],
+  [
+   "F1_X_South",
+   "F1_Y_East",
+   0.0
+  ],
+  [
+   "F1_X_South",
+   "Brace_Main_SW",
+   0.0
+  ],
+  [
+   "F1_X_South",
+   "Brace_Main_SE",
+   0.0
+  ],
+  [
+   "F1_X_South",
+   "A_SW_V1",
+   0.0
+  ],
+  [
+   "F1_X_South",
+   "A_SW_V2",
+   0.0
+  ],
+  [
+   "F1_X_South",
+   "A_SE_V1",
+   0.0
+  ],
+  [
+   "F1_X_South",
+   "A_SE_V2",
+   0.0
+  ],
+  [
+   "F1_X_South",
+   "B_S_3000",
+   0.0
+  ],
+  [
+   "F1_X_South",
+   "B_S_4000",
+   0.0
+  ],
+  [
+   "F1_X_South",
+   "B_S_5000",
+   0.0
+  ],
+  [
+   "F1_X_North",
+   "F1_Y_West",
+   0.0
+  ],
+  [
+   "F1_X_North",
+   "F1_Y_East",
+   0.0
+  ],
+  [
+   "F1_X_North",
+   "Brace_Main_NW",
+   0.0
+  ],
+  [
+   "F1_X_North",
+   "Brace_Main_NE",
+   0.0
+  ],
+  [
+   "F1_X_North",
+   "A_NW_V1",
+   0.0
+  ],
+  [
+   "F1_X_North",
+   "A_NW_V2",
+   0.0
+  ],
+  [
+   "F1_X_North",
+   "A_NE_V1",
+   0.0
+  ],
+  [
+   "F1_X_North",
+   "A_NE_V2",
+   0.0
+  ],
+  [
+   "F1_X_North",
+   "B_N_3000",
+   0.0
+  ],
+  [
+   "F1_X_North",
+   "B_N_4000",
+   0.0
+  ],
+  [
+   "F1_X_North",
+   "B_N_5000",
+   0.0
+  ],
+  [
+   "F1_Y_West",
+   "Brace_Main_SW",
+   0.0
+  ],
+  [
+   "F1_Y_West",
+   "Brace_Main_NW",
+   0.0
+  ],
+  [
+   "F1_Y_West",
+   "A_SW_H1",
+   0.0
+  ],
+  [
+   "F1_Y_West",
+   "A_SW_H2",
+   0.0
+  ],
+  [
+   "F1_Y_West",
+   "A_NW_H1",
+   0.0
+  ],
+  [
+   "F1_Y_West",
+   "A_NW_H2",
+   0.0
+  ],
+  [
+   "F1_Y_West",
+   "B_W_3000",
+   0.0
+  ],
+  [
+   "F1_Y_West",
+   "B_W_3800",
+   0.0
+  ],
+  [
+   "F1_Y_East",
+   "Brace_Main_SE",
+   0.0
+  ],
+  [
+   "F1_Y_East",
+   "Brace_Main_NE",
+   0.0
+  ],
+  [
+   "F1_Y_East",
+   "A_SE_H1",
+   0.0
+  ],
+  [
+   "F1_Y_East",
+   "A_SE_H2",
+   0.0
+  ],
+  [
+   "F1_Y_East",
+   "A_NE_H1",
+   0.0
+  ],
+  [
+   "F1_Y_East",
+   "A_NE_H2",
+   0.0
+  ],
+  [
+   "F1_Y_East",
+   "B_E_3000",
+   0.0
+  ],
+  [
+   "F1_Y_East",
+   "B_E_3800",
+   0.0
+  ],
+  [
+   "F2_X_South",
+   "F2_Y_West",
+   0.0
+  ],
+  [
+   "F2_X_South",
+   "F2_Y_East",
+   0.0
+  ],
+  [
+   "F2_X_South",
+   "Brace_Main_SW",
+   0.0
+  ],
+  [
+   "F2_X_South",
+   "Brace_Main_SE",
+   0.0
+  ],
+  [
+   "F2_X_South",
+   "B_S_3000",
+   0.0
+  ],
+  [
+   "F2_X_South",
+   "B_S_4000",
+   0.0
+  ],
+  [
+   "F2_X_South",
+   "B_S_5000",
+   0.0
+  ],
+  [
+   "F2_X_North",
+   "F2_Y_West",
+   0.0
+  ],
+  [
+   "F2_X_North",
+   "F2_Y_East",
+   0.0
+  ],
+  [
+   "F2_X_North",
+   "Brace_Main_NW",
+   0.0
+  ],
+  [
+   "F2_X_North",
+   "Brace_Main_NE",
+   0.0
+  ],
+  [
+   "F2_X_North",
+   "B_N_3000",
+   0.0
+  ],
+  [
+   "F2_X_North",
+   "B_N_4000",
+   0.0
+  ],
+  [
+   "F2_X_North",
+   "B_N_5000",
+   0.0
+  ],
+  [
+   "F2_Y_West",
+   "Brace_Main_SW",
+   0.0
+  ],
+  [
+   "F2_Y_West",
+   "Brace_Main_NW",
+   0.0
+  ],
+  [
+   "F2_Y_West",
+   "B_W_3000",
+   0.0
+  ],
+  [
+   "F2_Y_West",
+   "B_W_3800",
+   0.0
+  ],
+  [
+   "F2_Y_East",
+   "Brace_Main_SE",
+   0.0
+  ],
+  [
+   "F2_Y_East",
+   "Brace_Main_NE",
+   0.0
+  ],
+  [
+   "F2_Y_East",
+   "B_E_3000",
+   0.0
+  ],
+  [
+   "F2_Y_East",
+   "B_E_3800",
+   0.0
+  ],
+  [
+   "Brace_Main_SW",
+   "A_SW_V1",
+   0.0
+  ],
+  [
+   "Brace_Main_SW",
+   "A_SW_H1",
+   0.0
+  ],
+  [
+   "Brace_Main_SW",
+   "A_SW_V2",
+   0.0
+  ],
+  [
+   "Brace_Main_SW",
+   "A_SW_H2",
+   0.0
+  ],
+  [
+   "Brace_Main_SE",
+   "A_SE_V1",
+   0.0
+  ],
+  [
+   "Brace_Main_SE",
+   "A_SE_H1",
+   0.0
+  ],
+  [
+   "Brace_Main_SE",
+   "A_SE_V2",
+   0.0
+  ],
+  [
+   "Brace_Main_SE",
+   "A_SE_H2",
+   0.0
+  ],
+  [
+   "Brace_Main_NW",
+   "A_NW_V1",
+   0.0
+  ],
+  [
+   "Brace_Main_NW",
+   "A_NW_H1",
+   0.0
+  ],
+  [
+   "Brace_Main_NW",
+   "A_NW_V2",
+   0.0
+  ],
+  [
+   "Brace_Main_NW",
+   "A_NW_H2",
+   0.0
+  ],
+  [
+   "Brace_Main_NE",
+   "A_NE_V1",
+   0.0
+  ],
+  [
+   "Brace_Main_NE",
+   "A_NE_H1",
+   0.0
+  ],
+  [
+   "Brace_Main_NE",
+   "A_NE_V2",
+   0.0
+  ],
+  [
+   "Brace_Main_NE",
+   "A_NE_H2",
+   0.0
+  ],
+  [
+   "A_SW_V1",
+   "A_SW_H1",
+   0.0
+  ],
+  [
+   "A_SW_V2",
+   "A_SW_H2",
+   0.0
+  ],
+  [
+   "A_SE_V1",
+   "A_SE_H1",
+   0.0
+  ],
+  [
+   "A_SE_V2",
+   "A_SE_H2",
+   0.0
+  ],
+  [
+   "A_NW_V1",
+   "A_NW_H1",
+   0.0
+  ],
+  [
+   "A_NW_V2",
+   "A_NW_H2",
+   0.0
+  ],
+  [
+   "A_NE_V1",
+   "A_NE_H1",
+   0.0
+  ],
+  [
+   "A_NE_V2",
+   "A_NE_H2",
+   0.0
+  ]
+ ],
+ "source_documents": {
+  "v3_assembly": "F:\\cad-plugin\\frame-step3-complete-assembly-v3\\完整总装_v3_内V口贯穿上表面.FCStd",
+  "secondary": "F:\\cad-plugin\\frame-step3-secondary\\次斜撑_16A_10B_100x150x2.FCStd"
+ }
+}
