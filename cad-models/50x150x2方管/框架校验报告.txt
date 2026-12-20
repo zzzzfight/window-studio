@@ -1,0 +1,35 @@
+FRAME VERIFY  2026-12-20 13:23:26
+Document: F:\cad-plugin\50x150x2方管\6800x8000-50x150x2框架.dwg
+Asset: 50x150x2方管  spanU=50 spanV=150  netArea=784 mm2
+Expect: 4 beams; outer WCS box X 0..6800, Y 0..8000, Z 0..150 mm; all joints 45 deg.
+
+[1] handle=8F layer=WS-框架-50x150x2 block=WSM_50x150x2方管_7319cea4 params=OK
+    asset=50x150x2方管 length=6800 lod=0 Left=Plane(45deg, U=0,V=0,Dir=90) Right=Plane(45deg, U=0,V=0,Dir=90)
+    WCS origin=(0,0,0) X=(0,1,0) Y=(0,0,1) Z=(1,0,0) (beam local U,V,L directions)
+    WCS extents min=(-0,-0,-0) max=(6800,50,150)
+    DEFINITION WSM_50x150x2方管_7319cea4:
+      Solid3d handle=8A layer=实心 volume=5292000 mm3 expected=5292000 PASS
+      local extents min=(0,0,0) max=(50,150,6800)
+[2] handle=91 layer=WS-框架-50x150x2 block=WSM_50x150x2方管_8d36dd42 params=OK
+    asset=50x150x2方管 length=8000 lod=0 Left=Plane(45deg, U=0,V=0,Dir=90) Right=Plane(45deg, U=0,V=0,Dir=90)
+    WCS origin=(6800,0,0) X=(-1,0,0) Y=(0,0,1) Z=(0,1,0) (beam local U,V,L directions)
+    WCS extents min=(6750,0,-0) max=(6800,8000,150)
+    DEFINITION WSM_50x150x2方管_8d36dd42:
+      Solid3d handle=8E layer=实心 volume=6232800 mm3 expected=6232800 PASS
+      local extents min=(0,0,0) max=(50,150,8000)
+[3] handle=92 layer=WS-框架-50x150x2 block=WSM_50x150x2方管_7319cea4 params=OK
+    asset=50x150x2方管 length=6800 lod=0 Left=Plane(45deg, U=0,V=0,Dir=90) Right=Plane(45deg, U=0,V=0,Dir=90)
+    WCS origin=(6800,8000,0) X=(0,-1,0) Y=(0,0,1) Z=(-1,0,0) (beam local U,V,L directions)
+    WCS extents min=(0,7950,-0) max=(6800,8000,150)
+[4] handle=93 layer=WS-框架-50x150x2 block=WSM_50x150x2方管_8d36dd42 params=OK
+    asset=50x150x2方管 length=8000 lod=0 Left=Plane(45deg, U=0,V=0,Dir=90) Right=Plane(45deg, U=0,V=0,Dir=90)
+    WCS origin=(0,8000,0) X=(1,0,0) Y=(0,0,1) Z=(0,-1,0) (beam local U,V,L directions)
+    WCS extents min=(-0,-0,-0) max=(50,8000,150)
+
+COUNT: 4 PASS
+TOTAL VOLUME over all 4 references: 23049600 mm3
+EXPECTED SUM (6800-50 + 6800-50 + 8000-50 + 8000-50) * 784 = 23049600 mm3
+VOLUME CHECK: PASS
+UNION WCS EXTENTS min=(-0,-0,-0) max=(6800,8000,150)
+EXTENTS CHECK (0..6800 x 0..8000 x 0..150): PASS
+OVERALL: PASS

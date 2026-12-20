@@ -1,0 +1,75 @@
+FRAME 2 VERIFY  2026-12-20 14:01:03
+Document: F:\cad-plugin\50x150x2方管\6800x8000-50x150x2框架.dwg
+NEW:  100x150x2方管 (100 x 150 x 2), layer WS-框架2-100x150x2, outer 2400 x 1200, bottom Z=600, center=(3400,4000)
+OLD:  50x150x2方管 (50 x 150 x 2), layer WS-框架-50x150x2, outer 6800 x 8000, bottom Z=0 (must remain unchanged)
+
+NEW asset check: spanU=100 spanV=150 outerArea=15000 holeArea=14016 netArea=984
+  PASS: asset section = 15000 - 14016 = 984 mm2.
+OLD asset netArea=784 mm2
+
+--- 原框架1保留检查 ---
+OLD reference count: 4 (expected 4)
+  old handle=8F layer=WS-框架-50x150x2 block=WSM_50x150x2方管_7319cea4 length=6800 asset=50x150x2方管 Plane45=True PASS
+  old handle=91 layer=WS-框架-50x150x2 block=WSM_50x150x2方管_8d36dd42 length=8000 asset=50x150x2方管 Plane45=True PASS
+  old handle=92 layer=WS-框架-50x150x2 block=WSM_50x150x2方管_7319cea4 length=6800 asset=50x150x2方管 Plane45=True PASS
+  old handle=93 layer=WS-框架-50x150x2 block=WSM_50x150x2方管_8d36dd42 length=8000 asset=50x150x2方管 Plane45=True PASS
+  OLD DEFINITION WSM_50x150x2方管_7319cea4:
+      Solid3d handle=8A layer=实心 volume=5292000 mm3
+      local extents min=(0,0,0) max=(50,150,6800)
+    volume=5292000 expected=5292000 PASS
+  OLD DEFINITION WSM_50x150x2方管_8d36dd42:
+      Solid3d handle=8E layer=实心 volume=6232800 mm3
+      local extents min=(0,0,0) max=(50,150,8000)
+    volume=6232800 expected=6232800 PASS
+  old union extents min=(-0,-0,-0) max=(6800,8000,150) PASS
+  old total volume=23049600 expected=23049600 mm3 PASS
+
+--- 框架2 -> 100x150x2阶梯/空间位置检查 ---
+NEW reference count: 4 (expected 4)
+  new handle=B1 layer=WS-框架2-100x150x2 block=WSM_100x150x2方管_f66025e8 params=OK
+    asset=100x150x2方管 length=2400 lod=0 Left=Plane(45 deg,U=0,V=0,Dir=90) Right=Plane(45 deg,U=0,V=0,Dir=90)
+    WCS origin=(2200,3400,600) X=(0,1,0) Y=(0,0,1) Z=(1,0,0)
+    MATCH South PASS
+    WCS extents min=(2200,3400,600) max=(4600,3500,750)
+    extents expected min=(2200,3400,600) max=(4600,3500,750) PASS
+  new handle=B2 layer=WS-框架2-100x150x2 block=WSM_100x150x2方管_3ad84ae9 params=OK
+    asset=100x150x2方管 length=1200 lod=0 Left=Plane(45 deg,U=0,V=0,Dir=90) Right=Plane(45 deg,U=0,V=0,Dir=90)
+    WCS origin=(4600,3400,600) X=(-1,0,0) Y=(0,0,1) Z=(0,1,0)
+    MATCH East PASS
+    WCS extents min=(4500,3400,600) max=(4600,4600,750)
+    extents expected min=(4500,3400,600) max=(4600,4600,750) PASS
+  new handle=B3 layer=WS-框架2-100x150x2 block=WSM_100x150x2方管_f66025e8 params=OK
+    asset=100x150x2方管 length=2400 lod=0 Left=Plane(45 deg,U=0,V=0,Dir=90) Right=Plane(45 deg,U=0,V=0,Dir=90)
+    WCS origin=(4600,4600,600) X=(0,-1,0) Y=(0,0,1) Z=(-1,0,0)
+    MATCH North PASS
+    WCS extents min=(2200,4500,600) max=(4600,4600,750)
+    extents expected min=(2200,4500,600) max=(4600,4600,750) PASS
+  new handle=B4 layer=WS-框架2-100x150x2 block=WSM_100x150x2方管_3ad84ae9 params=OK
+    asset=100x150x2方管 length=1200 lod=0 Left=Plane(45 deg,U=0,V=0,Dir=90) Right=Plane(45 deg,U=0,V=0,Dir=90)
+    WCS origin=(2200,4600,600) X=(1,0,0) Y=(0,0,1) Z=(0,-1,0)
+    MATCH West PASS
+    WCS extents min=(2200,3400,600) max=(2300,4600,750)
+    extents expected min=(2200,3400,600) max=(2300,4600,750) PASS
+
+--- 实体体积检查 ---
+  NEW DEFINITION WSM_100x150x2方管_f66025e8: instances=2 length=2400
+      Solid3d handle=AC layer=实心 volume=2263200 mm3
+      local extents min=(0,0,0) max=(100,150,2400)
+    volume=2263200 expected=2263200 mm3 PASS
+  NEW DEFINITION WSM_100x150x2方管_3ad84ae9: instances=2 length=1200
+      Solid3d handle=B0 layer=实心 volume=1082400 mm3
+      local extents min=(0,0,0) max=(100,150,1200)
+    volume=1082400 expected=1082400 mm3 PASS
+  new total volume=6691200 expected=6691200 mm3 PASS
+  expected total by hand = 2*[984*(2400-100)] + 2*[984*(1200-100)] = 6691200 mm3
+
+--- 外包尺寸与相对位置 ---
+  new union extents min=(2200,3400,600) max=(4600,4600,750)
+  new bounding size X=2400 Y=1200 Z=150 mm
+  expected union box: X[2200,4600] Y[3400,4600] Z[600,750] PASS
+  expected size: X=2400 Y=1200 Z=150 PASS
+  plan center of frame2 = (3400,4000); center of frame1 = (3400,4000) PASS
+  bottom elevation: frame2 Zmin=600 frame1 Zmin=-0 difference=600 mm (expected +600) PASS
+  top elevation: frame2 Zmax=750 mm; frame1 top=150 mm (框架2独立悬空)
+
+OVERALL: PASS

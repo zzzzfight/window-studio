@@ -1,0 +1,1679 @@
+{
+  "ok": true,
+  "params": {
+    "name": "第三步 · 四根主斜撑（100×150×2 · 内三角V口贯穿上表面 v3）",
+    "document_name": "MainBraces_InnerNotch_v3",
+    "output_stem": "四根主斜撑_内V口贯穿上表面_100x150x2",
+    "units": "mm",
+    "steel_density_kg_per_m3": 7850.0,
+    "slide_date": "2026-12-20",
+    "reference_frames": [
+      {
+        "key": "F1",
+        "label": "F1 外框（固定参考）",
+        "outer_x_mm": [
+          0.0,
+          8000.0
+        ],
+        "outer_y_mm": [
+          0.0,
+          6800.0
+        ],
+        "z_mm": [
+          0.0,
+          150.0
+        ],
+        "section_width_mm": 50.0,
+        "section_height_mm": 150.0,
+        "wall_mm": 2.0,
+        "notes": "按第三步俯视示意图布置：8000 边沿 X、6800 边沿 Y，中心 (4000,3400)；截面 50×150×2，四角 45° 拼角。v3 不改框。"
+      },
+      {
+        "key": "F2",
+        "label": "F2 内框（固定参考）",
+        "outer_x_mm": [
+          2800.0,
+          5200.0
+        ],
+        "outer_y_mm": [
+          2800.0,
+          4000.0
+        ],
+        "z_mm": [
+          600.0,
+          750.0
+        ],
+        "section_width_mm": 100.0,
+        "section_height_mm": 150.0,
+        "wall_mm": 2.0,
+        "notes": "按第三步俯视示意图：2400 边沿 X、1200 边沿 Y，与 F1 同心；外包 X 2800..5200、Y 2800..4000；截面 100×150×2，底 Z=600、顶 Z=750。v3 不改框。"
+      }
+    ],
+    "layout": {
+      "plan_axes": "X 向右（图示 8000 水平边），Y 向上（图示 6800 竖向边），Z 向上；俯视从 +Z 看。",
+      "f1_inner_x_mm": [
+        50.0,
+        7950.0
+      ],
+      "f1_inner_y_mm": [
+        50.0,
+        6750.0
+      ],
+      "f2_outer_x_mm": [
+        2800.0,
+        5200.0
+      ],
+      "f2_outer_y_mm": [
+        2800.0,
+        4000.0
+      ],
+      "corner_plan_gap_x_mm": 2750.0,
+      "corner_plan_gap_y_mm": 2750.0,
+      "f1_bottom_z_mm": 0.0,
+      "f2_bottom_z_mm": 600.0,
+      "f2_top_z_mm": 750.0
+    },
+    "brace": {
+      "short": "主斜撑",
+      "section_width_mm": 100.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "asset_id": "RHS_100x150x2",
+      "count": 4,
+      "corners": [
+        {
+          "key": "SW",
+          "label": "西南角主斜撑",
+          "f1_inner_corner_mm": [
+            50.0,
+            50.0,
+            0.0
+          ],
+          "f2_outer_corner_mm": [
+            2800.0,
+            2800.0,
+            600.0
+          ]
+        },
+        {
+          "key": "SE",
+          "label": "东南角主斜撑",
+          "f1_inner_corner_mm": [
+            7950.0,
+            50.0,
+            0.0
+          ],
+          "f2_outer_corner_mm": [
+            5200.0,
+            2800.0,
+            600.0
+          ]
+        },
+        {
+          "key": "NW",
+          "label": "西北角主斜撑",
+          "f1_inner_corner_mm": [
+            50.0,
+            6750.0,
+            0.0
+          ],
+          "f2_outer_corner_mm": [
+            2800.0,
+            4000.0,
+            600.0
+          ]
+        },
+        {
+          "key": "NE",
+          "label": "东北角主斜撑",
+          "f1_inner_corner_mm": [
+            7950.0,
+            6750.0,
+            0.0
+          ],
+          "f2_outer_corner_mm": [
+            5200.0,
+            4000.0,
+            600.0
+          ]
+        }
+      ],
+      "orientation": "刚性 RHS：截面 100 的宽度方向为水平横向 b，150 的高度方向为与斜轴垂直的向上法向 n；不剪切截面。",
+      "anchor": "底部截面中心线（底面的中线）的起端过 F1 内角底点 (x1,y1,0)，末端过 F2 外角底点 (x2,y2,600)。",
+      "plan_centerline": "俯视投影中心线过 F1 内角与 F2 外角的角点连线；条带宽 100，关于该对角线对称。",
+      "trim_strategy": "v3：先做加长斜置空心方管，向 F1 内侧及 F2 方向充分放开、只保留 Z≥0（不再把整体顶切到 Z=750）；再把 F2 四根框管的外包轴对齐盒并集沿 Z 从 600 一直延伸到 1200（远高于连接件），用这个加高外包厚环去切斜管，只保留与杆身连通的唯一主实体。于是 F2 外角的两条竖直外棱面把内凹 V 口从上到下切穿上表面：下表面、上表面、各水平截面的缺口轮廓一致，均为绕 F2 外角的 90° 内凹 V 口（两翼贴 F2 相邻两外侧面）。",
+      "joint_design": {
+        "version": "v3-inner-notch-through-top",
+        "back_extension_A_mm": 260.0,
+        "forward_extension_B_mm": 100.0,
+        "f2_cut_envelope_z_mm": [
+          600.0,
+          1200.0
+        ],
+        "keep_region_z_mm": [
+          0.0,
+          2000.0
+        ],
+        "subtract": "F2 四根框管外包轴对齐盒的并集，沿 Z 延伸至 1200（切穿上表面所需的足够高度）",
+        "main_component": "取唯一与杆身连通的最大 Solid；落入 F2 中央开口的数值余料不作为构件",
+        "intent": "四根主斜撑保留 v1/v2 的 F1 端外三角与全部旧几何；F2 端内凹 V 口贯穿整个上表面（不再有 Z=750 水平小平台），供实际焊接。仅连接件改形，框架1/2不变。",
+        "top_rise": "取消 Z≤750 水平顶切后，斜管上表面自然向上延伸到 F2 外角：角点 (2800,2800) 处顶面约 Z=751.77；两翼外尖端翘到 Z=759.489（比 F2 顶面 750 高 9.489 mm）。这是“刚体斜置 RHS + 底边对齐 + V 口竖直切穿”的必然结果，详见 assumptions。"
+      },
+      "scope": "本版仅四根主斜撑；每根主斜撑后续要连接的四个次斜撑本次不建。其余中段竖撑/横撑也不建。"
+    },
+    "export_reference_frames": false,
+    "assumptions": [
+      "第三步布置按用户新给俯视图：F1 的 8000 边水平、F2 的 2400 边也水平，F2 相对上一版旧文件转了 90°。这是独立新目录；旧版文件没有改动。",
+      "四根主斜撑为每角一根，共 4 根，截面与 F2 相同：100（平面内横向底宽）×150（与斜轴垂直的截面高）×2（壁厚）方管；角部不圆角。",
+      "“方管的底边在框架1和框架2对齐”暂按：每根主斜撑底部截面的中心线，起端对齐 F1 内角底标高 Z=0，末端对齐 F2 外角底标高 Z=600。杆件轴为空间斜直线：平面投影 2750×2750（水平段长 3889.087 mm），升高 600 mm；三维中心线/底中线长 3935.098 mm，倾角 8.770°。",
+      "v3 节点修改（响应“为什么上表面不是内凹V口”）：v2 因沿用 v1 的“Z≤750 整体顶切”，倾斜上表面在到达 F2 外角前就被水平面截断成一条直边，V 口只剩底面和 Z=750 小平台上能看到。v3 取消该水平顶切，让 F2 外角（其外包厚环沿 Z 延伸到 1200）的两条竖直外侧面把内凹 V 口从上到下切穿上表面；下表面、上表面、各水平截面的缺口轮廓一致。F1 端及 v1/v2 已有的全部几何（包括下端外三角、两翼贴合面）均完整保留，只新增顶部两翼尖上方的一块材料。两框本体仍不变。",
+      "v3 的顶面标高（assumption，待确认）：取消水平顶切后，斜管上表面自然延伸到 F2 外角：角点 (2800,2800) 处顶面约 Z=751.77；两翼外尖端最高，达到 Z=759.489（比 F2 顶面 750 高 9.489 mm）；即四根斜撑的总体最高点为 759.489 mm。若要求顶面严格不超过 Z=750，就只能切回水平平顶，而上表面就不再是 V 口。v3 选择保留 V 口。",
+      "RHS 仍为刚体斜放（绕水平横向轴倾斜 8.770°），不是竖向截面剪切的“歪方管”。底部中心线锚点、截面向量、F1 端形状均沿用 v1；管轴在 B 点之后仅用于构造和布尔计算，最终连接件在 X/Y 向相对 B 外伸不超过 W/√2 = 70.711 mm（绝对值 2870.711 mm 一类）。",
+      "v3 与 F2 的实际贴合面积（只算 F2 真实存在的表面，Z 600..750）与 v2 相同：每根 1081.074 mm²（两相邻外侧面各 540.537 mm²）。两翼在 Z=750 以上还各有一片 163.488 mm²/面的自由面（与空气相接，不贴 F2），所以接触面整面平面面积为 704.025 mm²/面。",
+      "节点几何为面向焊接的概念贴合：连接件与 F2 外表面为面接触且无体积重叠；未建实际焊缝、焊脚、坡口、装配公差或机械固定件，是否满足承载与可焊性需工艺/结构复核。",
+      "只使用体积按钢密度 7.85 g/cm³ 估重，不计焊缝、损耗；本版还没有最终焊缝坡口/加工余量。",
+      "只建四根主斜撑；每根上的四个次斜撑、其他竖/横连接件不在本版范围，待用户下一步确认布置后再加。",
+      "本目录是 v3 新版本；v1、v2 旧目录及旧文件保持原样，便于对照。"
+    ]
+  },
+  "units": "mm",
+  "date": "2026-12-20",
+  "steel_density_kg_per_m3": 7850.0,
+  "members": [
+    {
+      "name": "Brace_Main_SW",
+      "label": "西南角主斜撑",
+      "corner": "SW",
+      "role": "main_diagonal_brace",
+      "asset_id": "RHS_100x150x2",
+      "section_width_mm": 100.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "section_area_mm2": 984.0,
+      "start_bottom_center_mm": [
+        50.0,
+        50.0,
+        0.0
+      ],
+      "end_bottom_center_mm": [
+        2800.0,
+        2800.0,
+        600.0
+      ],
+      "delta_mm": [
+        2750.0,
+        2750.0,
+        600.0
+      ],
+      "plan_projection_length_mm": 3889.0872965260114,
+      "bottom_center_length_mm": 3935.0984739902,
+      "slope_angle_deg": 8.770322785991043,
+      "vertical_projection_height_mm": 148.24612353026328,
+      "vertical_projection_width_mm": 100.0,
+      "axis_unit": [
+        0.6988389282191184,
+        0.6988389282191184,
+        0.15247394797508038
+      ],
+      "lateral_unit": [
+        -0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "up_normal_unit": [
+        -0.1078153625674642,
+        -0.1078153625674642,
+        0.9883074902017552
+      ],
+      "corner_keep_region_bounds_mm": [
+        50.0,
+        50.0,
+        0.0,
+        10050.0,
+        10050.0,
+        2000.0
+      ],
+      "f2_envelope_bounds_mm": [
+        2800.0,
+        2800.0,
+        600.0,
+        5200.0,
+        4000.0,
+        750.0
+      ],
+      "f2_cut_envelope_bounds_mm": [
+        2800.0,
+        2800.0,
+        600.0,
+        5200.0,
+        4000.0,
+        1200.0
+      ],
+      "clipped_bay_volume_mm3": 3920078.333784487,
+      "notch_components_total": 1,
+      "discarded_component_volume_mm3": 0.0,
+      "top_rise_above_f2_top_mm": 9.48851846359753,
+      "bbox_mm": [
+        49.99999999999988,
+        49.99999999999986,
+        0.0,
+        2870.710678118656,
+        2870.710678118656,
+        759.4885184635975
+      ],
+      "bbox_size_mm": [
+        2820.710678118656,
+        2820.710678118656,
+        759.4885184635975
+      ],
+      "volume_mm3": 3872136.8984062336,
+      "mass_kg_steel": 30.396274652488934,
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "shells": 1,
+      "faces": 12,
+      "edges": 36,
+      "hollow_raw_volume_mm3": 4226376.898406278,
+      "raw_outer_volume_mm3": 64426477.10985292,
+      "raw_inner_volume_mm3": 60200100.21144664,
+      "back_extension_A_mm": 260.0,
+      "forward_extension_B_mm": 100.0,
+      "v3_expected_bbox_mm": [
+        50.0,
+        50.0,
+        0.0,
+        2870.710678118655,
+        2870.710678118655,
+        759.488518
+      ],
+      "raw_expected_volume_mm3": 4226376.898406357,
+      "trimmed_volume_mm3": 354240.0000000447,
+      "frame_contact_distance_mm": {
+        "F1": 0.0,
+        "F2": 0.0
+      },
+      "f2_actual_contact_area_mm2": {
+        "X=2800.0000": 704.0248906193448,
+        "Y=2800.0000": 704.0248906191975
+      },
+      "f2_actual_contact_area_total_mm2": 1408.0497812385424,
+      "f2_actual_mating_area_mm2": {
+        "X=2800.0000": 540.5372129028831,
+        "Y=2800.0000": 540.5372129028688
+      },
+      "f2_actual_mating_area_total_mm2": 1081.0744258057518,
+      "f2_actual_contact_faces": [
+        {
+          "face_index": 4,
+          "plane": "X=2800.0000",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "area_mm2": 704.0248906193448,
+          "mating_area_within_f2_height_mm2": 540.5372129028831,
+          "free_area_above_f2_top_mm2": 163.4876777164617,
+          "bbox_mm": [
+            2800.0,
+            2799.999999999998,
+            600.0,
+            2800.000000000001,
+            2870.710678118655,
+            759.4885184635975
+          ]
+        },
+        {
+          "face_index": 5,
+          "plane": "Y=2800.0000",
+          "normal": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "area_mm2": 704.0248906191975,
+          "mating_area_within_f2_height_mm2": 540.5372129028688,
+          "free_area_above_f2_top_mm2": 163.4876777163288,
+          "bbox_mm": [
+            2799.999999999998,
+            2800.0,
+            600.0,
+            2870.710678118655,
+            2800.0000000000005,
+            759.4885184635975
+          ]
+        }
+      ],
+      "f2_actual_free_area_above_f2_top_mm2": 326.9753554327906,
+      "v1_volume_mm3": 3793912.909347976,
+      "v1_retained_volume_mm3": 3793912.9093478792,
+      "v1_removed_volume_mm3": 0.0,
+      "v3_added_volume_vs_v1_mm3": 78223.98905824596,
+      "v3_added_solids_vs_v1": 1,
+      "v2_volume_mm3": 3865384.0313691963,
+      "v2_retained_volume_mm3": 3865384.031369183,
+      "v2_removed_volume_mm3": 0.0,
+      "v3_added_volume_vs_v2_mm3": 6752.867036944183,
+      "v3_added_solids_vs_v2": 1
+    },
+    {
+      "name": "Brace_Main_SE",
+      "label": "东南角主斜撑",
+      "corner": "SE",
+      "role": "main_diagonal_brace",
+      "asset_id": "RHS_100x150x2",
+      "section_width_mm": 100.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "section_area_mm2": 984.0,
+      "start_bottom_center_mm": [
+        7950.0,
+        50.0,
+        0.0
+      ],
+      "end_bottom_center_mm": [
+        5200.0,
+        2800.0,
+        600.0
+      ],
+      "delta_mm": [
+        -2750.0,
+        2750.0,
+        600.0
+      ],
+      "plan_projection_length_mm": 3889.0872965260114,
+      "bottom_center_length_mm": 3935.0984739902,
+      "slope_angle_deg": 8.770322785991043,
+      "vertical_projection_height_mm": 148.24612353026328,
+      "vertical_projection_width_mm": 100.0,
+      "axis_unit": [
+        -0.6988389282191184,
+        0.6988389282191184,
+        0.15247394797508038
+      ],
+      "lateral_unit": [
+        -0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "up_normal_unit": [
+        0.1078153625674642,
+        -0.1078153625674642,
+        0.9883074902017552
+      ],
+      "corner_keep_region_bounds_mm": [
+        -2050.0,
+        50.0,
+        0.0,
+        7950.0,
+        10050.0,
+        2000.0
+      ],
+      "f2_envelope_bounds_mm": [
+        2800.0,
+        2800.0,
+        600.0,
+        5200.0,
+        4000.0,
+        750.0
+      ],
+      "f2_cut_envelope_bounds_mm": [
+        2800.0,
+        2800.0,
+        600.0,
+        5200.0,
+        4000.0,
+        1200.0
+      ],
+      "clipped_bay_volume_mm3": 3920078.333784513,
+      "notch_components_total": 1,
+      "discarded_component_volume_mm3": 0.0,
+      "top_rise_above_f2_top_mm": 9.48851846360094,
+      "bbox_mm": [
+        5129.289321881313,
+        49.99999999999986,
+        0.0,
+        7950.000000000001,
+        2870.7106781186553,
+        759.4885184636009
+      ],
+      "bbox_size_mm": [
+        2820.7106781186876,
+        2820.7106781186553,
+        759.4885184636009
+      ],
+      "volume_mm3": 3872136.898407014,
+      "mass_kg_steel": 30.396274652495062,
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "shells": 1,
+      "faces": 12,
+      "edges": 36,
+      "hollow_raw_volume_mm3": 4226376.898405716,
+      "raw_outer_volume_mm3": 64426477.1098525,
+      "raw_inner_volume_mm3": 60200100.21144674,
+      "back_extension_A_mm": 260.0,
+      "forward_extension_B_mm": 100.0,
+      "v3_expected_bbox_mm": [
+        5129.289321881345,
+        50.0,
+        0.0,
+        7950.0,
+        2870.710678118655,
+        759.488518
+      ],
+      "raw_expected_volume_mm3": 4226376.898406357,
+      "trimmed_volume_mm3": 354239.99999870174,
+      "frame_contact_distance_mm": {
+        "F1": 0.0,
+        "F2": 0.0
+      },
+      "f2_actual_contact_area_mm2": {
+        "X=5200.0000": 704.0248906157045,
+        "Y=2800.0000": 704.0248906239835
+      },
+      "f2_actual_contact_area_total_mm2": 1408.049781239688,
+      "f2_actual_mating_area_mm2": {
+        "X=5200.0000": 540.5372129030841,
+        "Y=2800.0000": 540.5372129074585
+      },
+      "f2_actual_mating_area_total_mm2": 1081.0744258105426,
+      "f2_actual_contact_faces": [
+        {
+          "face_index": 3,
+          "plane": "Y=2800.0000",
+          "normal": [
+            -0.0,
+            1.0,
+            0.0
+          ],
+          "area_mm2": 704.0248906239835,
+          "mating_area_within_f2_height_mm2": 540.5372129074585,
+          "free_area_above_f2_top_mm2": 163.487677716525,
+          "bbox_mm": [
+            5129.289321881313,
+            2799.9999999999995,
+            600.0,
+            5200.000000000002,
+            2800.0000000000005,
+            759.4885184636009
+          ]
+        },
+        {
+          "face_index": 4,
+          "plane": "X=5200.0000",
+          "normal": [
+            -1.0,
+            -0.0,
+            0.0
+          ],
+          "area_mm2": 704.0248906157045,
+          "mating_area_within_f2_height_mm2": 540.5372129030841,
+          "free_area_above_f2_top_mm2": 163.48767771262044,
+          "bbox_mm": [
+            5200.0,
+            2799.9999999999986,
+            600.0,
+            5200.0,
+            2870.710678118655,
+            759.4885184636006
+          ]
+        }
+      ],
+      "f2_actual_free_area_above_f2_top_mm2": 326.97535542914534,
+      "v1_volume_mm3": 3793912.9093490946,
+      "v1_retained_volume_mm3": 3793912.90934897,
+      "v1_removed_volume_mm3": 0.0,
+      "v3_added_volume_vs_v1_mm3": 78223.98905820677,
+      "v3_added_solids_vs_v1": 1,
+      "v2_volume_mm3": 3865384.0313697113,
+      "v2_retained_volume_mm3": 3865384.031369728,
+      "v2_removed_volume_mm3": 0.0,
+      "v3_added_volume_vs_v2_mm3": 6752.867036940346,
+      "v3_added_solids_vs_v2": 1
+    },
+    {
+      "name": "Brace_Main_NW",
+      "label": "西北角主斜撑",
+      "corner": "NW",
+      "role": "main_diagonal_brace",
+      "asset_id": "RHS_100x150x2",
+      "section_width_mm": 100.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "section_area_mm2": 984.0,
+      "start_bottom_center_mm": [
+        50.0,
+        6750.0,
+        0.0
+      ],
+      "end_bottom_center_mm": [
+        2800.0,
+        4000.0,
+        600.0
+      ],
+      "delta_mm": [
+        2750.0,
+        -2750.0,
+        600.0
+      ],
+      "plan_projection_length_mm": 3889.0872965260114,
+      "bottom_center_length_mm": 3935.0984739902,
+      "slope_angle_deg": 8.770322785991043,
+      "vertical_projection_height_mm": 148.24612353026328,
+      "vertical_projection_width_mm": 100.0,
+      "axis_unit": [
+        0.6988389282191184,
+        -0.6988389282191184,
+        0.15247394797508038
+      ],
+      "lateral_unit": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0
+      ],
+      "up_normal_unit": [
+        -0.1078153625674642,
+        0.1078153625674642,
+        0.9883074902017552
+      ],
+      "corner_keep_region_bounds_mm": [
+        50.0,
+        -3250.0,
+        0.0,
+        10050.0,
+        6750.0,
+        2000.0
+      ],
+      "f2_envelope_bounds_mm": [
+        2800.0,
+        2800.0,
+        600.0,
+        5200.0,
+        4000.0,
+        750.0
+      ],
+      "f2_cut_envelope_bounds_mm": [
+        2800.0,
+        2800.0,
+        600.0,
+        5200.0,
+        4000.0,
+        1200.0
+      ],
+      "clipped_bay_volume_mm3": 3920078.333784489,
+      "notch_components_total": 1,
+      "discarded_component_volume_mm3": 0.0,
+      "top_rise_above_f2_top_mm": 9.48851846360094,
+      "bbox_mm": [
+        49.99999999999986,
+        3929.2893218813133,
+        0.0,
+        2870.710678118656,
+        6750.000000000002,
+        759.4885184636009
+      ],
+      "bbox_size_mm": [
+        2820.710678118656,
+        2820.7106781186885,
+        759.4885184636009
+      ],
+      "volume_mm3": 3872136.898406975,
+      "mass_kg_steel": 30.396274652494757,
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "shells": 1,
+      "faces": 12,
+      "edges": 36,
+      "hollow_raw_volume_mm3": 4226376.898405623,
+      "raw_outer_volume_mm3": 64426477.10985251,
+      "raw_inner_volume_mm3": 60200100.21144687,
+      "back_extension_A_mm": 260.0,
+      "forward_extension_B_mm": 100.0,
+      "v3_expected_bbox_mm": [
+        50.0,
+        3929.289321881345,
+        0.0,
+        2870.710678118655,
+        6750.0,
+        759.488518
+      ],
+      "raw_expected_volume_mm3": 4226376.898406357,
+      "trimmed_volume_mm3": 354239.9999986477,
+      "frame_contact_distance_mm": {
+        "F1": 0.0,
+        "F2": 0.0
+      },
+      "f2_actual_contact_area_mm2": {
+        "X=2800.0000": 704.0248906239099,
+        "Y=4000.0000": 704.0248906157408
+      },
+      "f2_actual_contact_area_total_mm2": 1408.0497812396507,
+      "f2_actual_mating_area_mm2": {
+        "X=2800.0000": 540.5372129073904,
+        "Y=4000.0000": 540.5372129033094
+      },
+      "f2_actual_mating_area_total_mm2": 1081.0744258106997,
+      "f2_actual_contact_faces": [
+        {
+          "face_index": 4,
+          "plane": "Y=4000.0000",
+          "normal": [
+            0.0,
+            -1.0,
+            -0.0
+          ],
+          "area_mm2": 704.0248906157408,
+          "mating_area_within_f2_height_mm2": 540.5372129033094,
+          "free_area_above_f2_top_mm2": 163.48767771243138,
+          "bbox_mm": [
+            2799.999999999998,
+            3999.9999999999995,
+            600.0,
+            2870.710678118656,
+            4000.0,
+            759.4885184636007
+          ]
+        },
+        {
+          "face_index": 5,
+          "plane": "X=2800.0000",
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "area_mm2": 704.0248906239099,
+          "mating_area_within_f2_height_mm2": 540.5372129073904,
+          "free_area_above_f2_top_mm2": 163.48767771651944,
+          "bbox_mm": [
+            2799.9999999999995,
+            3929.2893218813133,
+            600.0,
+            2800.0000000000005,
+            4000.000000000001,
+            759.4885184636009
+          ]
+        }
+      ],
+      "f2_actual_free_area_above_f2_top_mm2": 326.97535542895093,
+      "v1_volume_mm3": 3793912.909349208,
+      "v1_retained_volume_mm3": 3793912.9093490425,
+      "v1_removed_volume_mm3": 0.0,
+      "v3_added_volume_vs_v1_mm3": 78223.98905816901,
+      "v3_added_solids_vs_v1": 1,
+      "v2_volume_mm3": 3865384.0313699697,
+      "v2_retained_volume_mm3": 3865384.0313699804,
+      "v2_removed_volume_mm3": 0.0,
+      "v3_added_volume_vs_v2_mm3": 6752.867036938464,
+      "v3_added_solids_vs_v2": 1
+    },
+    {
+      "name": "Brace_Main_NE",
+      "label": "东北角主斜撑",
+      "corner": "NE",
+      "role": "main_diagonal_brace",
+      "asset_id": "RHS_100x150x2",
+      "section_width_mm": 100.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "section_area_mm2": 984.0,
+      "start_bottom_center_mm": [
+        7950.0,
+        6750.0,
+        0.0
+      ],
+      "end_bottom_center_mm": [
+        5200.0,
+        4000.0,
+        600.0
+      ],
+      "delta_mm": [
+        -2750.0,
+        -2750.0,
+        600.0
+      ],
+      "plan_projection_length_mm": 3889.0872965260114,
+      "bottom_center_length_mm": 3935.0984739902,
+      "slope_angle_deg": 8.770322785991043,
+      "vertical_projection_height_mm": 148.24612353026328,
+      "vertical_projection_width_mm": 100.0,
+      "axis_unit": [
+        -0.6988389282191184,
+        -0.6988389282191184,
+        0.15247394797508038
+      ],
+      "lateral_unit": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0
+      ],
+      "up_normal_unit": [
+        0.1078153625674642,
+        0.1078153625674642,
+        0.9883074902017552
+      ],
+      "corner_keep_region_bounds_mm": [
+        -2050.0,
+        -3250.0,
+        0.0,
+        7950.0,
+        6750.0,
+        2000.0
+      ],
+      "f2_envelope_bounds_mm": [
+        2800.0,
+        2800.0,
+        600.0,
+        5200.0,
+        4000.0,
+        750.0
+      ],
+      "f2_cut_envelope_bounds_mm": [
+        2800.0,
+        2800.0,
+        600.0,
+        5200.0,
+        4000.0,
+        1200.0
+      ],
+      "clipped_bay_volume_mm3": 3920078.3337835446,
+      "notch_components_total": 1,
+      "discarded_component_volume_mm3": 0.0,
+      "top_rise_above_f2_top_mm": 9.488518463603441,
+      "bbox_mm": [
+        5129.289321881345,
+        3929.289321881345,
+        0.0,
+        7950.000000000002,
+        6750.000000000002,
+        759.4885184636034
+      ],
+      "bbox_size_mm": [
+        2820.7106781186567,
+        2820.7106781186567,
+        759.4885184636034
+      ],
+      "volume_mm3": 3872136.8984054755,
+      "mass_kg_steel": 30.396274652482983,
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "shells": 1,
+      "faces": 12,
+      "edges": 36,
+      "hollow_raw_volume_mm3": 4226376.898405204,
+      "raw_outer_volume_mm3": 64426477.10985228,
+      "raw_inner_volume_mm3": 60200100.21144709,
+      "back_extension_A_mm": 260.0,
+      "forward_extension_B_mm": 100.0,
+      "v3_expected_bbox_mm": [
+        5129.289321881345,
+        3929.289321881345,
+        0.0,
+        7950.0,
+        6750.0,
+        759.488518
+      ],
+      "raw_expected_volume_mm3": 4226376.898406357,
+      "trimmed_volume_mm3": 354239.99999972805,
+      "frame_contact_distance_mm": {
+        "F1": 0.0,
+        "F2": 0.0
+      },
+      "f2_actual_contact_area_mm2": {
+        "X=5200.0000": 704.0248906193067,
+        "Y=4000.0000": 704.0248906192087
+      },
+      "f2_actual_contact_area_total_mm2": 1408.0497812385154,
+      "f2_actual_mating_area_mm2": {
+        "X=5200.0000": 540.5372129028057,
+        "Y=4000.0000": 540.5372129028128
+      },
+      "f2_actual_mating_area_total_mm2": 1081.0744258056184,
+      "f2_actual_contact_faces": [
+        {
+          "face_index": 3,
+          "plane": "X=5200.0000",
+          "normal": [
+            -1.0,
+            -0.0,
+            0.0
+          ],
+          "area_mm2": 704.0248906193067,
+          "mating_area_within_f2_height_mm2": 540.5372129028057,
+          "free_area_above_f2_top_mm2": 163.48767771650103,
+          "bbox_mm": [
+            5199.999999999999,
+            3929.2893218813456,
+            600.0,
+            5200.0,
+            4000.0000000000027,
+            759.4885184636032
+          ]
+        },
+        {
+          "face_index": 4,
+          "plane": "Y=4000.0000",
+          "normal": [
+            0.0,
+            -1.0,
+            -0.0
+          ],
+          "area_mm2": 704.0248906192087,
+          "mating_area_within_f2_height_mm2": 540.5372129028128,
+          "free_area_above_f2_top_mm2": 163.48767771639586,
+          "bbox_mm": [
+            5129.289321881345,
+            3999.9999999999995,
+            600.0,
+            5200.000000000004,
+            4000.0,
+            759.4885184636034
+          ]
+        }
+      ],
+      "f2_actual_free_area_above_f2_top_mm2": 326.975355432897,
+      "v1_volume_mm3": 3793912.9093468376,
+      "v1_retained_volume_mm3": 3793912.9093469847,
+      "v1_removed_volume_mm3": 0.0,
+      "v3_added_volume_vs_v1_mm3": 78223.98905822815,
+      "v3_added_solids_vs_v1": 1,
+      "v2_volume_mm3": 3865384.031368761,
+      "v2_retained_volume_mm3": 3865384.031368776,
+      "v2_removed_volume_mm3": 0.0,
+      "v3_added_volume_vs_v2_mm3": 6752.867036939051,
+      "v3_added_solids_vs_v2": 1
+    }
+  ],
+  "member_count": 4,
+  "brace_section_area_mm2": 984.0,
+  "brace_slope_angle_deg": 8.770322785991043,
+  "brace_vertical_projection_height_mm": 148.24612353026328,
+  "design_version": "v3-inner-notch-through-top",
+  "total_volume_mm3": 15488547.593625698,
+  "total_mass_kg_steel": 121.58509860996173,
+  "v1_total_volume_mm3": 15175651.637393117,
+  "v2_total_volume_mm3": 15461536.125477638,
+  "total_added_volume_vs_v1_mm3": 312895.9562328499,
+  "total_added_mass_vs_v1_kg_steel": 2.456233256427872,
+  "total_added_volume_vs_v2_mm3": 27011.468147762043,
+  "total_added_mass_vs_v2_kg_steel": 0.21204002495993204,
+  "f2_actual_contact_area_all_four_mm2": 5632.199124956396,
+  "f2_actual_mating_area_all_four_mm2": 4324.297703232613,
+  "f2_actual_free_area_above_f2_top_all_four_mm2": 1307.9014217237836,
+  "max_z_mm": 759.4885184636034,
+  "top_rise_above_f2_top_mm": 9.488518463603441,
+  "v3_joint_note": "v3 取消 v1/v2 的 Z≤750 水平顶切，F2 外包切除环沿 Z 延伸到 1200，使内凹 V 口贯穿上表面：下表面、上表面与各水平截面的缺口形状一致。v1、v2 的全部几何完整保留（逐件布尔对账 old.cut(new)=0），仅新增顶部 V 口补料 6752.867 mm³/根。F2 端竖直贴合面整面 704.024891 mm²/面，其中真正贴真实 F2 外表面（Z 600..750）的仍是 540.537213 mm²/面、合计 1081.074426 mm²/根；Z>750 的自由窄条约 163.49 mm²/面不贴任何实体。最高点为上表面两翼外尖端 Z=759.489（比 F2 顶面高 9.489），角点约 751.77。",
+  "overall_bbox_mm": [
+    49.99999999999986,
+    49.99999999999986,
+    0.0,
+    7950.000000000002,
+    6750.000000000002,
+    759.4885184636034
+  ],
+  "overall_size_mm": [
+    7900.000000000002,
+    6700.000000000002,
+    759.4885184636034
+  ],
+  "frame_envelope_overlap_checks": [
+    {
+      "brace": "Brace_Main_SW",
+      "frame_envelope": "F1",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "brace": "Brace_Main_SW",
+      "frame_envelope": "F2",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "brace": "Brace_Main_SE",
+      "frame_envelope": "F1",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "brace": "Brace_Main_SE",
+      "frame_envelope": "F2",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "brace": "Brace_Main_NW",
+      "frame_envelope": "F1",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "brace": "Brace_Main_NW",
+      "frame_envelope": "F2",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "brace": "Brace_Main_NE",
+      "frame_envelope": "F1",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "brace": "Brace_Main_NE",
+      "frame_envelope": "F2",
+      "common_volume_mm3": 0.0
+    }
+  ],
+  "frame_envelope_contact_checks": [
+    {
+      "brace": "Brace_Main_SW",
+      "frame_envelope": "F1",
+      "distance_mm": 0.0
+    },
+    {
+      "brace": "Brace_Main_SW",
+      "frame_envelope": "F2",
+      "distance_mm": 0.0
+    },
+    {
+      "brace": "Brace_Main_SE",
+      "frame_envelope": "F1",
+      "distance_mm": 0.0
+    },
+    {
+      "brace": "Brace_Main_SE",
+      "frame_envelope": "F2",
+      "distance_mm": 0.0
+    },
+    {
+      "brace": "Brace_Main_NW",
+      "frame_envelope": "F1",
+      "distance_mm": 0.0
+    },
+    {
+      "brace": "Brace_Main_NW",
+      "frame_envelope": "F2",
+      "distance_mm": 0.0
+    },
+    {
+      "brace": "Brace_Main_NE",
+      "frame_envelope": "F1",
+      "distance_mm": 0.0
+    },
+    {
+      "brace": "Brace_Main_NE",
+      "frame_envelope": "F2",
+      "distance_mm": 0.0
+    }
+  ],
+  "reference_frame_envelopes_for_preview_only": {
+    "note": "示意/干涉检查用固定框外部包络（实心厚框），不是本版交付的框管几何，也不计入本版体积重量。",
+    "F1": {
+      "key": "F1",
+      "label": "F1 外框（固定参考）",
+      "outer_x_mm": [
+        0.0,
+        8000.0
+      ],
+      "outer_y_mm": [
+        0.0,
+        6800.0
+      ],
+      "z_mm": [
+        0.0,
+        150.0
+      ],
+      "section_width_mm": 50.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "notes": "按第三步俯视示意图布置：8000 边沿 X、6800 边沿 Y，中心 (4000,3400)；截面 50×150×2，四角 45° 拼角。v3 不改框。"
+    },
+    "F2": {
+      "key": "F2",
+      "label": "F2 内框（固定参考）",
+      "outer_x_mm": [
+        2800.0,
+        5200.0
+      ],
+      "outer_y_mm": [
+        2800.0,
+        4000.0
+      ],
+      "z_mm": [
+        600.0,
+        750.0
+      ],
+      "section_width_mm": 100.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "notes": "按第三步俯视示意图：2400 边沿 X、1200 边沿 Y，与 F1 同心；外包 X 2800..5200、Y 2800..4000；截面 100×150×2，底 Z=600、顶 Z=750。v3 不改框。"
+    }
+  },
+  "step_solids": 4,
+  "checks": [
+    {
+      "label": "valid[SW]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "closed[SW]",
+      "pass": true,
+      "detail": "isClosed=True"
+    },
+    {
+      "label": "singleSolid[SW]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "bboxEqualsV3Envelope[SW]",
+      "pass": true,
+      "detail": "bbox=(50.0000,50.0000,0.0000)-(2870.7107,2870.7107,759.4885), maxdiff=4.64e-07"
+    },
+    {
+      "label": "rawSectionExtrusion[SW]",
+      "pass": true,
+      "detail": "rawHollow=4226376.898406, expected area984*(L+260+100)=4226376.898406 mm3"
+    },
+    {
+      "label": "materialTrimmedByV3[SW]",
+      "pass": true,
+      "detail": "vol=3872136.898406, rawHollow=4226376.898406, removed by F1 bay + F2 envelope=354240.000000 mm3 (8.38%)"
+    },
+    {
+      "label": "v3ReferenceVolume[SW]",
+      "pass": true,
+      "detail": "vol=3872136.898406 expected=3872136.898400 mm3 (probe invariant for F2 cut ring z_top 1200..1500)"
+    },
+    {
+      "label": "topSurfaceRisesAboveF2Top[SW]",
+      "pass": true,
+      "detail": "zmax=759.488518 mm = F2 top 750 + 9.488518 mm (no Z<=750 cap)"
+    },
+    {
+      "label": "sectionArea[SW]",
+      "pass": true,
+      "detail": "100x150 wall2 -> area=984.000 mm2"
+    },
+    {
+      "label": "positiveMass[SW]",
+      "pass": true,
+      "detail": "mass=30.396275 kg"
+    },
+    {
+      "label": "valid[SE]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "closed[SE]",
+      "pass": true,
+      "detail": "isClosed=True"
+    },
+    {
+      "label": "singleSolid[SE]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "bboxEqualsV3Envelope[SE]",
+      "pass": true,
+      "detail": "bbox=(5129.2893,50.0000,0.0000)-(7950.0000,2870.7107,759.4885), maxdiff=4.64e-07"
+    },
+    {
+      "label": "rawSectionExtrusion[SE]",
+      "pass": true,
+      "detail": "rawHollow=4226376.898406, expected area984*(L+260+100)=4226376.898406 mm3"
+    },
+    {
+      "label": "materialTrimmedByV3[SE]",
+      "pass": true,
+      "detail": "vol=3872136.898407, rawHollow=4226376.898406, removed by F1 bay + F2 envelope=354239.999999 mm3 (8.38%)"
+    },
+    {
+      "label": "v3ReferenceVolume[SE]",
+      "pass": true,
+      "detail": "vol=3872136.898407 expected=3872136.898400 mm3 (probe invariant for F2 cut ring z_top 1200..1500)"
+    },
+    {
+      "label": "topSurfaceRisesAboveF2Top[SE]",
+      "pass": true,
+      "detail": "zmax=759.488518 mm = F2 top 750 + 9.488518 mm (no Z<=750 cap)"
+    },
+    {
+      "label": "sectionArea[SE]",
+      "pass": true,
+      "detail": "100x150 wall2 -> area=984.000 mm2"
+    },
+    {
+      "label": "positiveMass[SE]",
+      "pass": true,
+      "detail": "mass=30.396275 kg"
+    },
+    {
+      "label": "valid[NW]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "closed[NW]",
+      "pass": true,
+      "detail": "isClosed=True"
+    },
+    {
+      "label": "singleSolid[NW]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "bboxEqualsV3Envelope[NW]",
+      "pass": true,
+      "detail": "bbox=(50.0000,3929.2893,0.0000)-(2870.7107,6750.0000,759.4885), maxdiff=4.64e-07"
+    },
+    {
+      "label": "rawSectionExtrusion[NW]",
+      "pass": true,
+      "detail": "rawHollow=4226376.898406, expected area984*(L+260+100)=4226376.898406 mm3"
+    },
+    {
+      "label": "materialTrimmedByV3[NW]",
+      "pass": true,
+      "detail": "vol=3872136.898407, rawHollow=4226376.898406, removed by F1 bay + F2 envelope=354239.999999 mm3 (8.38%)"
+    },
+    {
+      "label": "v3ReferenceVolume[NW]",
+      "pass": true,
+      "detail": "vol=3872136.898407 expected=3872136.898400 mm3 (probe invariant for F2 cut ring z_top 1200..1500)"
+    },
+    {
+      "label": "topSurfaceRisesAboveF2Top[NW]",
+      "pass": true,
+      "detail": "zmax=759.488518 mm = F2 top 750 + 9.488518 mm (no Z<=750 cap)"
+    },
+    {
+      "label": "sectionArea[NW]",
+      "pass": true,
+      "detail": "100x150 wall2 -> area=984.000 mm2"
+    },
+    {
+      "label": "positiveMass[NW]",
+      "pass": true,
+      "detail": "mass=30.396275 kg"
+    },
+    {
+      "label": "valid[NE]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "closed[NE]",
+      "pass": true,
+      "detail": "isClosed=True"
+    },
+    {
+      "label": "singleSolid[NE]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "bboxEqualsV3Envelope[NE]",
+      "pass": true,
+      "detail": "bbox=(5129.2893,3929.2893,0.0000)-(7950.0000,6750.0000,759.4885), maxdiff=4.64e-07"
+    },
+    {
+      "label": "rawSectionExtrusion[NE]",
+      "pass": true,
+      "detail": "rawHollow=4226376.898405, expected area984*(L+260+100)=4226376.898406 mm3"
+    },
+    {
+      "label": "materialTrimmedByV3[NE]",
+      "pass": true,
+      "detail": "vol=3872136.898405, rawHollow=4226376.898405, removed by F1 bay + F2 envelope=354240.000000 mm3 (8.38%)"
+    },
+    {
+      "label": "v3ReferenceVolume[NE]",
+      "pass": true,
+      "detail": "vol=3872136.898405 expected=3872136.898400 mm3 (probe invariant for F2 cut ring z_top 1200..1500)"
+    },
+    {
+      "label": "topSurfaceRisesAboveF2Top[NE]",
+      "pass": true,
+      "detail": "zmax=759.488518 mm = F2 top 750 + 9.488518 mm (no Z<=750 cap)"
+    },
+    {
+      "label": "sectionArea[NE]",
+      "pass": true,
+      "detail": "100x150 wall2 -> area=984.000 mm2"
+    },
+    {
+      "label": "positiveMass[NE]",
+      "pass": true,
+      "detail": "mass=30.396275 kg"
+    },
+    {
+      "label": "fourBraceVolumesEqual",
+      "pass": true,
+      "detail": "min=3872136.898405 max=3872136.898407 delta=1.54e-06"
+    },
+    {
+      "label": "braceCount",
+      "pass": true,
+      "detail": "count=4"
+    },
+    {
+      "label": "noSolidOverlap[SW,F1]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "touchesFrameEnvelope[SW,F1]",
+      "pass": true,
+      "detail": "min distance=0 mm (0 means the brace meets the frame envelope)"
+    },
+    {
+      "label": "noSolidOverlap[SW,F2]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "touchesFrameEnvelope[SW,F2]",
+      "pass": true,
+      "detail": "min distance=0 mm (0 means the brace meets the frame envelope)"
+    },
+    {
+      "label": "noSolidOverlap[SE,F1]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "touchesFrameEnvelope[SE,F1]",
+      "pass": true,
+      "detail": "min distance=0 mm (0 means the brace meets the frame envelope)"
+    },
+    {
+      "label": "noSolidOverlap[SE,F2]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "touchesFrameEnvelope[SE,F2]",
+      "pass": true,
+      "detail": "min distance=0 mm (0 means the brace meets the frame envelope)"
+    },
+    {
+      "label": "noSolidOverlap[NW,F1]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "touchesFrameEnvelope[NW,F1]",
+      "pass": true,
+      "detail": "min distance=0 mm (0 means the brace meets the frame envelope)"
+    },
+    {
+      "label": "noSolidOverlap[NW,F2]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "touchesFrameEnvelope[NW,F2]",
+      "pass": true,
+      "detail": "min distance=0 mm (0 means the brace meets the frame envelope)"
+    },
+    {
+      "label": "noSolidOverlap[NE,F1]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "touchesFrameEnvelope[NE,F1]",
+      "pass": true,
+      "detail": "min distance=0 mm (0 means the brace meets the frame envelope)"
+    },
+    {
+      "label": "noSolidOverlap[NE,F2]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "touchesFrameEnvelope[NE,F2]",
+      "pass": true,
+      "detail": "min distance=0 mm (0 means the brace meets the frame envelope)"
+    },
+    {
+      "label": "noSolidOverlapActualF2[SW]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "touchesActualF2[SW]",
+      "pass": true,
+      "detail": "min distance=0 mm to real F2 mitered RHS parts"
+    },
+    {
+      "label": "contactOnTwoAdjacentF2OuterFaces[SW]",
+      "pass": true,
+      "detail": "planes={'X=2800.0000': 704.0248906193448, 'Y=2800.0000': 704.0248906191975}"
+    },
+    {
+      "label": "v3FullVerticalFaces[SW]",
+      "pass": true,
+      "detail": "whole vertical contact faces=704.024891 / 704.024891 mm2, total=1408.049781 mm2（贴 F2 外侧面 x/y=...，Z 600..759.489）"
+    },
+    {
+      "label": "substantialSymmetricWeldContact[SW]",
+      "pass": true,
+      "detail": "mating areas=540.537213 / 540.537213 mm2, total=1081.074426 mm2（仅 Z 600..750 真正贴着 F2）"
+    },
+    {
+      "label": "v3MatingAreaEqualsV2[SW]",
+      "pass": true,
+      "detail": "mating area=1081.074426 mm2 vs v2 1081.074426 mm2：取消顶切没有减少真实贴合面积"
+    },
+    {
+      "label": "noSolidOverlapActualF2[SE]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "touchesActualF2[SE]",
+      "pass": true,
+      "detail": "min distance=0 mm to real F2 mitered RHS parts"
+    },
+    {
+      "label": "contactOnTwoAdjacentF2OuterFaces[SE]",
+      "pass": true,
+      "detail": "planes={'X=5200.0000': 704.0248906157045, 'Y=2800.0000': 704.0248906239835}"
+    },
+    {
+      "label": "v3FullVerticalFaces[SE]",
+      "pass": true,
+      "detail": "whole vertical contact faces=704.024891 / 704.024891 mm2, total=1408.049781 mm2（贴 F2 外侧面 x/y=...，Z 600..759.489）"
+    },
+    {
+      "label": "substantialSymmetricWeldContact[SE]",
+      "pass": true,
+      "detail": "mating areas=540.537213 / 540.537213 mm2, total=1081.074426 mm2（仅 Z 600..750 真正贴着 F2）"
+    },
+    {
+      "label": "v3MatingAreaEqualsV2[SE]",
+      "pass": true,
+      "detail": "mating area=1081.074426 mm2 vs v2 1081.074426 mm2：取消顶切没有减少真实贴合面积"
+    },
+    {
+      "label": "noSolidOverlapActualF2[NW]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "touchesActualF2[NW]",
+      "pass": true,
+      "detail": "min distance=0 mm to real F2 mitered RHS parts"
+    },
+    {
+      "label": "contactOnTwoAdjacentF2OuterFaces[NW]",
+      "pass": true,
+      "detail": "planes={'X=2800.0000': 704.0248906239099, 'Y=4000.0000': 704.0248906157408}"
+    },
+    {
+      "label": "v3FullVerticalFaces[NW]",
+      "pass": true,
+      "detail": "whole vertical contact faces=704.024891 / 704.024891 mm2, total=1408.049781 mm2（贴 F2 外侧面 x/y=...，Z 600..759.489）"
+    },
+    {
+      "label": "substantialSymmetricWeldContact[NW]",
+      "pass": true,
+      "detail": "mating areas=540.537213 / 540.537213 mm2, total=1081.074426 mm2（仅 Z 600..750 真正贴着 F2）"
+    },
+    {
+      "label": "v3MatingAreaEqualsV2[NW]",
+      "pass": true,
+      "detail": "mating area=1081.074426 mm2 vs v2 1081.074426 mm2：取消顶切没有减少真实贴合面积"
+    },
+    {
+      "label": "noSolidOverlapActualF2[NE]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "touchesActualF2[NE]",
+      "pass": true,
+      "detail": "min distance=0 mm to real F2 mitered RHS parts"
+    },
+    {
+      "label": "contactOnTwoAdjacentF2OuterFaces[NE]",
+      "pass": true,
+      "detail": "planes={'X=5200.0000': 704.0248906193067, 'Y=4000.0000': 704.0248906192087}"
+    },
+    {
+      "label": "v3FullVerticalFaces[NE]",
+      "pass": true,
+      "detail": "whole vertical contact faces=704.024891 / 704.024891 mm2, total=1408.049781 mm2（贴 F2 外侧面 x/y=...，Z 600..759.489）"
+    },
+    {
+      "label": "substantialSymmetricWeldContact[NE]",
+      "pass": true,
+      "detail": "mating areas=540.537213 / 540.537213 mm2, total=1081.074426 mm2（仅 Z 600..750 真正贴着 F2）"
+    },
+    {
+      "label": "v3MatingAreaEqualsV2[NE]",
+      "pass": true,
+      "detail": "mating area=1081.074426 mm2 vs v2 1081.074426 mm2：取消顶切没有减少真实贴合面积"
+    },
+    {
+      "label": "v1ShapeFullyRetained[SW]",
+      "pass": true,
+      "detail": "common=3793912.909348 old=3793912.909348 mm3"
+    },
+    {
+      "label": "noV1MaterialRemoved[SW]",
+      "pass": true,
+      "detail": "old.cut(new)=0 mm3"
+    },
+    {
+      "label": "v3AddsThroughTopWingsVsV1[SW]",
+      "pass": true,
+      "detail": "new.cut(old)=78223.989058 mm3 in 1 solids (expected 78223.989058 in 1 = v2 two wings + top V wedge)"
+    },
+    {
+      "label": "v2ShapeFullyRetained[SW]",
+      "pass": true,
+      "detail": "common=3865384.031369 old=3865384.031369 mm3"
+    },
+    {
+      "label": "noV2MaterialRemoved[SW]",
+      "pass": true,
+      "detail": "old2.cut(new)=0 mm3"
+    },
+    {
+      "label": "v3AddsTopVNotchWedge[SW]",
+      "pass": true,
+      "detail": "new.cut(old2)=6752.867037 mm3 in 1 solids (expected 6752.867037 in 1)"
+    },
+    {
+      "label": "v1ShapeFullyRetained[SE]",
+      "pass": true,
+      "detail": "common=3793912.909349 old=3793912.909349 mm3"
+    },
+    {
+      "label": "noV1MaterialRemoved[SE]",
+      "pass": true,
+      "detail": "old.cut(new)=0 mm3"
+    },
+    {
+      "label": "v3AddsThroughTopWingsVsV1[SE]",
+      "pass": true,
+      "detail": "new.cut(old)=78223.989058 mm3 in 1 solids (expected 78223.989058 in 1 = v2 two wings + top V wedge)"
+    },
+    {
+      "label": "v2ShapeFullyRetained[SE]",
+      "pass": true,
+      "detail": "common=3865384.031370 old=3865384.031370 mm3"
+    },
+    {
+      "label": "noV2MaterialRemoved[SE]",
+      "pass": true,
+      "detail": "old2.cut(new)=0 mm3"
+    },
+    {
+      "label": "v3AddsTopVNotchWedge[SE]",
+      "pass": true,
+      "detail": "new.cut(old2)=6752.867037 mm3 in 1 solids (expected 6752.867037 in 1)"
+    },
+    {
+      "label": "v1ShapeFullyRetained[NW]",
+      "pass": true,
+      "detail": "common=3793912.909349 old=3793912.909349 mm3"
+    },
+    {
+      "label": "noV1MaterialRemoved[NW]",
+      "pass": true,
+      "detail": "old.cut(new)=0 mm3"
+    },
+    {
+      "label": "v3AddsThroughTopWingsVsV1[NW]",
+      "pass": true,
+      "detail": "new.cut(old)=78223.989058 mm3 in 1 solids (expected 78223.989058 in 1 = v2 two wings + top V wedge)"
+    },
+    {
+      "label": "v2ShapeFullyRetained[NW]",
+      "pass": true,
+      "detail": "common=3865384.031370 old=3865384.031370 mm3"
+    },
+    {
+      "label": "noV2MaterialRemoved[NW]",
+      "pass": true,
+      "detail": "old2.cut(new)=0 mm3"
+    },
+    {
+      "label": "v3AddsTopVNotchWedge[NW]",
+      "pass": true,
+      "detail": "new.cut(old2)=6752.867037 mm3 in 1 solids (expected 6752.867037 in 1)"
+    },
+    {
+      "label": "v1ShapeFullyRetained[NE]",
+      "pass": true,
+      "detail": "common=3793912.909347 old=3793912.909347 mm3"
+    },
+    {
+      "label": "noV1MaterialRemoved[NE]",
+      "pass": true,
+      "detail": "old.cut(new)=0 mm3"
+    },
+    {
+      "label": "v3AddsThroughTopWingsVsV1[NE]",
+      "pass": true,
+      "detail": "new.cut(old)=78223.989058 mm3 in 1 solids (expected 78223.989058 in 1 = v2 two wings + top V wedge)"
+    },
+    {
+      "label": "v2ShapeFullyRetained[NE]",
+      "pass": true,
+      "detail": "common=3865384.031369 old=3865384.031369 mm3"
+    },
+    {
+      "label": "noV2MaterialRemoved[NE]",
+      "pass": true,
+      "detail": "old2.cut(new)=0 mm3"
+    },
+    {
+      "label": "v3AddsTopVNotchWedge[NE]",
+      "pass": true,
+      "detail": "new.cut(old2)=6752.867037 mm3 in 1 solids (expected 6752.867037 in 1)"
+    },
+    {
+      "label": "noSolidOverlap[SW,SE]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "noSolidOverlap[SW,NW]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "noSolidOverlap[SW,NE]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "noSolidOverlap[SE,NW]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "noSolidOverlap[SE,NE]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "noSolidOverlap[NW,NE]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "STEP round-trip volume",
+      "pass": true,
+      "detail": "read back=15488547.5931 expected=15488547.5936 mm3"
+    },
+    {
+      "label": "STEP solids count",
+      "pass": true,
+      "detail": "solids=4 expected=4"
+    },
+    {
+      "label": "FCStd reopen",
+      "pass": true,
+      "detail": "Part::Feature objects=4, total volume=15488547.5936"
+    },
+    {
+      "label": "FCStd group",
+      "pass": true,
+      "detail": "groups=1, first group objects=['Brace_Main_SW', 'Brace_Main_SE', 'Brace_Main_NW', 'Brace_Main_NE']"
+    },
+    {
+      "label": "FCStd saved parameters",
+      "pass": true,
+      "detail": "W=100 H=150 T=2 asset=RHS_100x150x2, SlopeAngle=8.770323 deg"
+    },
+    {
+      "label": "FCStd reopened valid[Brace_Main_SW]",
+      "pass": true,
+      "detail": "valid=True solids=1"
+    },
+    {
+      "label": "FCStd reopened valid[Brace_Main_SE]",
+      "pass": true,
+      "detail": "valid=True solids=1"
+    },
+    {
+      "label": "FCStd reopened valid[Brace_Main_NW]",
+      "pass": true,
+      "detail": "valid=True solids=1"
+    },
+    {
+      "label": "FCStd reopened valid[Brace_Main_NE]",
+      "pass": true,
+      "detail": "valid=True solids=1"
+    }
+  ],
+  "failed_checks": [],
+  "files": {
+    "fcstd": {
+      "path": "F:\\cad-plugin\\frame-step3-main-braces-v3\\四根主斜撑_内V口贯穿上表面_100x150x2.FCStd",
+      "bytes": 26014
+    },
+    "step": {
+      "path": "F:\\cad-plugin\\frame-step3-main-braces-v3\\四根主斜撑_内V口贯穿上表面_100x150x2.step",
+      "bytes": 81077
+    },
+    "stl": {
+      "path": "F:\\cad-plugin\\frame-step3-main-braces-v3\\四根主斜撑_内V口贯穿上表面_100x150x2.stl",
+      "bytes": 9684
+    }
+  },
+  "preview_reference_stls": {
+    "F1": "F:\\cad-plugin\\frame-step3-main-braces-v3\\_ref_envelope_F1.stl",
+    "F2": "F:\\cad-plugin\\frame-step3-main-braces-v3\\_ref_envelope_F2.stl"
+  },
+  "elapsed_s": 1.092376470565796
+}

@@ -1,0 +1,342 @@
+{
+  "ok": true,
+  "params": {
+    "name": "方管外框 6800x8000",
+    "frame_x": 6800.0,
+    "frame_y": 8000.0,
+    "section_width": 50.0,
+    "section_height": 150.0,
+    "wall": 2.0,
+    "miter_deg": 45.0,
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "units": "mm",
+    "notes": "外框外包尺寸 6800(X) x 8000(Y)；方管立放，50 在 XY 平面内、150 沿 Z；四角 45° 拼角，零间隙，直角不圆角。坐标：外框西南角在原点，底面 Z=0。"
+  },
+  "area_mm2": 784.0,
+  "expected_volume_mm3": {
+    "X_member_each": 5292000.0,
+    "Y_member_each": 6232800.0,
+    "total": 23049600.0
+  },
+  "measured_total_volume_mm3": 23049599.999999996,
+  "overall_bbox_mm": [
+    -7.105427357601002e-15,
+    -7.105427357601002e-15,
+    0.0,
+    6800.000000000001,
+    8000.000000000001,
+    150.0
+  ],
+  "overall_size_mm": [
+    6800.000000000001,
+    8000.000000000001,
+    150.0
+  ],
+  "members": [
+    {
+      "name": "Member_X_South",
+      "label": "X向-南侧(前)",
+      "axis": "X",
+      "blank_length_mm": 6800.0,
+      "rotation_z_deg": 0.0,
+      "volume_mm3": 5291999.999999999,
+      "bbox": [
+        0.0,
+        0.0,
+        0.0,
+        6800.0,
+        50.0,
+        150.0
+      ]
+    },
+    {
+      "name": "Member_X_North",
+      "label": "X向-北侧(后)",
+      "axis": "X",
+      "blank_length_mm": 6800.0,
+      "rotation_z_deg": 180.0,
+      "volume_mm3": 5292000.000000001,
+      "bbox": [
+        0.0,
+        7950.0,
+        0.0,
+        6800.0,
+        8000.000000000001,
+        150.0
+      ]
+    },
+    {
+      "name": "Member_Y_West",
+      "label": "Y向-西侧(左)",
+      "axis": "Y",
+      "blank_length_mm": 8000.0,
+      "rotation_z_deg": -90.0,
+      "volume_mm3": 6232799.999999998,
+      "bbox": [
+        -7.105427357601002e-15,
+        0.0,
+        0.0,
+        50.00000000000089,
+        8000.0,
+        150.0
+      ]
+    },
+    {
+      "name": "Member_Y_East",
+      "label": "Y向-东侧(右)",
+      "axis": "Y",
+      "blank_length_mm": 8000.0,
+      "rotation_z_deg": 90.0,
+      "volume_mm3": 6232799.999999998,
+      "bbox": [
+        6750.0,
+        -7.105427357601002e-15,
+        0.0,
+        6800.000000000001,
+        8000.0,
+        150.0
+      ]
+    }
+  ],
+  "pair_intersections": [
+    {
+      "i": "Member_X_South",
+      "j": "Member_X_North",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "Member_X_South",
+      "j": "Member_Y_West",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "Member_X_South",
+      "j": "Member_Y_East",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "Member_X_North",
+      "j": "Member_Y_West",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "Member_X_North",
+      "j": "Member_Y_East",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "Member_Y_West",
+      "j": "Member_Y_East",
+      "common_volume_mm3": 0.0
+    }
+  ],
+  "fused_solids": 1,
+  "checks": [
+    {
+      "label": "valid[Member_X_South]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "singleSolid[Member_X_South]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "volume[Member_X_South]",
+      "pass": true,
+      "detail": "got=5292000.000 expected=5292000.000 (area 784.0 x mean length 6750.0)"
+    },
+    {
+      "label": "valid[Member_X_North]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "singleSolid[Member_X_North]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "volume[Member_X_North]",
+      "pass": true,
+      "detail": "got=5292000.000 expected=5292000.000 (area 784.0 x mean length 6750.0)"
+    },
+    {
+      "label": "valid[Member_Y_West]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "singleSolid[Member_Y_West]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "volume[Member_Y_West]",
+      "pass": true,
+      "detail": "got=6232800.000 expected=6232800.000 (area 784.0 x mean length 7950.0)"
+    },
+    {
+      "label": "valid[Member_Y_East]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "singleSolid[Member_Y_East]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "volume[Member_Y_East]",
+      "pass": true,
+      "detail": "got=6232800.000 expected=6232800.000 (area 784.0 x mean length 7950.0)"
+    },
+    {
+      "label": "bbox[Member_X_South]",
+      "pass": true,
+      "detail": "got=(0.000, 0.000, 0.000)-(6800.000, 50.000, 150.000)"
+    },
+    {
+      "label": "bbox[Member_X_North]",
+      "pass": true,
+      "detail": "got=(0.000, 7950.000, 0.000)-(6800.000, 8000.000, 150.000)"
+    },
+    {
+      "label": "bbox[Member_Y_West]",
+      "pass": true,
+      "detail": "got=(-0.000, 0.000, 0.000)-(50.000, 8000.000, 150.000)"
+    },
+    {
+      "label": "bbox[Member_Y_East]",
+      "pass": true,
+      "detail": "got=(6750.000, -0.000, 0.000)-(6800.000, 8000.000, 150.000)"
+    },
+    {
+      "label": "overall bbox",
+      "pass": true,
+      "detail": "6800.000 x 8000.000 x 150.000 mm (expected 6800.0 x 8000.0 x 150.0)"
+    },
+    {
+      "label": "bbox origin",
+      "pass": true,
+      "detail": "min=(-0.000, -0.000, 0.000)"
+    },
+    {
+      "label": "total volume",
+      "pass": true,
+      "detail": "got=23049600.000 mm3 expected=23049600.000 mm3; area=784.0 mm2; blank=2x6800+2x8000=29600 mm"
+    },
+    {
+      "label": "noOverlap[Member_X_South,Member_X_North]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "noOverlap[Member_X_South,Member_Y_West]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "noOverlap[Member_X_South,Member_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "noOverlap[Member_X_North,Member_Y_West]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "noOverlap[Member_X_North,Member_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "noOverlap[Member_Y_West,Member_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3"
+    },
+    {
+      "label": "fuse->one solid (零间隙连通)",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "fuse volume == sum (无重叠/丢失)",
+      "pass": true,
+      "detail": "fused=23049600.000 sum=23049600.000"
+    },
+    {
+      "label": "fused shape valid",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "plan footprint tiles ring exactly",
+      "pass": true,
+      "detail": "members=1470000.0 mm2 ring=1470000.0 mm2; clear opening 6700.0 x 7900.0"
+    },
+    {
+      "label": "clear opening",
+      "pass": true,
+      "detail": "6700.0 x 7900.0 mm"
+    },
+    {
+      "label": "midHeightSection[Member_X_South]",
+      "pass": true,
+      "detail": "slice area=27000.000 expected=27000.000"
+    },
+    {
+      "label": "midHeightSection[Member_X_North]",
+      "pass": true,
+      "detail": "slice area=27000.000 expected=27000.000"
+    },
+    {
+      "label": "midHeightSection[Member_Y_West]",
+      "pass": true,
+      "detail": "slice area=31800.000 expected=31800.000"
+    },
+    {
+      "label": "midHeightSection[Member_Y_East]",
+      "pass": true,
+      "detail": "slice area=31800.000 expected=31800.000"
+    },
+    {
+      "label": "STEP round-trip volume",
+      "pass": true,
+      "detail": "read back volume=23049600.000 mm3 expected=23049600.000"
+    },
+    {
+      "label": "STEP solids count",
+      "pass": true,
+      "detail": "solids=4"
+    },
+    {
+      "label": "FCStd reopen",
+      "pass": true,
+      "detail": "Part::Feature objects=4 total volume=23049600.000"
+    }
+  ],
+  "failed_checks": [],
+  "files": {
+    "fcstd": {
+      "path": "F:\\cad-plugin\\frame-6800x8000\\方管框架_6800x8000.FCStd",
+      "bytes": 9353
+    },
+    "step": {
+      "path": "F:\\cad-plugin\\frame-6800x8000\\方管框架_6800x8000.step",
+      "bytes": 51627
+    },
+    "stl": {
+      "path": "F:\\cad-plugin\\frame-6800x8000\\方管框架_6800x8000.stl",
+      "bytes": 6484
+    }
+  },
+  "mass_kg_steel_7850": 180.93935999999997,
+  "elapsed_s": 0.34494900703430176
+}

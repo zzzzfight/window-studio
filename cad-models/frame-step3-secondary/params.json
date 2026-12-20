@@ -1,0 +1,64 @@
+{
+  "name": "第三步 · 次斜撑 A(16) + B(10) · 100×150×2 方管",
+  "document_name": "SecondaryBraces_16A_10B",
+  "output_stem": "次斜撑_16A_10B_100x150x2",
+  "units": "mm",
+  "density_kg_m3": 7850,
+  "source_geometry": {
+    "frames": "F:\\cad-plugin\\frame-step3-complete-assembly-v3\\框架1_框架2_按第三步布置.FCStd",
+    "main_braces": "F:\\cad-plugin\\frame-step3-main-braces-v3\\四根主斜撑_内V口贯穿上表面_100x150x2.FCStd",
+    "assembly_v3": "F:\\cad-plugin\\frame-step3-complete-assembly-v3\\完整总装_v3_内V口贯穿上表面.FCStd"
+  },
+  "section": {"shape": "RHS", "width_mm": 100.0, "height_mm": 150.0, "wall_mm": 2.0, "area_mm2": 984.0},
+  "frames": {
+    "F1": {"outer_x_mm": [0, 8000], "outer_y_mm": [0, 6800], "z_mm": [0, 150], "width_mm": 50, "height_mm": 150, "wall_mm": 2},
+    "F2": {"outer_x_mm": [2800, 5200], "outer_y_mm": [2800, 4000], "z_mm": [600, 750], "width_mm": 100, "height_mm": 150, "wall_mm": 2}
+  },
+  "design": {
+    "version": "secondary-planar-cut-v1",
+    "summary": "A 类 16 根：F1 内侧面 -> 四根主斜撑侧面；B 类 10 根：F1 内侧面 -> F2 外侧面。全部为 100×150×2 直方管，沿自身轴线刚体倾斜安装在两端底边基准上。",
+    "A_rule": "每角 4 根（V1/V2 沿 Y、H1/H2 沿 X）。起点 P0 = F1 内侧面已知点、底截面中心位于 Z=0；终点 Q = 从 P0 沿垂直 F1 内侧面的方向延伸到主斜撑近侧面(w=±50)处，并与该主斜撑底边 z 对齐（Q 在底边中心线上）。直方管保持 100 宽×150 高，截面法向随管轴倾斜，所以竖直截面高度为 150/cos(alpha)。远离 F1 的一端：先沿主斜撑近侧面竖直平面截断，再沿主斜撑顶面平面(h<=150)削去超出主斜撑顶边的小条，端面成为贴在主斜撑侧面上的不规则环形（环状薄壁）面。",
+    "B_rule": "每边按草图位置：3 个竖向位置 x=3000/4000/5000 各一根到 F2 南、北外侧；2 个横向位置 y=3000/3800 各一根到 F2 西、东外侧，共 10 根。起点 P0 = F1 内侧面、底截面中心在 Z=0；终点 Q = F2 外侧面、底截面中心在 Z=600。两端均按竖直平面截断（F1 内侧面 / F2 外侧面）；F2 端面顶部自然略高出 F2 顶 750 的尖条（约 3.5mm）按 Z<=750 修平。F1 端面顶部同样自然略高出 F1 顶（约 3.5mm），保留（与四根主斜撑 F1 端做法一致）。",
+    "A_assumption": "A 端落点在主斜撑底边（底边对齐），不是骑在主斜撑顶面；如理解为立放在主斜撑顶面需重做。",
+    "welding": "仅几何贴合/接触，不建焊缝、坡口、焊脚；接触不等同于焊接。",
+    "not_included": "不含次斜撑再往上的更小斜撑、连接板、螺栓、焊缝、涂层、倒角/圆角。"
+  },
+  "A": {
+    "stations_mm": [900.0, 1900.0],
+    "offset_mm": 900.0,
+    "back_extra_mm": 100.0,
+    "front_extra_mm": 260.0,
+    "entries": [
+      {"name": "A_SW_V1", "corner": "SW", "kind": "V", "station": 1, "P0": [950.0, 50.0, 0.0], "Q": [950.0, 879.289322, 188.65011], "main": "Brace_Main_SW", "f1_wall": "S"},
+      {"name": "A_SW_H1", "corner": "SW", "kind": "H", "station": 1, "P0": [50.0, 950.0, 0.0], "Q": [879.289322, 950.0, 188.65011], "main": "Brace_Main_SW", "f1_wall": "W"},
+      {"name": "A_SW_V2", "corner": "SW", "kind": "V", "station": 2, "P0": [1950.0, 50.0, 0.0], "Q": [1950.0, 1879.289322, 406.8322], "main": "Brace_Main_SW", "f1_wall": "S"},
+      {"name": "A_SW_H2", "corner": "SW", "kind": "H", "station": 2, "P0": [50.0, 1950.0, 0.0], "Q": [1879.289322, 1950.0, 406.8322], "main": "Brace_Main_SW", "f1_wall": "W"},
+      {"name": "A_SE_V1", "corner": "SE", "kind": "V", "station": 1, "P0": [7050.0, 50.0, 0.0], "Q": [7050.0, 879.289322, 188.65011], "main": "Brace_Main_SE", "f1_wall": "S"},
+      {"name": "A_SE_H1", "corner": "SE", "kind": "H", "station": 1, "P0": [7950.0, 950.0, 0.0], "Q": [7120.710678, 950.0, 188.65011], "main": "Brace_Main_SE", "f1_wall": "E"},
+      {"name": "A_SE_V2", "corner": "SE", "kind": "V", "station": 2, "P0": [6050.0, 50.0, 0.0], "Q": [6050.0, 1879.289322, 406.8322], "main": "Brace_Main_SE", "f1_wall": "S"},
+      {"name": "A_SE_H2", "corner": "SE", "kind": "H", "station": 2, "P0": [7950.0, 1950.0, 0.0], "Q": [6120.710678, 1950.0, 406.8322], "main": "Brace_Main_SE", "f1_wall": "E"},
+      {"name": "A_NW_V1", "corner": "NW", "kind": "V", "station": 1, "P0": [950.0, 6750.0, 0.0], "Q": [950.0, 5920.710678, 188.65011], "main": "Brace_Main_NW", "f1_wall": "N"},
+      {"name": "A_NW_H1", "corner": "NW", "kind": "H", "station": 1, "P0": [50.0, 5850.0, 0.0], "Q": [879.289322, 5850.0, 188.65011], "main": "Brace_Main_NW", "f1_wall": "W"},
+      {"name": "A_NW_V2", "corner": "NW", "kind": "V", "station": 2, "P0": [1950.0, 6750.0, 0.0], "Q": [1950.0, 4920.710678, 406.8322], "main": "Brace_Main_NW", "f1_wall": "N"},
+      {"name": "A_NW_H2", "corner": "NW", "kind": "H", "station": 2, "P0": [50.0, 4850.0, 0.0], "Q": [1879.289322, 4850.0, 406.8322], "main": "Brace_Main_NW", "f1_wall": "W"},
+      {"name": "A_NE_V1", "corner": "NE", "kind": "V", "station": 1, "P0": [7050.0, 6750.0, 0.0], "Q": [7050.0, 5920.710678, 188.65011], "main": "Brace_Main_NE", "f1_wall": "N"},
+      {"name": "A_NE_H1", "corner": "NE", "kind": "H", "station": 1, "P0": [7950.0, 5850.0, 0.0], "Q": [7120.710678, 5850.0, 188.65011], "main": "Brace_Main_NE", "f1_wall": "E"},
+      {"name": "A_NE_V2", "corner": "NE", "kind": "V", "station": 2, "P0": [6050.0, 6750.0, 0.0], "Q": [6050.0, 4920.710678, 406.8322], "main": "Brace_Main_NE", "f1_wall": "N"},
+      {"name": "A_NE_H2", "corner": "NE", "kind": "H", "station": 2, "P0": [7950.0, 4850.0, 0.0], "Q": [6120.710678, 4850.0, 406.8322], "main": "Brace_Main_NE", "f1_wall": "E"}
+    ]
+  },
+  "B": {
+    "entries": [
+      {"name": "B_N_3000", "kind": "V", "side": "N", "P0": [3000.0, 6750.0, 0.0], "Q": [3000.0, 4000.0, 600.0]},
+      {"name": "B_N_4000", "kind": "V", "side": "N", "P0": [4000.0, 6750.0, 0.0], "Q": [4000.0, 4000.0, 600.0]},
+      {"name": "B_N_5000", "kind": "V", "side": "N", "P0": [5000.0, 6750.0, 0.0], "Q": [5000.0, 4000.0, 600.0]},
+      {"name": "B_S_3000", "kind": "V", "side": "S", "P0": [3000.0, 50.0, 0.0], "Q": [3000.0, 2800.0, 600.0]},
+      {"name": "B_S_4000", "kind": "V", "side": "S", "P0": [4000.0, 50.0, 0.0], "Q": [4000.0, 2800.0, 600.0]},
+      {"name": "B_S_5000", "kind": "V", "side": "S", "P0": [5000.0, 50.0, 0.0], "Q": [5000.0, 2800.0, 600.0]},
+      {"name": "B_W_3000", "kind": "H", "side": "W", "P0": [50.0, 3000.0, 0.0], "Q": [2800.0, 3000.0, 600.0]},
+      {"name": "B_W_3800", "kind": "H", "side": "W", "P0": [50.0, 3800.0, 0.0], "Q": [2800.0, 3800.0, 600.0]},
+      {"name": "B_E_3000", "kind": "H", "side": "E", "P0": [7950.0, 3000.0, 0.0], "Q": [5200.0, 3000.0, 600.0]},
+      {"name": "B_E_3800", "kind": "H", "side": "E", "P0": [7950.0, 3800.0, 0.0], "Q": [5200.0, 3800.0, 600.0]}
+    ]
+  }
+}

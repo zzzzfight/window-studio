@@ -1,0 +1,186 @@
+{
+  "schema": "ws.asset/1",
+  "code": "100x150x2方管",
+  "series": "",
+  "name": "100x150x2方管",
+  "defaultLength": 1500,
+  "spanU": 100,
+  "spanV": 150,
+  "originU": 0,
+  "originV": 0,
+  "cutAxis": 1,
+  "normalX": 0,
+  "normalY": 0,
+  "normalZ": 1,
+  "projectedSegments": 8,
+  "projectedArea": 984,
+  "contourArea": 984,
+  "classes": [
+    {
+      "code": "M-ALU",
+      "name": "铝 · 框/扇/梃",
+      "material": "铝",
+      "faceColor": "#75757F",
+      "sectionColor": "#E9ECEF",
+      "participatesCut": true,
+      "generatesSolid": true,
+      "pricePerKg": 22
+    },
+    {
+      "code": "M-PA",
+      "name": "尼龙隔热条",
+      "material": "尼龙",
+      "faceColor": "#E9E4D8",
+      "sectionColor": "#D8D2C4",
+      "participatesCut": true,
+      "generatesSolid": true,
+      "pricePerKg": 32
+    },
+    {
+      "code": "M-GASKET",
+      "name": "EPDM 胶条",
+      "material": "EPDM",
+      "faceColor": "#2C2C30",
+      "sectionColor": "#2C2C30",
+      "participatesCut": false,
+      "generatesSolid": true,
+      "pricePerKg": 18
+    },
+    {
+      "code": "M-BRUSH",
+      "name": "毛条",
+      "material": "EPDM",
+      "faceColor": "#2C2C30",
+      "sectionColor": "#2C2C30",
+      "participatesCut": false,
+      "generatesSolid": true,
+      "pricePerKg": 18
+    },
+    {
+      "code": "M-WOOL",
+      "name": "隔音/保温棉（仅记录）",
+      "material": "玻璃棉",
+      "faceColor": "#E5D79B",
+      "sectionColor": "#E5D79B",
+      "participatesCut": false,
+      "generatesSolid": false,
+      "pricePerKg": 12
+    },
+    {
+      "code": "M-BEAD",
+      "name": "压线/扣盖",
+      "material": "铝",
+      "faceColor": "#75757F",
+      "sectionColor": "#E9ECEF",
+      "participatesCut": true,
+      "generatesSolid": true,
+      "pricePerKg": 22
+    },
+    {
+      "code": "M-HW",
+      "name": "五金",
+      "material": "不锈钢",
+      "faceColor": "#C6CBD1",
+      "sectionColor": "#A9AFB6",
+      "participatesCut": true,
+      "generatesSolid": true,
+      "pricePerKg": 28
+    },
+    {
+      "code": "M-GLASS",
+      "name": "玻璃",
+      "material": "玻璃",
+      "faceColor": "#CFE0E6",
+      "sectionColor": "#CFE0E6",
+      "participatesCut": false,
+      "generatesSolid": true,
+      "pricePerKg": 30
+    },
+    {
+      "code": "M-STEEL",
+      "name": "钢件",
+      "material": "钢",
+      "faceColor": "#6E7379",
+      "sectionColor": "#5A5F66",
+      "participatesCut": true,
+      "generatesSolid": true,
+      "pricePerKg": 6
+    },
+    {
+      "code": "M-UNKNOWN",
+      "name": "未分类",
+      "material": "其他",
+      "faceColor": "#A0A0A0",
+      "sectionColor": "#808080",
+      "participatesCut": true,
+      "generatesSolid": true,
+      "pricePerKg": 0
+    }
+  ],
+  "parts": [
+    {
+      "classCode": "M-ALU",
+      "layer": "实心",
+      "handle": "",
+      "area": 15000,
+      "perimeter": 984,
+      "contour": {
+        "segmentCount": 8,
+        "outerArea": 15000,
+        "holeArea": 14016,
+        "netArea": 984,
+        "isValid": true,
+        "loops": [
+          {
+            "closed": true,
+            "hole": false,
+            "depth": 0,
+            "parent": -1,
+            "area": 15000,
+            "perimeter": 500,
+            "xy": [
+              0,
+              0,
+              100,
+              0,
+              100,
+              150,
+              0,
+              150
+            ],
+            "bulges": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "closed": true,
+            "hole": true,
+            "depth": 1,
+            "parent": 0,
+            "area": 14016,
+            "perimeter": 484,
+            "xy": [
+              2,
+              2,
+              98,
+              2,
+              98,
+              148,
+              2,
+              148
+            ],
+            "bulges": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

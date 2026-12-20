@@ -1,0 +1,59 @@
+CONNECTORS VERIFY  2026-12-20 15:03:46
+Document: F:\cad-plugin\50x150x2方管\6800x8000-50x150x2框架.dwg
+4 x true-section 100x150x2 inclined connectors; plan corner to corner; bottom centreline Z=0 -> Z=600; both ends vertical bevelled.
+PlanRun=4049.6913462633174 mm; 3D axial length=4093.897898091744 mm; elevation angle=8.427602072947327 deg; base extrusion length=4116.12181401636 mm; vertical section projection=151.63740448525354 mm
+
+--- 资产截面检查 ---
+  spanU=100 spanV=150 outerArea=15000 holeArea=14016 netArea=984 PASS
+
+--- 原有框架保留检查（只读清点） ---
+  Frame1(WS-框架-50x150x2) references=4 expected=4
+  Frame2(WS-框架2-100x150x2) references=4 expected=4
+  Connectors(WS-连接件-100x150x2) references=4 expected=4
+  reference counts PASS
+    Frame1 handle=8F
+    Frame1 handle=91
+    Frame1 handle=92
+    Frame1 handle=93
+    Frame2 handle=B1
+    Frame2 handle=B2
+    Frame2 handle=B3
+    Frame2 handle=B4
+
+--- 连接件位置、朝向和参数检查 ---
+  handle=F1 layer=WS-连接件-100x150x2 block=WSM_100x150x2方管_cabe1f95
+    WS_MEMBER OK asset=100x150x2方管 length=4116.121814 left=Plane/8.427602 U=0 V=0 dir=0 right=Plane/8.427602 U=0 V=150 dir=0 PASS
+    WCS origin=(41.979,-27.163,-0) X=(-0.84,0.543,0) Y=(-0.08,-0.123,0.989) Z=(0.537,0.831,0.147)
+    MATCH SW transform=PASS bottomCentreStart=(0,0,0) bottomCentreEnd=(2200,3400,600) ends=PASS orthonormalRightHanded=PASS
+    WCS extents min=(-53.921,-45.62,-0) max=(2253.921,3445.62,751.637) expected min=(-53.921,-45.62,0) max=(2253.921,3445.62,751.637) PASS
+  handle=F2 layer=WS-连接件-100x150x2 block=WSM_100x150x2方管_cabe1f95
+    WS_MEMBER OK asset=100x150x2方管 length=4116.121814 left=Plane/8.427602 U=0 V=0 dir=0 right=Plane/8.427602 U=0 V=150 dir=0 PASS
+    WCS origin=(6841.979,27.163,0) X=(-0.84,-0.543,0) Y=(0.08,-0.123,0.989) Z=(-0.537,0.831,0.147)
+    MATCH SE transform=PASS bottomCentreStart=(6800,0,0) bottomCentreEnd=(4600,3400,600) ends=PASS orthonormalRightHanded=PASS
+    WCS extents min=(4546.079,-45.62,0) max=(6853.921,3445.62,751.637) expected min=(4546.079,-45.62,0) max=(6853.921,3445.62,751.637) PASS
+  handle=F3 layer=WS-连接件-100x150x2 block=WSM_100x150x2方管_cabe1f95
+    WS_MEMBER OK asset=100x150x2方管 length=4116.121814 left=Plane/8.427602 U=0 V=0 dir=0 right=Plane/8.427602 U=0 V=150 dir=0 PASS
+    WCS origin=(6758.021,8027.163,-0) X=(0.84,-0.543,0) Y=(0.08,0.123,0.989) Z=(-0.537,-0.831,0.147)
+    MATCH NE transform=PASS bottomCentreStart=(6800,8000,0) bottomCentreEnd=(4600,4600,600) ends=PASS orthonormalRightHanded=PASS
+    WCS extents min=(4546.079,4554.38,-0) max=(6853.921,8045.62,751.637) expected min=(4546.079,4554.38,0) max=(6853.921,8045.62,751.637) PASS
+  handle=F4 layer=WS-连接件-100x150x2 block=WSM_100x150x2方管_cabe1f95
+    WS_MEMBER OK asset=100x150x2方管 length=4116.121814 left=Plane/8.427602 U=0 V=0 dir=0 right=Plane/8.427602 U=0 V=150 dir=0 PASS
+    WCS origin=(-41.979,7972.837,-0) X=(0.84,0.543,0) Y=(-0.08,0.123,0.989) Z=(0.537,-0.831,0.147)
+    MATCH NW transform=PASS bottomCentreStart=(0,8000,0) bottomCentreEnd=(2200,4600,600) ends=PASS orthonormalRightHanded=PASS
+    WCS extents min=(-53.921,4554.38,-0) max=(2253.921,8045.62,751.637) expected min=(-53.921,4554.38,0) max=(2253.921,8045.62,751.637) PASS
+
+--- 实体体积检查 ---
+  DEFINITION WSM_100x150x2方管_cabe1f95: instances=4
+      Solid3d handle=F0 layer=实心 volume=4028395.532 mm3
+      local extents min=(0,0,0) max=(100,150,4116.122)
+    volume=4028395.532 expected=4028395.532 mm3 PASS
+  total connector volume=16113582.127 expected=16113582.127 mm3 PASS
+  expected each by hand = 984 * 4093.897898 = 4028395.532 mm3
+
+--- 说明 ---
+  Four connectors are independent BlockReferences on their own layer; F1 and F2 references were not modified.
+  True-section tube rotated in 3D: nominal 150 mm perpendicular height projects to 151.637 mm vertically at the vertical-cut end faces; top of connector reaches Z=751.637 mm at F2 end.
+  Connector width is centred on the plan line between corresponding outer corners: 50 mm lies each side.
+  Solid bodies are not boolean-unioned with F1/F2; near F1 the connector enters the corner material, near F2 its end face meets the corner edge.
+
+OVERALL: PASS

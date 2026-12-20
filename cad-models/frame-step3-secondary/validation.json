@@ -1,0 +1,2224 @@
+{
+ "ok": true,
+ "checks_total": 196,
+ "checks_failed": 0,
+ "failed_checks": [],
+ "checks": [
+  {
+   "label": "A_SW_V1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_SW_V1 · 体积与标定一致",
+   "pass": true,
+   "detail": "835064.0801 vs 835064.0801"
+  },
+  {
+   "label": "A_SW_V1 · 包围盒",
+   "pass": true,
+   "detail": "[900.0, 50.0, 0.0, 1000.0, 929.28932, 351.33346]"
+  },
+  {
+   "label": "A_SW_V1 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_SW_V1 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.905 mm2"
+  },
+  {
+   "label": "A_SW_V1 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1151.750 mm2"
+  },
+  {
+   "label": "A_SW_V1 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_SW_H1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_SW_H1 · 体积与标定一致",
+   "pass": true,
+   "detail": "835064.0801 vs 835064.0801"
+  },
+  {
+   "label": "A_SW_H1 · 包围盒",
+   "pass": true,
+   "detail": "[50.0, 900.0, 0.0, 929.28932, 1000.0, 351.33346]"
+  },
+  {
+   "label": "A_SW_H1 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_SW_H1 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.905 mm2"
+  },
+  {
+   "label": "A_SW_H1 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1151.750 mm2"
+  },
+  {
+   "label": "A_SW_H1 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_SW_V2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_SW_V2 · 体积与标定一致",
+   "pass": true,
+   "detail": "1842415.9121 vs 1842415.9121"
+  },
+  {
+   "label": "A_SW_V2 · 包围盒",
+   "pass": true,
+   "detail": "[1900.0, 50.0, 0.0, 2000.0, 1929.28932, 569.51528]"
+  },
+  {
+   "label": "A_SW_V2 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_SW_V2 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.691 mm2"
+  },
+  {
+   "label": "A_SW_V2 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1158.593 mm2"
+  },
+  {
+   "label": "A_SW_V2 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_SW_H2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_SW_H2 · 体积与标定一致",
+   "pass": true,
+   "detail": "1842415.9121 vs 1842415.9121"
+  },
+  {
+   "label": "A_SW_H2 · 包围盒",
+   "pass": true,
+   "detail": "[50.0, 1900.0, 0.0, 1929.28932, 2000.0, 569.51528]"
+  },
+  {
+   "label": "A_SW_H2 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_SW_H2 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.691 mm2"
+  },
+  {
+   "label": "A_SW_H2 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1158.593 mm2"
+  },
+  {
+   "label": "A_SW_H2 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_SE_V1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_SE_V1 · 体积与标定一致",
+   "pass": true,
+   "detail": "835064.0801 vs 835064.0801"
+  },
+  {
+   "label": "A_SE_V1 · 包围盒",
+   "pass": true,
+   "detail": "[7000.0, 50.0, 0.0, 7100.0, 929.28932, 351.33346]"
+  },
+  {
+   "label": "A_SE_V1 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_SE_V1 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.905 mm2"
+  },
+  {
+   "label": "A_SE_V1 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1151.750 mm2"
+  },
+  {
+   "label": "A_SE_V1 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_SE_H1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_SE_H1 · 体积与标定一致",
+   "pass": true,
+   "detail": "835064.0801 vs 835064.0801"
+  },
+  {
+   "label": "A_SE_H1 · 包围盒",
+   "pass": true,
+   "detail": "[7070.71068, 900.0, -0.0, 7950.0, 1000.0, 351.33346]"
+  },
+  {
+   "label": "A_SE_H1 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_SE_H1 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.905 mm2"
+  },
+  {
+   "label": "A_SE_H1 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1151.750 mm2"
+  },
+  {
+   "label": "A_SE_H1 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_SE_V2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_SE_V2 · 体积与标定一致",
+   "pass": true,
+   "detail": "1842415.9121 vs 1842415.9121"
+  },
+  {
+   "label": "A_SE_V2 · 包围盒",
+   "pass": true,
+   "detail": "[6000.0, 50.0, -0.0, 6100.0, 1929.28932, 569.51528]"
+  },
+  {
+   "label": "A_SE_V2 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_SE_V2 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.691 mm2"
+  },
+  {
+   "label": "A_SE_V2 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1158.593 mm2"
+  },
+  {
+   "label": "A_SE_V2 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_SE_H2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_SE_H2 · 体积与标定一致",
+   "pass": true,
+   "detail": "1842415.9121 vs 1842415.9121"
+  },
+  {
+   "label": "A_SE_H2 · 包围盒",
+   "pass": true,
+   "detail": "[6070.71068, 1900.0, 0.0, 7950.0, 2000.0, 569.51528]"
+  },
+  {
+   "label": "A_SE_H2 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_SE_H2 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.691 mm2"
+  },
+  {
+   "label": "A_SE_H2 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1158.593 mm2"
+  },
+  {
+   "label": "A_SE_H2 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_NW_V1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_NW_V1 · 体积与标定一致",
+   "pass": true,
+   "detail": "835064.0801 vs 835064.0801"
+  },
+  {
+   "label": "A_NW_V1 · 包围盒",
+   "pass": true,
+   "detail": "[900.0, 5870.71068, -0.0, 1000.0, 6750.0, 351.33346]"
+  },
+  {
+   "label": "A_NW_V1 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_NW_V1 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.905 mm2"
+  },
+  {
+   "label": "A_NW_V1 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1151.750 mm2"
+  },
+  {
+   "label": "A_NW_V1 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_NW_H1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_NW_H1 · 体积与标定一致",
+   "pass": true,
+   "detail": "835064.0801 vs 835064.0801"
+  },
+  {
+   "label": "A_NW_H1 · 包围盒",
+   "pass": true,
+   "detail": "[50.0, 5800.0, 0.0, 929.28932, 5900.0, 351.33346]"
+  },
+  {
+   "label": "A_NW_H1 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_NW_H1 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.905 mm2"
+  },
+  {
+   "label": "A_NW_H1 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1151.750 mm2"
+  },
+  {
+   "label": "A_NW_H1 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_NW_V2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_NW_V2 · 体积与标定一致",
+   "pass": true,
+   "detail": "1842415.9121 vs 1842415.9121"
+  },
+  {
+   "label": "A_NW_V2 · 包围盒",
+   "pass": true,
+   "detail": "[1900.0, 4870.71068, 0.0, 2000.0, 6750.0, 569.51528]"
+  },
+  {
+   "label": "A_NW_V2 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_NW_V2 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.691 mm2"
+  },
+  {
+   "label": "A_NW_V2 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1158.593 mm2"
+  },
+  {
+   "label": "A_NW_V2 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_NW_H2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_NW_H2 · 体积与标定一致",
+   "pass": true,
+   "detail": "1842415.9121 vs 1842415.9121"
+  },
+  {
+   "label": "A_NW_H2 · 包围盒",
+   "pass": true,
+   "detail": "[50.0, 4800.0, -0.0, 1929.28932, 4900.0, 569.51528]"
+  },
+  {
+   "label": "A_NW_H2 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_NW_H2 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.691 mm2"
+  },
+  {
+   "label": "A_NW_H2 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1158.593 mm2"
+  },
+  {
+   "label": "A_NW_H2 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_NE_V1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_NE_V1 · 体积与标定一致",
+   "pass": true,
+   "detail": "835064.0801 vs 835064.0801"
+  },
+  {
+   "label": "A_NE_V1 · 包围盒",
+   "pass": true,
+   "detail": "[7000.0, 5870.71068, -0.0, 7100.0, 6750.0, 351.33346]"
+  },
+  {
+   "label": "A_NE_V1 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_NE_V1 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.905 mm2"
+  },
+  {
+   "label": "A_NE_V1 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1151.750 mm2"
+  },
+  {
+   "label": "A_NE_V1 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_NE_H1 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_NE_H1 · 体积与标定一致",
+   "pass": true,
+   "detail": "835064.0801 vs 835064.0801"
+  },
+  {
+   "label": "A_NE_H1 · 包围盒",
+   "pass": true,
+   "detail": "[7070.71068, 5800.0, -0.0, 7950.0, 5900.0, 351.33346]"
+  },
+  {
+   "label": "A_NE_H1 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_NE_H1 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.905 mm2"
+  },
+  {
+   "label": "A_NE_H1 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1151.750 mm2"
+  },
+  {
+   "label": "A_NE_H1 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_NE_V2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_NE_V2 · 体积与标定一致",
+   "pass": true,
+   "detail": "1842415.9121 vs 1842415.9121"
+  },
+  {
+   "label": "A_NE_V2 · 包围盒",
+   "pass": true,
+   "detail": "[6000.0, 4870.71068, 0.0, 6100.0, 6750.0, 569.51528]"
+  },
+  {
+   "label": "A_NE_V2 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_NE_V2 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.691 mm2"
+  },
+  {
+   "label": "A_NE_V2 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1158.593 mm2"
+  },
+  {
+   "label": "A_NE_V2 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "A_NE_H2 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "A_NE_H2 · 体积与标定一致",
+   "pass": true,
+   "detail": "1842415.9121 vs 1842415.9121"
+  },
+  {
+   "label": "A_NE_H2 · 包围盒",
+   "pass": true,
+   "detail": "[6070.71068, 4800.0, 0.0, 7950.0, 4900.0, 569.51528]"
+  },
+  {
+   "label": "A_NE_H2 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "A_NE_H2 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.691 mm2"
+  },
+  {
+   "label": "A_NE_H2 · 与主斜撑侧面有面接触",
+   "pass": true,
+   "detail": "1158.593 mm2"
+  },
+  {
+   "label": "A_NE_H2 · 到 F1/主斜撑 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "B_N_3000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "B_N_3000 · 体积与标定一致",
+   "pass": true,
+   "detail": "2767287.8949 vs 2767287.8949"
+  },
+  {
+   "label": "B_N_3000 · 包围盒",
+   "pass": true,
+   "detail": "[2950.0, 4000.0, -0.0, 3050.0, 6750.0, 750.0]"
+  },
+  {
+   "label": "B_N_3000 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "B_N_3000 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_N_3000 · 与 F2 外壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_N_3000 · 到 F1/F2 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "B_N_4000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "B_N_4000 · 体积与标定一致",
+   "pass": true,
+   "detail": "2767287.8949 vs 2767287.8949"
+  },
+  {
+   "label": "B_N_4000 · 包围盒",
+   "pass": true,
+   "detail": "[3950.0, 4000.0, -0.0, 4050.0, 6750.0, 750.0]"
+  },
+  {
+   "label": "B_N_4000 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "B_N_4000 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_N_4000 · 与 F2 外壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_N_4000 · 到 F1/F2 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "B_N_5000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "B_N_5000 · 体积与标定一致",
+   "pass": true,
+   "detail": "2767287.8949 vs 2767287.8949"
+  },
+  {
+   "label": "B_N_5000 · 包围盒",
+   "pass": true,
+   "detail": "[4950.0, 4000.0, -0.0, 5050.0, 6750.0, 750.0]"
+  },
+  {
+   "label": "B_N_5000 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "B_N_5000 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_N_5000 · 与 F2 外壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_N_5000 · 到 F1/F2 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "B_S_3000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "B_S_3000 · 体积与标定一致",
+   "pass": true,
+   "detail": "2767287.8949 vs 2767287.8949"
+  },
+  {
+   "label": "B_S_3000 · 包围盒",
+   "pass": true,
+   "detail": "[2950.0, 50.0, 0.0, 3050.0, 2800.0, 750.0]"
+  },
+  {
+   "label": "B_S_3000 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "B_S_3000 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_S_3000 · 与 F2 外壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_S_3000 · 到 F1/F2 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "B_S_4000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "B_S_4000 · 体积与标定一致",
+   "pass": true,
+   "detail": "2767287.8949 vs 2767287.8949"
+  },
+  {
+   "label": "B_S_4000 · 包围盒",
+   "pass": true,
+   "detail": "[3950.0, 50.0, 0.0, 4050.0, 2800.0, 750.0]"
+  },
+  {
+   "label": "B_S_4000 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "B_S_4000 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_S_4000 · 与 F2 外壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_S_4000 · 到 F1/F2 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "B_S_5000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "B_S_5000 · 体积与标定一致",
+   "pass": true,
+   "detail": "2767287.8949 vs 2767287.8949"
+  },
+  {
+   "label": "B_S_5000 · 包围盒",
+   "pass": true,
+   "detail": "[4950.0, 50.0, 0.0, 5050.0, 2800.0, 750.0]"
+  },
+  {
+   "label": "B_S_5000 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "B_S_5000 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_S_5000 · 与 F2 外壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_S_5000 · 到 F1/F2 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "B_W_3000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "B_W_3000 · 体积与标定一致",
+   "pass": true,
+   "detail": "2767287.8949 vs 2767287.8949"
+  },
+  {
+   "label": "B_W_3000 · 包围盒",
+   "pass": true,
+   "detail": "[50.0, 2950.0, 0.0, 2800.0, 3050.0, 750.0]"
+  },
+  {
+   "label": "B_W_3000 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "B_W_3000 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_W_3000 · 与 F2 外壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_W_3000 · 到 F1/F2 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "B_W_3800 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "B_W_3800 · 体积与标定一致",
+   "pass": true,
+   "detail": "2767287.8949 vs 2767287.8949"
+  },
+  {
+   "label": "B_W_3800 · 包围盒",
+   "pass": true,
+   "detail": "[50.0, 3750.0, 0.0, 2800.0, 3850.0, 750.0]"
+  },
+  {
+   "label": "B_W_3800 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "B_W_3800 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_W_3800 · 与 F2 外壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_W_3800 · 到 F1/F2 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "B_E_3000 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "B_E_3000 · 体积与标定一致",
+   "pass": true,
+   "detail": "2767287.8949 vs 2767287.8949"
+  },
+  {
+   "label": "B_E_3000 · 包围盒",
+   "pass": true,
+   "detail": "[5200.0, 2950.0, -0.0, 7950.0, 3050.0, 750.0]"
+  },
+  {
+   "label": "B_E_3000 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "B_E_3000 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_E_3000 · 与 F2 外壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_E_3000 · 到 F1/F2 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "B_E_3800 · 有效闭合单实体",
+   "pass": true,
+   "detail": "valid=True closed=True solids=1 faces=11 edges=30"
+  },
+  {
+   "label": "B_E_3800 · 体积与标定一致",
+   "pass": true,
+   "detail": "2767287.8949 vs 2767287.8949"
+  },
+  {
+   "label": "B_E_3800 · 包围盒",
+   "pass": true,
+   "detail": "[5200.0, 3750.0, -0.0, 7950.0, 3850.0, 750.0]"
+  },
+  {
+   "label": "B_E_3800 · 与 F1/F2/主斜撑 无体积重叠",
+   "pass": true,
+   "detail": "f1=0 f2=0 main=0"
+  },
+  {
+   "label": "B_E_3800 · 与 F1 内壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_E_3800 · 与 F2 外壁有面接触",
+   "pass": true,
+   "detail": "796.517 mm2"
+  },
+  {
+   "label": "B_E_3800 · 到 F1/F2 距离 0",
+   "pass": true,
+   "detail": "0 / 0"
+  },
+  {
+   "label": "26 根次斜撑两两无体积重叠（bbox 相交的 8 对均布尔验证）",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "label": "次斜撑与已有 12 件（F1/F2/四主斜撑）无体积重叠",
+   "pass": true,
+   "detail": "bbox 相交 52 对均布尔验证"
+  },
+  {
+   "label": "数量 16 A + 10 B = 26 根",
+   "pass": true,
+   "detail": "A=16 B=10"
+  },
+  {
+   "label": "A1/A2/B 分组体积合计",
+   "pass": true,
+   "detail": "A1=6680512.6408 A2=14739327.2968 B=27672878.9490"
+  },
+  {
+   "label": "A 类站1（V1/H1，8 根） · F1 接触面积一致",
+   "pass": true,
+   "detail": "min=796.9052 max=796.9052"
+  },
+  {
+   "label": "A 类站1（V1/H1，8 根） · 主斜撑接触面积一致",
+   "pass": true,
+   "detail": "min=1151.7502 max=1151.7502"
+  },
+  {
+   "label": "A 类站2（V2/H2，8 根） · F1 接触面积一致",
+   "pass": true,
+   "detail": "min=796.6910 max=796.6910"
+  },
+  {
+   "label": "A 类站2（V2/H2，8 根） · 主斜撑接触面积一致",
+   "pass": true,
+   "detail": "min=1158.5927 max=1158.5927"
+  },
+  {
+   "label": "B 类 10 根 F1 接触面积一致",
+   "pass": true,
+   "detail": "min=796.5168 max=796.5168"
+  },
+  {
+   "label": "B 类 10 根 F2 接触面积一致",
+   "pass": true,
+   "detail": "min=796.5168 max=796.5168"
+  },
+  {
+   "label": "STEP 回读：26 个实体、总体积一致",
+   "pass": true,
+   "detail": "solids=26 vol=49092718.8875 d=0.0009"
+  },
+  {
+   "label": "FCStd 重开：26 个 Part::Feature、体积一致",
+   "pass": true,
+   "detail": "n=26 vol=49092718.8874"
+  },
+  {
+   "label": "FCStd 分组 A16/B10 保留",
+   "pass": true,
+   "detail": "[('Secondary_A', 16), ('Secondary_B', 10)]"
+  },
+  {
+   "label": "FCStd 自定义属性保留（A_SW_V2 抽查）",
+   "pass": true,
+   "detail": "True"
+  }
+ ],
+ "counts": {
+  "A": 16,
+  "B": 10,
+  "total": 26
+ },
+ "volumes_mm3": {
+  "A_station1_8": 6680512.6408,
+  "A_station2_8": 14739327.2968,
+  "A_total": 21419839.9376,
+  "B_total": 27672878.949,
+  "secondary_total": 49092718.8866
+ },
+ "masses_kg": {
+  "A": 168.145744,
+  "B": 217.2321,
+  "secondary_total": 385.377843
+ },
+ "contact_areas_mm2": {
+  "A_F1_each": 796.9052,
+  "A_main_each": 1151.7502,
+  "B_F1_each": 796.5168,
+  "B_F2_each": 796.5168,
+  "A_F1_total": 12748.7696,
+  "A_main_total": 18482.7432,
+  "B_F1_total": 7965.168,
+  "B_F2_total": 7965.168,
+  "grand_total": 47161.8488
+ },
+ "overall_bbox_with_existing_mm": [
+  -0.0,
+  -0.0,
+  -0.0,
+  8000.0,
+  6800.0,
+  759.4885
+ ],
+ "A": [
+  {
+   "name": "A_SW_V1",
+   "category": "A",
+   "corner": "SW",
+   "kind": "V",
+   "station": 1,
+   "P0": [
+    950.0,
+    50.0,
+    0.0
+   ],
+   "Q": [
+    950.0,
+    879.2893,
+    188.6497
+   ],
+   "plan_projection_mm": 829.2893,
+   "rise_mm": 188.6497,
+   "angle_deg": 12.8158,
+   "axis_length_mm": 850.476,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 835064.0801,
+   "bbox": [
+    900.0,
+    50.0,
+    0.0,
+    1000.0,
+    929.28932,
+    351.33346
+   ],
+   "contact_f1_mm2": 796.9052,
+   "contact_partner": "Brace_Main_SW",
+   "contact_partner_mm2": 1151.7502,
+   "f1_end_face_mm2": 1009.1393,
+   "f1_overhang_mm2": 212.2341,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_SW_V1"
+  },
+  {
+   "name": "A_SW_H1",
+   "category": "A",
+   "corner": "SW",
+   "kind": "H",
+   "station": 1,
+   "P0": [
+    50.0,
+    950.0,
+    0.0
+   ],
+   "Q": [
+    879.2893,
+    950.0,
+    188.6497
+   ],
+   "plan_projection_mm": 829.2893,
+   "rise_mm": 188.6497,
+   "angle_deg": 12.8158,
+   "axis_length_mm": 850.476,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 835064.0801,
+   "bbox": [
+    50.0,
+    900.0,
+    0.0,
+    929.28932,
+    1000.0,
+    351.33346
+   ],
+   "contact_f1_mm2": 796.9052,
+   "contact_partner": "Brace_Main_SW",
+   "contact_partner_mm2": 1151.7502,
+   "f1_end_face_mm2": 1009.1393,
+   "f1_overhang_mm2": 212.2341,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_SW_H1"
+  },
+  {
+   "name": "A_SW_V2",
+   "category": "A",
+   "corner": "SW",
+   "kind": "V",
+   "station": 2,
+   "P0": [
+    1950.0,
+    50.0,
+    0.0
+   ],
+   "Q": [
+    1950.0,
+    1879.2893,
+    406.8316
+   ],
+   "plan_projection_mm": 1829.2893,
+   "rise_mm": 406.8316,
+   "angle_deg": 12.5384,
+   "axis_length_mm": 1873.9827,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 1842415.9121,
+   "bbox": [
+    1900.0,
+    50.0,
+    0.0,
+    2000.0,
+    1929.28932,
+    569.51528
+   ],
+   "contact_f1_mm2": 796.691,
+   "contact_partner": "Brace_Main_SW",
+   "contact_partner_mm2": 1158.5927,
+   "f1_end_face_mm2": 1008.0412,
+   "f1_overhang_mm2": 211.3502,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_SW_V2"
+  },
+  {
+   "name": "A_SW_H2",
+   "category": "A",
+   "corner": "SW",
+   "kind": "H",
+   "station": 2,
+   "P0": [
+    50.0,
+    1950.0,
+    0.0
+   ],
+   "Q": [
+    1879.2893,
+    1950.0,
+    406.8316
+   ],
+   "plan_projection_mm": 1829.2893,
+   "rise_mm": 406.8316,
+   "angle_deg": 12.5384,
+   "axis_length_mm": 1873.9827,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 1842415.9121,
+   "bbox": [
+    50.0,
+    1900.0,
+    0.0,
+    1929.28932,
+    2000.0,
+    569.51528
+   ],
+   "contact_f1_mm2": 796.691,
+   "contact_partner": "Brace_Main_SW",
+   "contact_partner_mm2": 1158.5927,
+   "f1_end_face_mm2": 1008.0412,
+   "f1_overhang_mm2": 211.3502,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_SW_H2"
+  },
+  {
+   "name": "A_SE_V1",
+   "category": "A",
+   "corner": "SE",
+   "kind": "V",
+   "station": 1,
+   "P0": [
+    7050.0,
+    50.0,
+    0.0
+   ],
+   "Q": [
+    7050.0,
+    879.2893,
+    188.6497
+   ],
+   "plan_projection_mm": 829.2893,
+   "rise_mm": 188.6497,
+   "angle_deg": 12.8158,
+   "axis_length_mm": 850.476,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 835064.0801,
+   "bbox": [
+    7000.0,
+    50.0,
+    0.0,
+    7100.0,
+    929.28932,
+    351.33346
+   ],
+   "contact_f1_mm2": 796.9052,
+   "contact_partner": "Brace_Main_SE",
+   "contact_partner_mm2": 1151.7502,
+   "f1_end_face_mm2": 1009.1393,
+   "f1_overhang_mm2": 212.2341,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_SE_V1"
+  },
+  {
+   "name": "A_SE_H1",
+   "category": "A",
+   "corner": "SE",
+   "kind": "H",
+   "station": 1,
+   "P0": [
+    7950.0,
+    950.0,
+    0.0
+   ],
+   "Q": [
+    7120.7107,
+    950.0,
+    188.6497
+   ],
+   "plan_projection_mm": 829.2893,
+   "rise_mm": 188.6497,
+   "angle_deg": 12.8158,
+   "axis_length_mm": 850.476,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 835064.0801,
+   "bbox": [
+    7070.71068,
+    900.0,
+    -0.0,
+    7950.0,
+    1000.0,
+    351.33346
+   ],
+   "contact_f1_mm2": 796.9052,
+   "contact_partner": "Brace_Main_SE",
+   "contact_partner_mm2": 1151.7502,
+   "f1_end_face_mm2": 1009.1393,
+   "f1_overhang_mm2": 212.2341,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_SE_H1"
+  },
+  {
+   "name": "A_SE_V2",
+   "category": "A",
+   "corner": "SE",
+   "kind": "V",
+   "station": 2,
+   "P0": [
+    6050.0,
+    50.0,
+    0.0
+   ],
+   "Q": [
+    6050.0,
+    1879.2893,
+    406.8316
+   ],
+   "plan_projection_mm": 1829.2893,
+   "rise_mm": 406.8316,
+   "angle_deg": 12.5384,
+   "axis_length_mm": 1873.9827,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 1842415.9121,
+   "bbox": [
+    6000.0,
+    50.0,
+    -0.0,
+    6100.0,
+    1929.28932,
+    569.51528
+   ],
+   "contact_f1_mm2": 796.691,
+   "contact_partner": "Brace_Main_SE",
+   "contact_partner_mm2": 1158.5927,
+   "f1_end_face_mm2": 1008.0412,
+   "f1_overhang_mm2": 211.3502,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_SE_V2"
+  },
+  {
+   "name": "A_SE_H2",
+   "category": "A",
+   "corner": "SE",
+   "kind": "H",
+   "station": 2,
+   "P0": [
+    7950.0,
+    1950.0,
+    0.0
+   ],
+   "Q": [
+    6120.7107,
+    1950.0,
+    406.8316
+   ],
+   "plan_projection_mm": 1829.2893,
+   "rise_mm": 406.8316,
+   "angle_deg": 12.5384,
+   "axis_length_mm": 1873.9827,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 1842415.9121,
+   "bbox": [
+    6070.71068,
+    1900.0,
+    0.0,
+    7950.0,
+    2000.0,
+    569.51528
+   ],
+   "contact_f1_mm2": 796.691,
+   "contact_partner": "Brace_Main_SE",
+   "contact_partner_mm2": 1158.5927,
+   "f1_end_face_mm2": 1008.0412,
+   "f1_overhang_mm2": 211.3502,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_SE_H2"
+  },
+  {
+   "name": "A_NW_V1",
+   "category": "A",
+   "corner": "NW",
+   "kind": "V",
+   "station": 1,
+   "P0": [
+    950.0,
+    6750.0,
+    0.0
+   ],
+   "Q": [
+    950.0,
+    5920.7107,
+    188.6497
+   ],
+   "plan_projection_mm": 829.2893,
+   "rise_mm": 188.6497,
+   "angle_deg": 12.8158,
+   "axis_length_mm": 850.476,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 835064.0801,
+   "bbox": [
+    900.0,
+    5870.71068,
+    -0.0,
+    1000.0,
+    6750.0,
+    351.33346
+   ],
+   "contact_f1_mm2": 796.9052,
+   "contact_partner": "Brace_Main_NW",
+   "contact_partner_mm2": 1151.7502,
+   "f1_end_face_mm2": 1009.1393,
+   "f1_overhang_mm2": 212.2341,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_NW_V1"
+  },
+  {
+   "name": "A_NW_H1",
+   "category": "A",
+   "corner": "NW",
+   "kind": "H",
+   "station": 1,
+   "P0": [
+    50.0,
+    5850.0,
+    0.0
+   ],
+   "Q": [
+    879.2893,
+    5850.0,
+    188.6497
+   ],
+   "plan_projection_mm": 829.2893,
+   "rise_mm": 188.6497,
+   "angle_deg": 12.8158,
+   "axis_length_mm": 850.476,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 835064.0801,
+   "bbox": [
+    50.0,
+    5800.0,
+    0.0,
+    929.28932,
+    5900.0,
+    351.33346
+   ],
+   "contact_f1_mm2": 796.9052,
+   "contact_partner": "Brace_Main_NW",
+   "contact_partner_mm2": 1151.7502,
+   "f1_end_face_mm2": 1009.1393,
+   "f1_overhang_mm2": 212.2341,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_NW_H1"
+  },
+  {
+   "name": "A_NW_V2",
+   "category": "A",
+   "corner": "NW",
+   "kind": "V",
+   "station": 2,
+   "P0": [
+    1950.0,
+    6750.0,
+    0.0
+   ],
+   "Q": [
+    1950.0,
+    4920.7107,
+    406.8316
+   ],
+   "plan_projection_mm": 1829.2893,
+   "rise_mm": 406.8316,
+   "angle_deg": 12.5384,
+   "axis_length_mm": 1873.9827,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 1842415.9121,
+   "bbox": [
+    1900.0,
+    4870.71068,
+    0.0,
+    2000.0,
+    6750.0,
+    569.51528
+   ],
+   "contact_f1_mm2": 796.691,
+   "contact_partner": "Brace_Main_NW",
+   "contact_partner_mm2": 1158.5927,
+   "f1_end_face_mm2": 1008.0412,
+   "f1_overhang_mm2": 211.3502,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_NW_V2"
+  },
+  {
+   "name": "A_NW_H2",
+   "category": "A",
+   "corner": "NW",
+   "kind": "H",
+   "station": 2,
+   "P0": [
+    50.0,
+    4850.0,
+    0.0
+   ],
+   "Q": [
+    1879.2893,
+    4850.0,
+    406.8316
+   ],
+   "plan_projection_mm": 1829.2893,
+   "rise_mm": 406.8316,
+   "angle_deg": 12.5384,
+   "axis_length_mm": 1873.9827,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 1842415.9121,
+   "bbox": [
+    50.0,
+    4800.0,
+    -0.0,
+    1929.28932,
+    4900.0,
+    569.51528
+   ],
+   "contact_f1_mm2": 796.691,
+   "contact_partner": "Brace_Main_NW",
+   "contact_partner_mm2": 1158.5927,
+   "f1_end_face_mm2": 1008.0412,
+   "f1_overhang_mm2": 211.3502,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_NW_H2"
+  },
+  {
+   "name": "A_NE_V1",
+   "category": "A",
+   "corner": "NE",
+   "kind": "V",
+   "station": 1,
+   "P0": [
+    7050.0,
+    6750.0,
+    0.0
+   ],
+   "Q": [
+    7050.0,
+    5920.7107,
+    188.6497
+   ],
+   "plan_projection_mm": 829.2893,
+   "rise_mm": 188.6497,
+   "angle_deg": 12.8158,
+   "axis_length_mm": 850.476,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 835064.0801,
+   "bbox": [
+    7000.0,
+    5870.71068,
+    -0.0,
+    7100.0,
+    6750.0,
+    351.33346
+   ],
+   "contact_f1_mm2": 796.9052,
+   "contact_partner": "Brace_Main_NE",
+   "contact_partner_mm2": 1151.7502,
+   "f1_end_face_mm2": 1009.1393,
+   "f1_overhang_mm2": 212.2341,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_NE_V1"
+  },
+  {
+   "name": "A_NE_H1",
+   "category": "A",
+   "corner": "NE",
+   "kind": "H",
+   "station": 1,
+   "P0": [
+    7950.0,
+    5850.0,
+    0.0
+   ],
+   "Q": [
+    7120.7107,
+    5850.0,
+    188.6497
+   ],
+   "plan_projection_mm": 829.2893,
+   "rise_mm": 188.6497,
+   "angle_deg": 12.8158,
+   "axis_length_mm": 850.476,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 835064.0801,
+   "bbox": [
+    7070.71068,
+    5800.0,
+    -0.0,
+    7950.0,
+    5900.0,
+    351.33346
+   ],
+   "contact_f1_mm2": 796.9052,
+   "contact_partner": "Brace_Main_NE",
+   "contact_partner_mm2": 1151.7502,
+   "f1_end_face_mm2": 1009.1393,
+   "f1_overhang_mm2": 212.2341,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_NE_H1"
+  },
+  {
+   "name": "A_NE_V2",
+   "category": "A",
+   "corner": "NE",
+   "kind": "V",
+   "station": 2,
+   "P0": [
+    6050.0,
+    6750.0,
+    0.0
+   ],
+   "Q": [
+    6050.0,
+    4920.7107,
+    406.8316
+   ],
+   "plan_projection_mm": 1829.2893,
+   "rise_mm": 406.8316,
+   "angle_deg": 12.5384,
+   "axis_length_mm": 1873.9827,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 1842415.9121,
+   "bbox": [
+    6000.0,
+    4870.71068,
+    0.0,
+    6100.0,
+    6750.0,
+    569.51528
+   ],
+   "contact_f1_mm2": 796.691,
+   "contact_partner": "Brace_Main_NE",
+   "contact_partner_mm2": 1158.5927,
+   "f1_end_face_mm2": 1008.0412,
+   "f1_overhang_mm2": 211.3502,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_NE_V2"
+  },
+  {
+   "name": "A_NE_H2",
+   "category": "A",
+   "corner": "NE",
+   "kind": "H",
+   "station": 2,
+   "P0": [
+    7950.0,
+    4850.0,
+    0.0
+   ],
+   "Q": [
+    6120.7107,
+    4850.0,
+    406.8316
+   ],
+   "plan_projection_mm": 1829.2893,
+   "rise_mm": 406.8316,
+   "angle_deg": 12.5384,
+   "axis_length_mm": 1873.9827,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 1842415.9121,
+   "bbox": [
+    6070.71068,
+    4800.0,
+    0.0,
+    7950.0,
+    4900.0,
+    569.51528
+   ],
+   "contact_f1_mm2": 796.691,
+   "contact_partner": "Brace_Main_NE",
+   "contact_partner_mm2": 1158.5927,
+   "f1_end_face_mm2": 1008.0412,
+   "f1_overhang_mm2": 211.3502,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_main_mm": 0.0,
+   "object_name": "A_NE_H2"
+  }
+ ],
+ "B": [
+  {
+   "name": "B_N_3000",
+   "category": "B",
+   "kind": "V",
+   "side": "N",
+   "P0": [
+    3000.0,
+    6750.0,
+    0.0
+   ],
+   "Q": [
+    3000.0,
+    4000.0,
+    600.0
+   ],
+   "plan_projection_mm": 2750.0,
+   "rise_mm": 600.0,
+   "angle_deg": 12.308,
+   "axis_length_mm": 2814.6936,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 2767287.8949,
+   "bbox": [
+    2950.0,
+    4000.0,
+    -0.0,
+    3050.0,
+    6750.0,
+    750.0
+   ],
+   "contact_f1_mm2": 796.5168,
+   "contact_f2_mm2": 796.5168,
+   "f1_end_face_mm2": 1007.1485,
+   "f1_overhang_mm2": 210.6318,
+   "f2_end_face_mm2": 796.5168,
+   "f2_overhang_mm2": 0.0,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_f2_mm": 0.0,
+   "object_name": "B_N_3000"
+  },
+  {
+   "name": "B_N_4000",
+   "category": "B",
+   "kind": "V",
+   "side": "N",
+   "P0": [
+    4000.0,
+    6750.0,
+    0.0
+   ],
+   "Q": [
+    4000.0,
+    4000.0,
+    600.0
+   ],
+   "plan_projection_mm": 2750.0,
+   "rise_mm": 600.0,
+   "angle_deg": 12.308,
+   "axis_length_mm": 2814.6936,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 2767287.8949,
+   "bbox": [
+    3950.0,
+    4000.0,
+    -0.0,
+    4050.0,
+    6750.0,
+    750.0
+   ],
+   "contact_f1_mm2": 796.5168,
+   "contact_f2_mm2": 796.5168,
+   "f1_end_face_mm2": 1007.1485,
+   "f1_overhang_mm2": 210.6318,
+   "f2_end_face_mm2": 796.5168,
+   "f2_overhang_mm2": 0.0,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_f2_mm": 0.0,
+   "object_name": "B_N_4000"
+  },
+  {
+   "name": "B_N_5000",
+   "category": "B",
+   "kind": "V",
+   "side": "N",
+   "P0": [
+    5000.0,
+    6750.0,
+    0.0
+   ],
+   "Q": [
+    5000.0,
+    4000.0,
+    600.0
+   ],
+   "plan_projection_mm": 2750.0,
+   "rise_mm": 600.0,
+   "angle_deg": 12.308,
+   "axis_length_mm": 2814.6936,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 2767287.8949,
+   "bbox": [
+    4950.0,
+    4000.0,
+    -0.0,
+    5050.0,
+    6750.0,
+    750.0
+   ],
+   "contact_f1_mm2": 796.5168,
+   "contact_f2_mm2": 796.5168,
+   "f1_end_face_mm2": 1007.1485,
+   "f1_overhang_mm2": 210.6318,
+   "f2_end_face_mm2": 796.5168,
+   "f2_overhang_mm2": 0.0,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_f2_mm": 0.0,
+   "object_name": "B_N_5000"
+  },
+  {
+   "name": "B_S_3000",
+   "category": "B",
+   "kind": "V",
+   "side": "S",
+   "P0": [
+    3000.0,
+    50.0,
+    0.0
+   ],
+   "Q": [
+    3000.0,
+    2800.0,
+    600.0
+   ],
+   "plan_projection_mm": 2750.0,
+   "rise_mm": 600.0,
+   "angle_deg": 12.308,
+   "axis_length_mm": 2814.6936,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 2767287.8949,
+   "bbox": [
+    2950.0,
+    50.0,
+    0.0,
+    3050.0,
+    2800.0,
+    750.0
+   ],
+   "contact_f1_mm2": 796.5168,
+   "contact_f2_mm2": 796.5168,
+   "f1_end_face_mm2": 1007.1485,
+   "f1_overhang_mm2": 210.6318,
+   "f2_end_face_mm2": 796.5168,
+   "f2_overhang_mm2": 0.0,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_f2_mm": 0.0,
+   "object_name": "B_S_3000"
+  },
+  {
+   "name": "B_S_4000",
+   "category": "B",
+   "kind": "V",
+   "side": "S",
+   "P0": [
+    4000.0,
+    50.0,
+    0.0
+   ],
+   "Q": [
+    4000.0,
+    2800.0,
+    600.0
+   ],
+   "plan_projection_mm": 2750.0,
+   "rise_mm": 600.0,
+   "angle_deg": 12.308,
+   "axis_length_mm": 2814.6936,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 2767287.8949,
+   "bbox": [
+    3950.0,
+    50.0,
+    0.0,
+    4050.0,
+    2800.0,
+    750.0
+   ],
+   "contact_f1_mm2": 796.5168,
+   "contact_f2_mm2": 796.5168,
+   "f1_end_face_mm2": 1007.1485,
+   "f1_overhang_mm2": 210.6318,
+   "f2_end_face_mm2": 796.5168,
+   "f2_overhang_mm2": 0.0,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_f2_mm": 0.0,
+   "object_name": "B_S_4000"
+  },
+  {
+   "name": "B_S_5000",
+   "category": "B",
+   "kind": "V",
+   "side": "S",
+   "P0": [
+    5000.0,
+    50.0,
+    0.0
+   ],
+   "Q": [
+    5000.0,
+    2800.0,
+    600.0
+   ],
+   "plan_projection_mm": 2750.0,
+   "rise_mm": 600.0,
+   "angle_deg": 12.308,
+   "axis_length_mm": 2814.6936,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 2767287.8949,
+   "bbox": [
+    4950.0,
+    50.0,
+    0.0,
+    5050.0,
+    2800.0,
+    750.0
+   ],
+   "contact_f1_mm2": 796.5168,
+   "contact_f2_mm2": 796.5168,
+   "f1_end_face_mm2": 1007.1485,
+   "f1_overhang_mm2": 210.6318,
+   "f2_end_face_mm2": 796.5168,
+   "f2_overhang_mm2": 0.0,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_f2_mm": 0.0,
+   "object_name": "B_S_5000"
+  },
+  {
+   "name": "B_W_3000",
+   "category": "B",
+   "kind": "H",
+   "side": "W",
+   "P0": [
+    50.0,
+    3000.0,
+    0.0
+   ],
+   "Q": [
+    2800.0,
+    3000.0,
+    600.0
+   ],
+   "plan_projection_mm": 2750.0,
+   "rise_mm": 600.0,
+   "angle_deg": 12.308,
+   "axis_length_mm": 2814.6936,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 2767287.8949,
+   "bbox": [
+    50.0,
+    2950.0,
+    0.0,
+    2800.0,
+    3050.0,
+    750.0
+   ],
+   "contact_f1_mm2": 796.5168,
+   "contact_f2_mm2": 796.5168,
+   "f1_end_face_mm2": 1007.1485,
+   "f1_overhang_mm2": 210.6318,
+   "f2_end_face_mm2": 796.5168,
+   "f2_overhang_mm2": 0.0,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_f2_mm": 0.0,
+   "object_name": "B_W_3000"
+  },
+  {
+   "name": "B_W_3800",
+   "category": "B",
+   "kind": "H",
+   "side": "W",
+   "P0": [
+    50.0,
+    3800.0,
+    0.0
+   ],
+   "Q": [
+    2800.0,
+    3800.0,
+    600.0
+   ],
+   "plan_projection_mm": 2750.0,
+   "rise_mm": 600.0,
+   "angle_deg": 12.308,
+   "axis_length_mm": 2814.6936,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 2767287.8949,
+   "bbox": [
+    50.0,
+    3750.0,
+    0.0,
+    2800.0,
+    3850.0,
+    750.0
+   ],
+   "contact_f1_mm2": 796.5168,
+   "contact_f2_mm2": 796.5168,
+   "f1_end_face_mm2": 1007.1485,
+   "f1_overhang_mm2": 210.6318,
+   "f2_end_face_mm2": 796.5168,
+   "f2_overhang_mm2": 0.0,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_f2_mm": 0.0,
+   "object_name": "B_W_3800"
+  },
+  {
+   "name": "B_E_3000",
+   "category": "B",
+   "kind": "H",
+   "side": "E",
+   "P0": [
+    7950.0,
+    3000.0,
+    0.0
+   ],
+   "Q": [
+    5200.0,
+    3000.0,
+    600.0
+   ],
+   "plan_projection_mm": 2750.0,
+   "rise_mm": 600.0,
+   "angle_deg": 12.308,
+   "axis_length_mm": 2814.6936,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 2767287.8949,
+   "bbox": [
+    5200.0,
+    2950.0,
+    -0.0,
+    7950.0,
+    3050.0,
+    750.0
+   ],
+   "contact_f1_mm2": 796.5168,
+   "contact_f2_mm2": 796.5168,
+   "f1_end_face_mm2": 1007.1485,
+   "f1_overhang_mm2": 210.6318,
+   "f2_end_face_mm2": 796.5168,
+   "f2_overhang_mm2": 0.0,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_f2_mm": 0.0,
+   "object_name": "B_E_3000"
+  },
+  {
+   "name": "B_E_3800",
+   "category": "B",
+   "kind": "H",
+   "side": "E",
+   "P0": [
+    7950.0,
+    3800.0,
+    0.0
+   ],
+   "Q": [
+    5200.0,
+    3800.0,
+    600.0
+   ],
+   "plan_projection_mm": 2750.0,
+   "rise_mm": 600.0,
+   "angle_deg": 12.308,
+   "axis_length_mm": 2814.6936,
+   "valid": true,
+   "closed": true,
+   "solids": 1,
+   "faces": 11,
+   "edges": 30,
+   "volume_mm3": 2767287.8949,
+   "bbox": [
+    5200.0,
+    3750.0,
+    -0.0,
+    7950.0,
+    3850.0,
+    750.0
+   ],
+   "contact_f1_mm2": 796.5168,
+   "contact_f2_mm2": 796.5168,
+   "f1_end_face_mm2": 1007.1485,
+   "f1_overhang_mm2": 210.6318,
+   "f2_end_face_mm2": 796.5168,
+   "f2_overhang_mm2": 0.0,
+   "overlap_f1_mm3": 0.0,
+   "overlap_f2_mm3": 0.0,
+   "overlap_main_mm3": 0.0,
+   "distance_f1_mm": 0.0,
+   "distance_f2_mm": 0.0,
+   "object_name": "B_E_3800"
+  }
+ ]
+}

@@ -1,0 +1,1184 @@
+{
+  "ok": true,
+  "params": {
+    "name": "双框架组合 · 6800×8000 + 2400×1200",
+    "document_name": "DualFrame_6800x8000_2400x1200",
+    "output_stem": "双框架_6800x8000_2400x1200",
+    "units": "mm",
+    "steel_density_kg_per_m3": 7850.0,
+    "frames": [
+      {
+        "key": "F1",
+        "short": "框架1",
+        "name": "框架1 · 6800×8000",
+        "frame_x": 6800.0,
+        "frame_y": 8000.0,
+        "section_width": 50.0,
+        "section_height": 150.0,
+        "wall": 2.0,
+        "miter_deg": 45.0,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "notes": "沿用上一版：外包 6800(X)×8000(Y)，截面 50(平面内底宽)×150(竖向)×2(壁厚)，四角 45° 整面拼角；西南外角在原点，底面 Z=0、顶面 Z=150。"
+      },
+      {
+        "key": "F2",
+        "short": "框架2",
+        "name": "框架2 · 2400×1200",
+        "frame_x": 2400.0,
+        "frame_y": 1200.0,
+        "section_width": 100.0,
+        "section_height": 150.0,
+        "wall": 2.0,
+        "miter_deg": 45.0,
+        "placement": {
+          "center_xy_of": "F1",
+          "bottom_z_of": "F1",
+          "bottom_z_offset": 600.0
+        },
+        "notes": "本次新增：外包 2400(X)×1200(Y)（假设 2400 沿框架1 的 X 向、1200 沿 Y 向）；截面 100(平面内底宽)×150(竖向)×2(壁厚)，四角 45° 整面拼角；XY 中心与框架1 重合（3400,4000）；底边比框架1 底边高 600，即底 Z=600、顶 Z=750。"
+      }
+    ],
+    "assumptions": [
+      "框架2 的 2400×1200 按“X 向 2400、Y 向 1200”放置，长边与框架1 的 6800 边平行；若 2400 应对应 Y 向，将 frame_x / frame_y 对调后重建即可。",
+      "“底边比框架1 的底边高 600”按底面到基准底面的 Z 向高差理解：框架1 底 Z=0，框架2 底 Z=600，两框竖向净距为 450 mm（600−150）。",
+      "XY 居中按外包矩形中心重合理解；两框均无 XY 转角，对称布置。",
+      "只建两套外框方管本身；不包含把框架2 连接到框架1 的立柱、连接件或焊缝，模型里框架2 处于悬空定位状态。",
+      "材料按钢密度 7.85 g/cm³ 作体积估重；实际材质、焊缝、损耗未计。",
+      "沿用上一版口径：直角不圆角、拼缝零间隙、两根方管端面 45° 整面贴合。"
+    ]
+  },
+  "units": "mm",
+  "steel_density_kg_per_m3": 7850.0,
+  "frames": [
+    {
+      "key": "F1",
+      "short": "框架1",
+      "name": "框架1 · 6800×8000",
+      "frame_x": 6800.0,
+      "frame_y": 8000.0,
+      "section_width": 50.0,
+      "section_height": 150.0,
+      "wall": 2.0,
+      "miter_deg": 45.0,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center_xy": [
+        3400.0,
+        4000.0
+      ],
+      "bottom_z": 0.0,
+      "top_z": 150.0,
+      "placement": null,
+      "area_mm2": 784.0,
+      "clear_x_mm": 6700.0,
+      "clear_y_mm": 7900.0,
+      "expected_volume_x_each_mm3": 5292000.0,
+      "expected_volume_y_each_mm3": 6232800.0,
+      "expected_volume_mm3": 23049600.0,
+      "mass_kg_steel_expected": 180.93936000000002,
+      "asset_id": "RHS_50x150x2",
+      "notes": "沿用上一版：外包 6800(X)×8000(Y)，截面 50(平面内底宽)×150(竖向)×2(壁厚)，四角 45° 整面拼角；西南外角在原点，底面 Z=0、顶面 Z=150。",
+      "member_names": [
+        "F1_X_South",
+        "F1_X_North",
+        "F1_Y_West",
+        "F1_Y_East"
+      ],
+      "group_name": "F1",
+      "bbox_mm": [
+        -7.105427357601002e-15,
+        -7.105427357601002e-15,
+        0.0,
+        6800.000000000001,
+        8000.000000000001,
+        150.0
+      ],
+      "size_mm": [
+        6800.000000000001,
+        8000.000000000001,
+        150.0
+      ],
+      "measured_volume_mm3": 23049599.999999996,
+      "mass_kg_steel": 180.93936,
+      "plan_area_ring_mm2": 1470000.0
+    },
+    {
+      "key": "F2",
+      "short": "框架2",
+      "name": "框架2 · 2400×1200",
+      "frame_x": 2400.0,
+      "frame_y": 1200.0,
+      "section_width": 100.0,
+      "section_height": 150.0,
+      "wall": 2.0,
+      "miter_deg": 45.0,
+      "origin": [
+        2200.0,
+        3400.0,
+        600.0
+      ],
+      "center_xy": [
+        3400.0,
+        4000.0
+      ],
+      "bottom_z": 600.0,
+      "top_z": 750.0,
+      "placement": {
+        "center_xy_of": "F1",
+        "bottom_z_of": "F1",
+        "bottom_z_offset": 600.0
+      },
+      "area_mm2": 984.0,
+      "clear_x_mm": 2200.0,
+      "clear_y_mm": 1000.0,
+      "expected_volume_x_each_mm3": 2263200.0,
+      "expected_volume_y_each_mm3": 1082400.0,
+      "expected_volume_mm3": 6691200.0,
+      "mass_kg_steel_expected": 52.525920000000006,
+      "asset_id": "RHS_100x150x2",
+      "notes": "本次新增：外包 2400(X)×1200(Y)（假设 2400 沿框架1 的 X 向、1200 沿 Y 向）；截面 100(平面内底宽)×150(竖向)×2(壁厚)，四角 45° 整面拼角；XY 中心与框架1 重合（3400,4000）；底边比框架1 底边高 600，即底 Z=600、顶 Z=750。",
+      "member_names": [
+        "F2_X_South",
+        "F2_X_North",
+        "F2_Y_West",
+        "F2_Y_East"
+      ],
+      "group_name": "F2",
+      "bbox_mm": [
+        2200.0,
+        3400.0,
+        600.0,
+        4600.0,
+        4600.0,
+        750.0
+      ],
+      "size_mm": [
+        2400.0,
+        1200.0,
+        150.0
+      ],
+      "measured_volume_mm3": 6691200.000000006,
+      "mass_kg_steel": 52.52592000000005,
+      "plan_area_ring_mm2": 680000.0
+    }
+  ],
+  "members": [
+    {
+      "frame_key": "F1",
+      "frame_short": "框架1",
+      "name": "F1_X_South",
+      "suffix": "X_South",
+      "label": "框架1-X向-南侧(前)",
+      "position": "X向-南侧(前)",
+      "axis": "X",
+      "blank_length_mm": 6800.0,
+      "rotation_z_deg": 0.0,
+      "asset_id": "RHS_50x150x2",
+      "frame_x_mm": 6800.0,
+      "frame_y_mm": 8000.0,
+      "section_width_mm": 50.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "area_mm2": 784.0,
+      "expected_volume_mm3": 5292000.0,
+      "volume_mm3": 5291999.999999999,
+      "bbox": [
+        0.0,
+        0.0,
+        0.0,
+        6800.0,
+        50.0,
+        150.0
+      ],
+      "expected_bbox": [
+        0.0,
+        0.0,
+        0.0,
+        6800.0,
+        50.0,
+        150.0
+      ],
+      "bottom_z_mm": 0.0,
+      "top_z_mm": 150.0
+    },
+    {
+      "frame_key": "F1",
+      "frame_short": "框架1",
+      "name": "F1_X_North",
+      "suffix": "X_North",
+      "label": "框架1-X向-北侧(后)",
+      "position": "X向-北侧(后)",
+      "axis": "X",
+      "blank_length_mm": 6800.0,
+      "rotation_z_deg": 180.0,
+      "asset_id": "RHS_50x150x2",
+      "frame_x_mm": 6800.0,
+      "frame_y_mm": 8000.0,
+      "section_width_mm": 50.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "area_mm2": 784.0,
+      "expected_volume_mm3": 5292000.0,
+      "volume_mm3": 5292000.000000001,
+      "bbox": [
+        0.0,
+        7950.0,
+        0.0,
+        6800.0,
+        8000.000000000001,
+        150.0
+      ],
+      "expected_bbox": [
+        0.0,
+        7950.0,
+        0.0,
+        6800.0,
+        8000.0,
+        150.0
+      ],
+      "bottom_z_mm": 0.0,
+      "top_z_mm": 150.0
+    },
+    {
+      "frame_key": "F1",
+      "frame_short": "框架1",
+      "name": "F1_Y_West",
+      "suffix": "Y_West",
+      "label": "框架1-Y向-西侧(左)",
+      "position": "Y向-西侧(左)",
+      "axis": "Y",
+      "blank_length_mm": 8000.0,
+      "rotation_z_deg": -90.0,
+      "asset_id": "RHS_50x150x2",
+      "frame_x_mm": 6800.0,
+      "frame_y_mm": 8000.0,
+      "section_width_mm": 50.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "area_mm2": 784.0,
+      "expected_volume_mm3": 6232800.0,
+      "volume_mm3": 6232799.999999998,
+      "bbox": [
+        -7.105427357601002e-15,
+        0.0,
+        0.0,
+        50.00000000000089,
+        8000.0,
+        150.0
+      ],
+      "expected_bbox": [
+        0.0,
+        0.0,
+        0.0,
+        50.0,
+        8000.0,
+        150.0
+      ],
+      "bottom_z_mm": 0.0,
+      "top_z_mm": 150.0
+    },
+    {
+      "frame_key": "F1",
+      "frame_short": "框架1",
+      "name": "F1_Y_East",
+      "suffix": "Y_East",
+      "label": "框架1-Y向-东侧(右)",
+      "position": "Y向-东侧(右)",
+      "axis": "Y",
+      "blank_length_mm": 8000.0,
+      "rotation_z_deg": 90.0,
+      "asset_id": "RHS_50x150x2",
+      "frame_x_mm": 6800.0,
+      "frame_y_mm": 8000.0,
+      "section_width_mm": 50.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "area_mm2": 784.0,
+      "expected_volume_mm3": 6232800.0,
+      "volume_mm3": 6232799.999999998,
+      "bbox": [
+        6750.0,
+        -7.105427357601002e-15,
+        0.0,
+        6800.000000000001,
+        8000.0,
+        150.0
+      ],
+      "expected_bbox": [
+        6750.0,
+        0.0,
+        0.0,
+        6800.0,
+        8000.0,
+        150.0
+      ],
+      "bottom_z_mm": 0.0,
+      "top_z_mm": 150.0
+    },
+    {
+      "frame_key": "F2",
+      "frame_short": "框架2",
+      "name": "F2_X_South",
+      "suffix": "X_South",
+      "label": "框架2-X向-南侧(前)",
+      "position": "X向-南侧(前)",
+      "axis": "X",
+      "blank_length_mm": 2400.0,
+      "rotation_z_deg": 0.0,
+      "asset_id": "RHS_100x150x2",
+      "frame_x_mm": 2400.0,
+      "frame_y_mm": 1200.0,
+      "section_width_mm": 100.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "area_mm2": 984.0,
+      "expected_volume_mm3": 2263200.0,
+      "volume_mm3": 2263200.0000000047,
+      "bbox": [
+        2200.0,
+        3400.0,
+        600.0,
+        4600.0,
+        3500.0,
+        750.0
+      ],
+      "expected_bbox": [
+        2200.0,
+        3400.0,
+        600.0,
+        4600.0,
+        3500.0,
+        750.0
+      ],
+      "bottom_z_mm": 600.0,
+      "top_z_mm": 750.0
+    },
+    {
+      "frame_key": "F2",
+      "frame_short": "框架2",
+      "name": "F2_X_North",
+      "suffix": "X_North",
+      "label": "框架2-X向-北侧(后)",
+      "position": "X向-北侧(后)",
+      "axis": "X",
+      "blank_length_mm": 2400.0,
+      "rotation_z_deg": 180.0,
+      "asset_id": "RHS_100x150x2",
+      "frame_x_mm": 2400.0,
+      "frame_y_mm": 1200.0,
+      "section_width_mm": 100.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "area_mm2": 984.0,
+      "expected_volume_mm3": 2263200.0,
+      "volume_mm3": 2263200.000000001,
+      "bbox": [
+        2200.0,
+        4500.0,
+        600.0,
+        4600.0,
+        4600.0,
+        750.0
+      ],
+      "expected_bbox": [
+        2200.0,
+        4500.0,
+        600.0,
+        4600.0,
+        4600.0,
+        750.0
+      ],
+      "bottom_z_mm": 600.0,
+      "top_z_mm": 750.0
+    },
+    {
+      "frame_key": "F2",
+      "frame_short": "框架2",
+      "name": "F2_Y_West",
+      "suffix": "Y_West",
+      "label": "框架2-Y向-西侧(左)",
+      "position": "Y向-西侧(左)",
+      "axis": "Y",
+      "blank_length_mm": 1200.0,
+      "rotation_z_deg": -90.0,
+      "asset_id": "RHS_100x150x2",
+      "frame_x_mm": 2400.0,
+      "frame_y_mm": 1200.0,
+      "section_width_mm": 100.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "area_mm2": 984.0,
+      "expected_volume_mm3": 1082400.0,
+      "volume_mm3": 1082400.0,
+      "bbox": [
+        2200.0,
+        3400.0,
+        600.0,
+        2300.0,
+        4600.0,
+        750.0
+      ],
+      "expected_bbox": [
+        2200.0,
+        3400.0,
+        600.0,
+        2300.0,
+        4600.0,
+        750.0
+      ],
+      "bottom_z_mm": 600.0,
+      "top_z_mm": 750.0
+    },
+    {
+      "frame_key": "F2",
+      "frame_short": "框架2",
+      "name": "F2_Y_East",
+      "suffix": "Y_East",
+      "label": "框架2-Y向-东侧(右)",
+      "position": "Y向-东侧(右)",
+      "axis": "Y",
+      "blank_length_mm": 1200.0,
+      "rotation_z_deg": 90.0,
+      "asset_id": "RHS_100x150x2",
+      "frame_x_mm": 2400.0,
+      "frame_y_mm": 1200.0,
+      "section_width_mm": 100.0,
+      "section_height_mm": 150.0,
+      "wall_mm": 2.0,
+      "area_mm2": 984.0,
+      "expected_volume_mm3": 1082400.0,
+      "volume_mm3": 1082400.0,
+      "bbox": [
+        4500.0,
+        3400.0,
+        600.0,
+        4600.0,
+        4600.0,
+        750.0
+      ],
+      "expected_bbox": [
+        4500.0,
+        3400.0,
+        600.0,
+        4600.0,
+        4600.0,
+        750.0
+      ],
+      "bottom_z_mm": 600.0,
+      "top_z_mm": 750.0
+    }
+  ],
+  "pair_intersections": [
+    {
+      "i": "F1_X_South",
+      "j": "F1_X_North",
+      "scope": "within_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_X_South",
+      "j": "F1_Y_West",
+      "scope": "within_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_X_South",
+      "j": "F1_Y_East",
+      "scope": "within_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_X_South",
+      "j": "F2_X_South",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_X_South",
+      "j": "F2_X_North",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_X_South",
+      "j": "F2_Y_West",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_X_South",
+      "j": "F2_Y_East",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_X_North",
+      "j": "F1_Y_West",
+      "scope": "within_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_X_North",
+      "j": "F1_Y_East",
+      "scope": "within_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_X_North",
+      "j": "F2_X_South",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_X_North",
+      "j": "F2_X_North",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_X_North",
+      "j": "F2_Y_West",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_X_North",
+      "j": "F2_Y_East",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_Y_West",
+      "j": "F1_Y_East",
+      "scope": "within_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_Y_West",
+      "j": "F2_X_South",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_Y_West",
+      "j": "F2_X_North",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_Y_West",
+      "j": "F2_Y_West",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_Y_West",
+      "j": "F2_Y_East",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_Y_East",
+      "j": "F2_X_South",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_Y_East",
+      "j": "F2_X_North",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_Y_East",
+      "j": "F2_Y_West",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F1_Y_East",
+      "j": "F2_Y_East",
+      "scope": "cross_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F2_X_South",
+      "j": "F2_X_North",
+      "scope": "within_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F2_X_South",
+      "j": "F2_Y_West",
+      "scope": "within_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F2_X_South",
+      "j": "F2_Y_East",
+      "scope": "within_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F2_X_North",
+      "j": "F2_Y_West",
+      "scope": "within_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F2_X_North",
+      "j": "F2_Y_East",
+      "scope": "within_frame",
+      "common_volume_mm3": 0.0
+    },
+    {
+      "i": "F2_Y_West",
+      "j": "F2_Y_East",
+      "scope": "within_frame",
+      "common_volume_mm3": 0.0
+    }
+  ],
+  "fused_solids_per_frame": {
+    "F1": 1,
+    "F2": 1
+  },
+  "combined_fused_solids": 2,
+  "frame_distance_mm": 2196.588263648879,
+  "expected_total_volume_mm3": 29740800.0,
+  "measured_total_volume_mm3": 29740800.0,
+  "mass_kg_steel_total": 233.46528,
+  "overall_bbox_mm": [
+    -7.105427357601002e-15,
+    -7.105427357601002e-15,
+    0.0,
+    6800.000000000001,
+    8000.000000000001,
+    750.0
+  ],
+  "overall_size_mm": [
+    6800.000000000001,
+    8000.000000000001,
+    750.0
+  ],
+  "step_solids": 8,
+  "checks": [
+    {
+      "label": "valid[F1_X_South]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "singleSolid[F1_X_South]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "volume[F1_X_South]",
+      "pass": true,
+      "detail": "got=5292000.000 expected=5292000.000 (area 784.0 x mean length 6750.0)"
+    },
+    {
+      "label": "bbox[F1_X_South]",
+      "pass": true,
+      "detail": "got=(0.000, 0.000, 0.000)-(6800.000, 50.000, 150.000)"
+    },
+    {
+      "label": "valid[F1_X_North]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "singleSolid[F1_X_North]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "volume[F1_X_North]",
+      "pass": true,
+      "detail": "got=5292000.000 expected=5292000.000 (area 784.0 x mean length 6750.0)"
+    },
+    {
+      "label": "bbox[F1_X_North]",
+      "pass": true,
+      "detail": "got=(0.000, 7950.000, 0.000)-(6800.000, 8000.000, 150.000)"
+    },
+    {
+      "label": "valid[F1_Y_West]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "singleSolid[F1_Y_West]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "volume[F1_Y_West]",
+      "pass": true,
+      "detail": "got=6232800.000 expected=6232800.000 (area 784.0 x mean length 7950.0)"
+    },
+    {
+      "label": "bbox[F1_Y_West]",
+      "pass": true,
+      "detail": "got=(-0.000, 0.000, 0.000)-(50.000, 8000.000, 150.000)"
+    },
+    {
+      "label": "valid[F1_Y_East]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "singleSolid[F1_Y_East]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "volume[F1_Y_East]",
+      "pass": true,
+      "detail": "got=6232800.000 expected=6232800.000 (area 784.0 x mean length 7950.0)"
+    },
+    {
+      "label": "bbox[F1_Y_East]",
+      "pass": true,
+      "detail": "got=(6750.000, -0.000, 0.000)-(6800.000, 8000.000, 150.000)"
+    },
+    {
+      "label": "valid[F2_X_South]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "singleSolid[F2_X_South]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "volume[F2_X_South]",
+      "pass": true,
+      "detail": "got=2263200.000 expected=2263200.000 (area 984.0 x mean length 2300.0)"
+    },
+    {
+      "label": "bbox[F2_X_South]",
+      "pass": true,
+      "detail": "got=(2200.000, 3400.000, 600.000)-(4600.000, 3500.000, 750.000)"
+    },
+    {
+      "label": "valid[F2_X_North]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "singleSolid[F2_X_North]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "volume[F2_X_North]",
+      "pass": true,
+      "detail": "got=2263200.000 expected=2263200.000 (area 984.0 x mean length 2300.0)"
+    },
+    {
+      "label": "bbox[F2_X_North]",
+      "pass": true,
+      "detail": "got=(2200.000, 4500.000, 600.000)-(4600.000, 4600.000, 750.000)"
+    },
+    {
+      "label": "valid[F2_Y_West]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "singleSolid[F2_Y_West]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "volume[F2_Y_West]",
+      "pass": true,
+      "detail": "got=1082400.000 expected=1082400.000 (area 984.0 x mean length 1100.0)"
+    },
+    {
+      "label": "bbox[F2_Y_West]",
+      "pass": true,
+      "detail": "got=(2200.000, 3400.000, 600.000)-(2300.000, 4600.000, 750.000)"
+    },
+    {
+      "label": "valid[F2_Y_East]",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "singleSolid[F2_Y_East]",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "volume[F2_Y_East]",
+      "pass": true,
+      "detail": "got=1082400.000 expected=1082400.000 (area 984.0 x mean length 1100.0)"
+    },
+    {
+      "label": "bbox[F2_Y_East]",
+      "pass": true,
+      "detail": "got=(4500.000, 3400.000, 600.000)-(4600.000, 4600.000, 750.000)"
+    },
+    {
+      "label": "bbox[F1]",
+      "pass": true,
+      "detail": "got=(-0.000, -0.000, 0.000)-(6800.000, 8000.000, 150.000) size=6800.000 x 8000.000 x 150.000"
+    },
+    {
+      "label": "volume[F1] total",
+      "pass": true,
+      "detail": "got=23049600.000 expected=23049600.000 mm3; area=784.0 mm2; blank=2x6800+2x8000=29600 mm"
+    },
+    {
+      "label": "four members[F1]",
+      "pass": true,
+      "detail": "count=4"
+    },
+    {
+      "label": "bbox[F2]",
+      "pass": true,
+      "detail": "got=(2200.000, 3400.000, 600.000)-(4600.000, 4600.000, 750.000) size=2400.000 x 1200.000 x 150.000"
+    },
+    {
+      "label": "volume[F2] total",
+      "pass": true,
+      "detail": "got=6691200.000 expected=6691200.000 mm3; area=984.0 mm2; blank=2x2400+2x1200=7200 mm"
+    },
+    {
+      "label": "four members[F2]",
+      "pass": true,
+      "detail": "count=4"
+    },
+    {
+      "label": "overall bbox (all frames)",
+      "pass": true,
+      "detail": "got=(-0.000, -0.000, 0.000)-(6800.000, 8000.000, 750.000) size=6800.000 x 8000.000 x 750.000"
+    },
+    {
+      "label": "total volume (all frames)",
+      "pass": true,
+      "detail": "got=29740800.000 mm3 expected=29740800.000 mm3"
+    },
+    {
+      "label": "noOverlap[F1_X_South,F1_X_North]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (within_frame)"
+    },
+    {
+      "label": "noOverlap[F1_X_South,F1_Y_West]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (within_frame)"
+    },
+    {
+      "label": "noOverlap[F1_X_South,F1_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (within_frame)"
+    },
+    {
+      "label": "noOverlap[F1_X_South,F2_X_South]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_X_South,F2_X_North]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_X_South,F2_Y_West]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_X_South,F2_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_X_North,F1_Y_West]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (within_frame)"
+    },
+    {
+      "label": "noOverlap[F1_X_North,F1_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (within_frame)"
+    },
+    {
+      "label": "noOverlap[F1_X_North,F2_X_South]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_X_North,F2_X_North]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_X_North,F2_Y_West]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_X_North,F2_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_Y_West,F1_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (within_frame)"
+    },
+    {
+      "label": "noOverlap[F1_Y_West,F2_X_South]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_Y_West,F2_X_North]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_Y_West,F2_Y_West]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_Y_West,F2_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_Y_East,F2_X_South]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_Y_East,F2_X_North]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_Y_East,F2_Y_West]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F1_Y_East,F2_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (cross_frame)"
+    },
+    {
+      "label": "noOverlap[F2_X_South,F2_X_North]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (within_frame)"
+    },
+    {
+      "label": "noOverlap[F2_X_South,F2_Y_West]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (within_frame)"
+    },
+    {
+      "label": "noOverlap[F2_X_South,F2_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (within_frame)"
+    },
+    {
+      "label": "noOverlap[F2_X_North,F2_Y_West]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (within_frame)"
+    },
+    {
+      "label": "noOverlap[F2_X_North,F2_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (within_frame)"
+    },
+    {
+      "label": "noOverlap[F2_Y_West,F2_Y_East]",
+      "pass": true,
+      "detail": "common volume=0 mm3 (within_frame)"
+    },
+    {
+      "label": "fuse[F1] -> one solid (零间隙连通)",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "fuse[F1] volume == sum (无重叠/丢失)",
+      "pass": true,
+      "detail": "fused=23049600.000 sum=23049600.000"
+    },
+    {
+      "label": "fused[F1] shape valid",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "fuse[F2] -> one solid (零间隙连通)",
+      "pass": true,
+      "detail": "solids=1"
+    },
+    {
+      "label": "fuse[F2] volume == sum (无重叠/丢失)",
+      "pass": true,
+      "detail": "fused=6691200.000 sum=6691200.000"
+    },
+    {
+      "label": "fused[F2] shape valid",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "combined fuse -> one solid per frame",
+      "pass": true,
+      "detail": "solids=2 (expected 2)"
+    },
+    {
+      "label": "combined fuse volume == sum",
+      "pass": true,
+      "detail": "fused=29740800.000 sum=29740800.000"
+    },
+    {
+      "label": "combined fused shape valid",
+      "pass": true,
+      "detail": "isValid=True"
+    },
+    {
+      "label": "min distance Frame1<->Frame2",
+      "pass": true,
+      "detail": "measured=2196.588264 mm; expected=sqrt(XY内腔间隙2150.0^2 + 竖向净距450.0^2)=2196.588264 mm"
+    },
+    {
+      "label": "F2 XY center == F1 XY center",
+      "pass": true,
+      "detail": "F2 center=(3400.000, 4000.000) F1 center=(3400.000, 4000.000)"
+    },
+    {
+      "label": "F2 bottom edge above F1 bottom edge",
+      "pass": true,
+      "detail": "bottom Z: F1=0.000, F2=600.000, offset measured=600.000 target=600.000"
+    },
+    {
+      "label": "vertical clear gap F2 above F1",
+      "pass": true,
+      "detail": "gap measured=450.000 target=450.000 (bottom offset 600.0 - F1 height 150.0)"
+    },
+    {
+      "label": "F2 footprint inside F1 clear opening (XY)",
+      "pass": true,
+      "detail": "XY footprint=(2200.0, 3400.0)-(4600.0, 4600.0); margins L/R/B/T=(2150.0, 2150.0, 3350.0, 3350.0) mm"
+    },
+    {
+      "label": "plan footprint tiles ring exactly [F1]",
+      "pass": true,
+      "detail": "members=1470000.0 mm2 ring=1470000.0 mm2; clear opening 6700.0 x 7900.0"
+    },
+    {
+      "label": "clear opening [F1]",
+      "pass": true,
+      "detail": "6700.0 x 7900.0 mm"
+    },
+    {
+      "label": "plan footprint tiles ring exactly [F2]",
+      "pass": true,
+      "detail": "members=680000.0 mm2 ring=680000.0 mm2; clear opening 2200.0 x 1000.0"
+    },
+    {
+      "label": "clear opening [F2]",
+      "pass": true,
+      "detail": "2200.0 x 1000.0 mm"
+    },
+    {
+      "label": "midHeightSection[F1_X_South]",
+      "pass": true,
+      "detail": "slice area=27000.000 expected=27000.000"
+    },
+    {
+      "label": "midHeightSection[F1_X_North]",
+      "pass": true,
+      "detail": "slice area=27000.000 expected=27000.000"
+    },
+    {
+      "label": "midHeightSection[F1_Y_West]",
+      "pass": true,
+      "detail": "slice area=31800.000 expected=31800.000"
+    },
+    {
+      "label": "midHeightSection[F1_Y_East]",
+      "pass": true,
+      "detail": "slice area=31800.000 expected=31800.000"
+    },
+    {
+      "label": "midHeightSection[F2_X_South]",
+      "pass": true,
+      "detail": "slice area=9200.000 expected=9200.000"
+    },
+    {
+      "label": "midHeightSection[F2_X_North]",
+      "pass": true,
+      "detail": "slice area=9200.000 expected=9200.000"
+    },
+    {
+      "label": "midHeightSection[F2_Y_West]",
+      "pass": true,
+      "detail": "slice area=4400.000 expected=4400.000"
+    },
+    {
+      "label": "midHeightSection[F2_Y_East]",
+      "pass": true,
+      "detail": "slice area=4400.000 expected=4400.000"
+    },
+    {
+      "label": "STEP round-trip volume",
+      "pass": true,
+      "detail": "read back volume=29740800.000 mm3 expected=29740800.000"
+    },
+    {
+      "label": "STEP solids count",
+      "pass": true,
+      "detail": "solids=8 expected=8"
+    },
+    {
+      "label": "FCStd reopen",
+      "pass": true,
+      "detail": "Part::Feature objects=8 (expected 8) total volume=29740800.000"
+    },
+    {
+      "label": "FCStd groups save all members",
+      "pass": true,
+      "detail": "groups={'F1': 4, 'F2': 4}"
+    },
+    {
+      "label": "FCStd F2 saved parameters",
+      "pass": true,
+      "detail": "F2 objects=4 AssetId=RHS_100x150x2 W=100 H=150 T=2 cuts=45/45"
+    }
+  ],
+  "failed_checks": [],
+  "files": {
+    "fcstd": {
+      "path": "F:\\cad-plugin\\frame-combined-6800x8000-2400x1200\\双框架_6800x8000_2400x1200.FCStd",
+      "bytes": 16715
+    },
+    "step": {
+      "path": "F:\\cad-plugin\\frame-combined-6800x8000-2400x1200\\双框架_6800x8000_2400x1200.step",
+      "bytes": 104314
+    },
+    "stl": {
+      "path": "F:\\cad-plugin\\frame-combined-6800x8000-2400x1200\\双框架_6800x8000_2400x1200.stl",
+      "bytes": 12884
+    }
+  },
+  "elapsed_s": 0.6748631000518799
+}
