@@ -17,10 +17,12 @@ from FreeCAD import Vector as V
 
 T0 = time.time()
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)   # 工程根 = 本目录上一级；整个工程搬路径后无需改代码
 OUT = HERE
 PARAMS = os.path.join(HERE, "params.json")
-PARAMS_MAIN = r"F:\cad-plugin\frame-step3-main-braces-v3\params.json"
-ASM_V3 = r"F:\cad-plugin\frame-step3-complete-assembly-v3\完整总装_v3_内V口贯穿上表面.FCStd"
+PARAMS_MAIN = os.path.join(ROOT, "frame-step3-main-braces-v3", "params.json")
+ASM_V3 = os.path.join(ROOT, "frame-step3-complete-assembly-v3",
+                      "完整总装_v3_内V口贯穿上表面.FCStd")
 STEM = "次斜撑_16A_10B_100x150x2"
 W, H, T = 100.0, 150.0, 2.0
 AREA = W * H - (W - 2 * T) * (H - 2 * T)

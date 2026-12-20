@@ -7,11 +7,12 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)   # 工程根 = 本目录上一级
 OUT = os.path.join(HERE, "预览图.png")
 VAL = json.load(open(os.path.join(HERE, "assembly_validation.json"), encoding="utf-8"))
-SEC_DIR = r"F:\cad-plugin\frame-step3-secondary"
-V3_DIR = r"F:\cad-plugin\frame-step3-main-braces-v3"
-V3_ASM = r"F:\cad-plugin\frame-step3-complete-assembly-v3"
+SEC_DIR = os.path.join(ROOT, "frame-step3-secondary")
+V3_DIR = os.path.join(ROOT, "frame-step3-main-braces-v3")
+V3_ASM = os.path.join(ROOT, "frame-step3-complete-assembly-v3")
 
 FONT_REG = r"C:\Windows\Fonts\msyh.ttc"
 FONT_BOLD = r"C:\Windows\Fonts\msyhbd.ttc"
@@ -327,7 +328,7 @@ for i, ln in enumerate(notes):
 
 # footer
 draw.line([(40, 1376), (1880, 1376)], fill=BORDER, width=1)
-text(draw, (40, 1380), "F:\\cad-plugin\\frame-step3-complete-assembly-38\\完整总装_38件_框架1_框架2_四主斜撑_16A_10B.FCStd / .step", 13, False, MUTED)
+text(draw, (40, 1380), "frame-step3-complete-assembly-38\\完整总装_38件_框架1_框架2_四主斜撑_16A_10B.FCStd / .step", 13, False, MUTED)
 text(draw, (1880, 1380), "FCStd｜STEP｜STL｜预览图｜总装说明.md", 13, False, MUTED, anchor="ra")
 
 img.save(OUT, "PNG", optimize=True)

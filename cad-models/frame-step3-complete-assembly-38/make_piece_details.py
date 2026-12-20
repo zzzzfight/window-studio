@@ -158,7 +158,7 @@ def footer(d, page, note=""):
     if note:
         left += " · " + note
     d.text((M, H - 34), left, font=F(15.5), fill=MUTED, anchor="lt")
-    d.text((W - M, H - 34), "F:\\cad-plugin\\frame-step3-complete-assembly-38\\逐根设计参数.pdf",
+    d.text((W - M, H - 34), "frame-step3-complete-assembly-38\\逐根设计参数.pdf",
            font=F(15.5), fill=MUTED, anchor="rt")
 
 

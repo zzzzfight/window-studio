@@ -6,6 +6,15 @@
 
 ---
 
+## [M10] 可移交性补齐（文档 / 可移植性 / 一键复现）
+
+- **新增** `docs/接手清单.md`：换电脑/换人/换 agent 的第一入口——环境安装、一键复现、14 个建模步骤的依赖顺序与期望校验数、坐标与面积口径、六条最容易踩的坑、AutoCAD 可选步骤、git/分支用法、接手自检清单。
+- **新增** `docs/rebuild_all.ps1`：一键按依赖顺序重跑全部 14 个建模步骤（+ 可选 9 个出图步骤），自动比对每个脚本的期望 `checks`，任一步不符即返回非零。已在**另一路径**（`F:\tmp-rebuild`，无 FreeCAD 目录）整链实测：14/14 通过、44.6 s，38 件总装体积/重量与原机完全一致。
+- **新增** `docs/reference-plans/`：用户原始布置图（第三步 8000×6800 平面图、10 张节点裁剪、第四步立柱平面图）+ 读图确认图 + `README.md`（像素标定与读图取整依据：900/1900、3000/4000/5000、3000/3800、内缩 800 的来源）。
+- **修复可移植性**：`frame-step3-secondary/build_secondary.py`、`frame-step3-complete-assembly-38/build_assembly_38.py`、`.../make_preview.py`、`.../make_piece_details.py`、`frame-step4-columns/build_columns.py` 里残留的硬编码绝对路径改为 `ROOT/HERE` 相对定位；`frame-step3-secondary/params.json`、`frame-step4-columns/params.json` 内路径改相对。重跑校验：secondary 196/196、38 件总装 50/50、立柱 43/43。
+- **补** `window-studio-扫描报告.md` 进仓库（此前 README 里是断链）。
+- 说明：`.log`、`*.dwl`、`*.FCBak`、`__pycache__` 等仍按 `.gitignore` 排除，属产物而非源。
+
 ## [M9] 第四步 · 四根实心立柱
 
 - **新增** `frame-step4-columns/`：4 根 **200×200 实心立柱**，柱顶 Z=0、向下 150（暂定），定位矩形 6400×5200 与框架1（8000×6800）同心内缩 800。

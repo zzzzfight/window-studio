@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 r"""
 第四步：四根实心立柱 200×200（框架1 下方，柱顶面 Z=0 与框架1 底边同面）
 
@@ -24,6 +24,7 @@ except Exception:
     pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)   # 工程根 = 本目录上一级；工程整体搬路径后无需改代码
 CHECKS = []
 T0 = time.time()
 
@@ -157,6 +158,8 @@ def main():
 
     # ---- 与之前 38 件总装的关系（只读） ----
     ref_path = REF["source_fcstd"]
+    if not os.path.isabs(ref_path):
+        ref_path = os.path.normpath(os.path.join(HERE, ref_path))
     ref_doc = None
     ref_shapes = []
     if os.path.exists(ref_path):

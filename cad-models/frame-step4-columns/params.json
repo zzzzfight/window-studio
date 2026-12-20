@@ -5,7 +5,7 @@
   "unit": "mm",
   "density_kg_m3": 7850.0,
   "source": {
-    "plan_image": "C:\\Users\\zhong\\Documents\\deepseek-harness\\default-workspace\\step4-columns-plan.png",
+    "plan_image": "docs/reference-plans/03-第四步立柱平面图-用户原图.png",
     "plan_note": "用户 2026-12-20 提供的平面示意图：外框标注 6400×5200，四个黄色块贴外框四个外角；图被非等比缩放约 9%（水平 9.26 mm/px、竖直 10.16 mm/px），黄色块反算 195×193～203 mm，按用户确认取 200×200 实心",
     "confirmed_by_user": [
       "立柱截面 200×200 实心",
@@ -19,7 +19,7 @@
     "outer_y_mm": 6800.0,
     "z_bottom_mm": 0.0,
     "center_xy_mm": [4000.0, 3400.0],
-    "source_fcstd": "F:\\cad-plugin\\frame-step3-complete-assembly-38\\完整总装_38件_框架1_框架2_四主斜撑_16A_10B.FCStd"
+    "source_fcstd": "../frame-step3-complete-assembly-38/完整总装_38件_框架1_框架2_四主斜撑_16A_10B.FCStd"
   },
   "column": {
     "profile_mm": [200.0, 200.0],

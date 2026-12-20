@@ -12,10 +12,11 @@ import Mesh
 
 T0 = time.time()
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)   # 工程根 = 本目录上一级；整个工程搬路径后无需改代码
 OUT = HERE
-V3 = r"F:\cad-plugin\frame-step3-complete-assembly-v3\完整总装_v3_内V口贯穿上表面.FCStd"
-SEC = r"F:\cad-plugin\frame-step3-main-braces-v3\..\frame-step3-secondary\次斜撑_16A_10B_100x150x2.FCStd"
-SEC = os.path.normpath(SEC)
+V3 = os.path.join(ROOT, "frame-step3-complete-assembly-v3",
+                  "完整总装_v3_内V口贯穿上表面.FCStd")
+SEC = os.path.join(ROOT, "frame-step3-secondary", "次斜撑_16A_10B_100x150x2.FCStd")
 STEM = "完整总装_38件_框架1_框架2_四主斜撑_16A_10B"
 DENSITY = 7850.0
 

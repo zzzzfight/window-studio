@@ -326,7 +326,7 @@
   {
    "label": "保存 FCStd",
    "pass": true,
-   "detail": "5782 B"
+   "detail": "5777 B"
   },
   {
    "label": "导出 STEP",
@@ -350,5 +350,5 @@
   "stl": "四根实心立柱_200x200.stl",
   "csv": "立柱清单.csv"
  },
- "elapsed_s": 1.5
+ "elapsed_s": 1.27
 }

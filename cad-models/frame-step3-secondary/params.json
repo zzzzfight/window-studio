@@ -5,9 +5,10 @@
   "units": "mm",
   "density_kg_m3": 7850,
   "source_geometry": {
-    "frames": "F:\\cad-plugin\\frame-step3-complete-assembly-v3\\框架1_框架2_按第三步布置.FCStd",
-    "main_braces": "F:\\cad-plugin\\frame-step3-main-braces-v3\\四根主斜撑_内V口贯穿上表面_100x150x2.FCStd",
-    "assembly_v3": "F:\\cad-plugin\\frame-step3-complete-assembly-v3\\完整总装_v3_内V口贯穿上表面.FCStd"
+    "_note": "路径相对工程根（params.json 所在目录的上一级），不含机器相关的绝对路径",
+    "frames": "../frame-step3-complete-assembly-v3/框架1_框架2_按第三步布置.FCStd",
+    "main_braces": "../frame-step3-main-braces-v3/四根主斜撑_内V口贯穿上表面_100x150x2.FCStd",
+    "assembly_v3": "../frame-step3-complete-assembly-v3/完整总装_v3_内V口贯穿上表面.FCStd"
   },
   "section": {"shape": "RHS", "width_mm": 100.0, "height_mm": 150.0, "wall_mm": 2.0, "area_mm2": 984.0},
   "frames": {
